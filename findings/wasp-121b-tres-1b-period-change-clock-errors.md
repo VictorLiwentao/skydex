@@ -69,8 +69,8 @@ reproduce:
   data_inputs: "TESS SPOC light curves of TIC 22529346 from MAST, sectors 7, 33, 34, 61, 87, 88 and 109; literature transit times from github.com/transit-timing/tt (Ivshina & Winn 2022)."
 credit:
   observed_by: "NASA TESS (SPOC); original transit observers, including Delrez et al. 2016, Evans et al. 2018, Splinter et al. 2025, Charbonneau et al. 2005, Winn et al. 2007, Narita et al. 2007 and Alonso et al. 2004"
-  measured_by: "Wentao Li, with Claude (Anthropic)"
-  found_by: "Wentao Li, with Claude (Anthropic). Earlier doubts about the WASP-121 b signal: Adams et al. 2024, Ma et al. 2025, Wu et al. 2026"
+  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic). Earlier doubts about the WASP-121 b signal: Adams et al. 2024, Ma et al. 2025, Wu et al. 2026"
 data:
   survey: "TESS; published transit times"
   release: "SPOC light curves, sectors 7 to 109"
