@@ -60,8 +60,8 @@ data:
   usage_rules: "Euclid DR1: CC BY-NC 3.0 IGO, Data from ESA Euclid/Euclid Consortium/NASA/DR1-2026, DOI 10.57780/esa-d079c51. DESI DR1 is public."
 known_check:
   date: "2026-12-22"
-  sources: [ECLIPSE object and cutout catalogues, Euclid Q1 lens lists, Euclid DR1 double-source-plane list, DESI strong-lensing VAC, Karp+2026, lenscat, GLUE, arXiv, about 170 VizieR catalogues, NED, Skydex]
-  result: "No published lens match found. Euclid's neural networks flagged this galaxy (0.976) but Space Warps volunteers scored it 1.8e-6, so no expert graded it. NOT checked: the faint Euclid DR1 lens list (arXiv:2612.10219, needs a sign-in), SIMBAD (down), ADS full text."
+  sources: [faint Euclid DR1 lens list arXiv:2612.10219, ECLIPSE object and cutout catalogues, Euclid Q1 lens lists, Euclid DR1 double-source-plane list, DESI strong-lensing VAC, Karp+2026, lenscat, GLUE, arXiv, about 170 VizieR catalogues, NED, Skydex]
+  result: "No published lens match found. Euclid's neural networks flagged this galaxy (0.976) but Space Warps volunteers scored it 1.8e-6, so no expert graded it. It is also not in the list of 4,432 fainter Euclid DR1 lens candidates (arXiv:2612.10219); the nearest entry is 6.6 arcmin away. NOT checked: SIMBAD (down), ADS full text."
 reported_to: "not yet"
 ---
 
@@ -78,4 +78,4 @@ We subtracted a galaxy template from public DESI DR1 spectra of galaxies in the 
 The z = 0.6812 lines appear in both exposures, taken on two nights, and none of 253 other galaxies observed on the same spectrograph shows a comparable set. Lens fits give an Einstein radius between 0.53 and 0.67 arcsec, which needs about 168 km/s; the galaxy's spectrum gives 183 +/- 22 km/s, and with that mass a source seen at the arc's position should have a second image. The arc's colour differs from the nearer galaxy's and is consistent with that of the western feature, and the arc's light predicts about the line strengths that DESI sees.
 
 ## Discussion
-The image does not prove lensing. With a two-part source the lens model beat every arc, ring and blob model on four scores, as only 1 of 36 ordinary galaxies does, but with a one-part source it does not, and once an inner disc in the nearer galaxy was allowed, one of the four scores went against the lens (table attached). A dusty ring of stars 16 to 160 million years old in the nearer galaxy is also possible, and a list of 4,432 fainter Euclid lens candidates (arXiv:2612.10219) could not be checked. A resolved spectrum showing [O II] at 6269 Angstrom on both sides of the galaxy would settle it.
+The image does not prove lensing. With a two-part source the lens model beat every arc, ring and blob model on four scores, as only 1 of 36 ordinary galaxies does, but with a one-part source it does not, and once an inner disc in the nearer galaxy was allowed, one of the four scores went against the lens (table attached). A dusty ring of stars 16 to 160 million years old in the nearer galaxy is also possible. A resolved spectrum showing [O II] at 6269 Angstrom on both sides of the galaxy would settle it.
