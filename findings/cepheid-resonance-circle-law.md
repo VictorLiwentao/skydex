@@ -16,7 +16,7 @@ discovered_date: "2026-12-22"
 viewer: figure
 equation:
   latex: 'R_{21}\,e^{i\phi_{21}} = a\,A_1 + \frac{k}{\log_{10}(P/\mathrm{d}) - x_0}'
-  params: 'x₀ = 0.949(5) − 0.073(5)i, k = 0.038(2) + 0.000(1)i, a = −1.57(3) + 0.31(2)i · A₁ in 100 km/s, φ₂₁ from a sine series; resonance at 8.9 d'
+  params: 'x₀ = 0.949(5) − 0.073(5)i, k = 0.038(2) + 0.000(1)i, a = −1.57(3) + 0.31(2)i · A₁ in 100 km/s, sine-series phases, resonance at 8.9 d'
   baseline: 'Unseen stars: 22% less error than one polynomial (14 constants), equal to two polynomials split at 10 d (14–18)'
 images:
   figure: "findings/assets/cepheid-resonance-circle-law/circle_law.webp"
