@@ -48,13 +48,13 @@ reproduce:
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/analyze.py
       label: Every refit and clock correction quoted here
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/tess_transit_times.py
-      label: Measures the TESS transit times from the public light curves
+      label: Measures the TESS transit times from the public light curves, with an injection test
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/figure.py
       label: Draws the figure
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/results.json
       label: Output of analyze.py
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/tess_sector_times.csv
-      label: New TESS transit time for each sector of WASP-121 b
+      label: New TESS transit time for each sector of WASP-121 b, from both codes
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/iw22_time_scale_audit.csv
       label: Database rows with a wrong time scale, with the wording in each source paper
     - path: findings/code/wasp-121b-tres-1b-period-change-clock-errors/adams2024_table5_rows.csv

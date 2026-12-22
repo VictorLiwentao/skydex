@@ -1,4 +1,4 @@
-"""Every number quoted in the entry. Needs numpy only (astropy optional, for the clock-correction sizes).
+"""Every refit and clock correction quoted in the entry. Needs numpy only (astropy optional, for the clock-correction sizes).
 Inputs next to this file: tess_sector_times.csv, adams2024_table5_rows.csv, kutluay2026_fig7_wasp121_digitised.csv, kutluay2026_tres1_times.csv, kutluay2026_wasp121_tess_times.csv"""
 import csv, json, os
 import numpy as np
@@ -32,8 +32,11 @@ def fit(E, y, s, P, label, extra=None):
 # 1. WASP-121 b, TESS alone
 t = rd('tess_sector_times.csv'); P1 = 1.274924762; T1 = 2458661.563783
 E = np.array([int(r['epoch']) for r in t]); y = np.array([float(r['bjd_tdb']) for r in t]) - T1 - P1 * E; s = np.array([float(r['err_d']) for r in t])
-r = fit(E, y, s, P1, 'WASP-121 TESS sectors 7-109')
-e13 = round((2456635.70832 - T1) / P1); v = np.array([1, e13 / 1000]); pred = T1 + P1 * e13 + v @ r[1][0]; ep = (v @ r[1][1] @ v) ** .5
+tess = fit(E, y, s, P1, 'WASP-121 TESS sectors 7-109')
+t2 = np.array([float(r['bjd_tdb_second_code']) for r in t]); s2 = np.array([float(r['err_d_second_code']) for r in t])
+fit(E, t2 - T1 - P1 * E, s2, P1, 'WASP-121 TESS sectors 7-109, second code')
+OUT['TESS second code minus first (s)'] = [round(float(q), 1) for q in (t2 - T1 - P1 * E - y) * DAY]; print(OUT['TESS second code minus first (s)'])
+e13 = round((2456635.70832 - T1) / P1); v = np.array([1, e13 / 1000]); pred = T1 + P1 * e13 + v @ tess[1][0]; ep = (v @ tess[1][1] @ v) ** .5
 OUT['Dec 2013 prediction if the period is constant'] = dict(bjd_tdb=round(pred, 5), err_s=round(ep * DAY, 1), printed_minus_pred_s=round((2456635.70832 - pred) * DAY, 1), database_minus_pred_s=round((2456635.70909 - pred) * DAY, 1))
 print(OUT['Dec 2013 prediction if the period is constant'])
 
@@ -98,6 +101,7 @@ kE = np.array([int(r['epoch']) for r in k]); kO = np.array([float(r['o_minus_c_s
 d = [kO[i] - tab[kE[i]] for i in np.where(kk == 'TESS')[0] if kE[i] in tab]
 nn = sorted(kO[(kk == 'literature') & (kE == 1667)]); pr = (2460245.020345, 2460245.020412)
 OUT['NIRISS plotted minus printed (s)'] = [round(float((Tk + Pk * 1667 - q) * DAY + o_ - np.median(d)), 1) for o_, q in zip(nn, pr)]
+OUT['NIRISS printed minus constant period from TESS (s)'] = [round(float((q - T1 - P1 * e_ - np.array([1, e_ / 1000]) @ tess[1][0]) * DAY), 1) for q in pr for e_ in [round((q - T1) / P1)]]
 OUT['figure reading check on TESS points (s)'] = dict(n=len(d), median=round(float(np.median(d)), 2), sd=round(float(np.std(d)), 2))
-print(OUT['NIRISS plotted minus printed (s)'], OUT['figure reading check on TESS points (s)'])
+print(OUT['NIRISS plotted minus printed (s)'], OUT['NIRISS printed minus constant period from TESS (s)'], OUT['figure reading check on TESS points (s)'])
 json.dump(OUT, open(D + 'results.json', 'w'), indent=1, default=float)

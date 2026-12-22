@@ -1,6 +1,6 @@
 """Measures one WASP-121 b transit time per TESS sector from the public SPOC 2-minute light curves.
 
-usage: python3 tess_transit_times.py [folder]
+usage: python3 tess_transit_times.py [folder] [--inject]
 The seven light curves (about 2 MB each) are read from the folder, or downloaded there from MAST if missing.
 Needs numpy, scipy, astropy and batman-package. Writes tess_sector_times_new.csv in the same folder and
 compares it with tess_sector_times.csv next to this script.
@@ -8,7 +8,8 @@ compares it with tess_sector_times.csv next to this script.
 Method: every transit is cut out with 1.5 hours of baseline on each side and gets its own straight-line trend.
 All transits share one shape (depth, scaled orbit size, impact parameter, two limb-darkening terms).
 Each sector then gets a single time offset. Its error is the larger of the white-noise error and the
-residual-shift ("prayer bead") error.
+residual-shift ("prayer bead") error. With --inject, fake transits with known offsets are added to the same
+light curves away from the real ones, to see how far the recovered times scatter compared with their errors.
 """
 import csv, os, sys, urllib.request
 import numpy as np, batman
@@ -43,7 +44,8 @@ def with_trend(x, flux, curve):
     return A @ np.linalg.lstsq(A, flux, rcond=None)[0]
 
 
-def load(folder):
+def load(folder, phase=0.0, half=HALF, fake=None):
+    """Cut-outs centred on the given orbital phase; fake = (shape, offsets) adds a transit there."""
     cuts = []                             # (sector, epoch, expected mid-time, time, flux)
     for name in FILES:
         path = os.path.join(folder, name)
@@ -55,11 +57,12 @@ def load(folder):
             t = d['TIME'][ok].astype(float)
             f = (d['PDCSAP_FLUX'][ok] / np.nanmedian(d['PDCSAP_FLUX'][ok])).astype(float)
         for E in range(int(np.floor((t[0] - T0) / P)), int(np.ceil((t[-1] - T0) / P)) + 1):
-            c = T0 + E * P
-            m = np.abs(t - c) < HALF
+            c = T0 + (E + phase) * P
+            m = np.abs(t - c) < half
             inside = np.sum(np.abs(t - c) < 0.5 * T14 + 0.01)
             if inside >= 0.75 * (T14 + 0.02) * 720 and np.sum(t[m] < c - T14 / 2) >= 10 and np.sum(t[m] > c + T14 / 2) >= 10:
-                cuts.append((sector, E, c, t[m], f[m]))
+                extra = 1.0 if fake is None else model(t[m], c + fake[1][sector], fake[0])
+                cuts.append((sector, E, c, t[m], f[m] * extra))
     return cuts
 
 
@@ -106,7 +109,20 @@ def fit_sector(cuts, shape, ref):
     return d, max(white, bead)
 
 
-def main(folder):
+def inject(folder, shape, sectors):
+    """Scatter of recovered minus injected times, in units of the quoted errors."""
+    rng, pulls = np.random.default_rng(7), []
+    half = min(HALF, 0.28 * P - 0.5 * T14 - 0.01)     # keeps the real transit out of the cut-out
+    for phase in (0.28, 0.72):
+        true = {s: rng.uniform(-300, 300) / DAY for s in sectors}
+        cuts = clip(load(folder, phase, half, (shape, true)), shape, true)
+        for s in sectors:
+            d, e = fit_sector([c for c in cuts if c[0] == s], shape, lambda E: T0 + (E + phase) * P)
+            pulls.append((d - true[s]) / e)
+    print('injection test: %d sector times, rms of (recovered - true) / error = %.2f' % (len(pulls), np.mean(np.square(pulls)) ** 0.5))
+
+
+def main(folder, run_injection=False):
     cuts = load(folder)
     sectors = sorted({c[0] for c in cuts})
     shape = np.r_[0.1225, 3.80, 0.10, LD]
@@ -131,7 +147,10 @@ def main(folder):
               % (s, E, len(mine), rows[-1][2], e * DAY, (rows[-1][2] - float(o['bjd_tdb']) - (E - int(o['epoch'])) * P) * DAY))
     with open(os.path.join(folder, 'tess_sector_times_new.csv'), 'w') as f:
         f.write('sector,epoch,bjd_tdb,err_d\n' + ''.join('%d,%d,%.6f,%.6f\n' % r for r in rows))
+    if run_injection:
+        inject(folder, shape, sectors)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else '.')
+    args = [a for a in sys.argv[1:] if a != '--inject']
+    main(args[0] if args else '.', '--inject' in sys.argv)
