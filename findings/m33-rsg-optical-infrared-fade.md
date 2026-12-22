@@ -89,7 +89,7 @@ reproduce:
 credit:
   observed_by: Zwicky Transient Facility, NASA NEOWISE and Pan-STARRS
   measured_by: ZTF and NEOWISE pipelines. Multiband measurements and matched controls by Wentao Li with AI assistance.
-  found_by: Wentao Li (@VictorLiwentao). AI-assisted analysis, code, validation and drafting under the project name GPT-Astra 6.3.
+  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
 data:
   survey: ZTF, NEOWISE-R, Pan-STARRS, LGGS, Gaia
   release: ZTF DR24, NEOWISE-R single exposures through 2024, Pan-STARRS DR2, Gaia DR3 and Massey et al. 2021
