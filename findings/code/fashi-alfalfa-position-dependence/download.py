@@ -9,6 +9,7 @@ out.mkdir(exist_ok=True)
 ranges={'OH':(.13,.31),'HI':(-.015,.12)}
 urls={'fashi1.csv':'https://zcp521.github.io/img/Table2-FASHI_extragalactic_HI_source_catalog.csv','alfalfa.csv':'https://egg.astro.cornell.edu/alfalfa/data/a100files/a100.code12.table2.190808.csv','oh.pdf':'https://arxiv.org/pdf/2401.15397v2'}
 urls["fashi2.csv"]="https://pan.cstcloud.cn/s/api/shareDownload?shareId=XfSZ82LQc4&fid=2292176801235116"
+urls["cross.csv"]="https://pan.cstcloud.cn/s/api/shareDownload?shareId=XfSZ82LQc4&fid=2292176801235117"
 urls["fashi2_readme.txt"]="https://pan.cstcloud.cn/s/api/shareDownload?shareId=XfSZ82LQc4&fid=2292176801235115"
 for m,(a,b) in ranges.items():
     where=f"where zWarning=0 and class='GALAXY' and z between {a} and {b}"

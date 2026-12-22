@@ -77,7 +77,10 @@ def run():
             ok=(ix>=0)&(jx>=0)
             records['cross_n']=len(tab);records['cross_unresolved']=int((~ok).sum())
             o=table(x,a,ix[ok],jx[ok])
+            assert ok.all() and tab.iloc[:,0].is_unique and tab.iloc[:,7].is_unique
             records['cross']=stats(o)
+            records['cross_common']=len(o.merge(h,on=['fid','A_AGC'],validate='one_to_one'))
+            records['cross_rounded_ties']=int(((tab.FASHI_RA==tab.ALFALFA_RA)&(tab.FASHI_DEC==tab.ALFALFA_DEC)).sum())
             o.to_csv(dest/'cross.csv',index=False,float_format='%.9g')
             print(records['cross'],flush=True)
     pd.DataFrame(annuli).to_csv(dest/'annuli.csv',index=False)

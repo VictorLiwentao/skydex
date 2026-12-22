@@ -1,4 +1,4 @@
-"""Reproduce the positional-dependence audit using three public tables."""
+"""Reproduce the positional-dependence audit using four public tables."""
 import csv
 import hashlib
 import json
@@ -34,6 +34,8 @@ assert len(independent)==9127
 agg=json.load(open('results/ties.json'))
 assert (agg['fashi2_mutual']['n'],agg['fashi2_mutual']['same'])==(28438,9079)
 assert (agg['fashi1_mutual']['n'],agg['fashi1_mutual']['same'])==(3619,5)
+assert agg['cross_unresolved']==0 and agg['cross']['same']==9062
+assert agg['cross']['blank_OC']==78 and agg['cross_common']==28233
 from selection import check
 check()
 with open('exact.csv') as stream:

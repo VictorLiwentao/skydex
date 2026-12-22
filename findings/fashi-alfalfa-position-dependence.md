@@ -60,14 +60,14 @@ reproduce:
   - path: findings/code/fashi-alfalfa-position-dependence/selection.py
     label: selection.py
   repo: null
-  data_inputs: FAST FASHI DR2 Table 2, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
+  data_inputs: FAST FASHI DR2 Tables 2 and 3, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
 credit:
   observed_by: FAST Collaboration and the Arecibo ALFALFA team
   measured_by: FASHI and ALFALFA survey teams. Cross-catalog tests by Wentao Li with AI assistance.
   found_by: Wentao Li (@VictorLiwentao). AI-assisted analysis, code, validation and drafting under the project name GPT-Astra 6.3.
 data:
   survey: FASHI and ALFALFA
-  release: FAST FASHI DR2 Table 2, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
+  release: FAST FASHI DR2 Tables 2 and 3, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
   usage_rules: Public archival releases. The attached tables are derived measurements.
 known_check:
   date: '2026-12-22'
@@ -77,9 +77,10 @@ known_check:
   - Haynes et al. 2018 ALFALFA alpha.100
   - Skydex dark galaxy reports and index
   - Barbere, An Inconclusive Two-Beam FASHI–ALFALFA Test for H I Beam Blending, public manuscript and code
-  - Initial arXiv and OpenAlex FASHI searches
+  - FASHI DR2 full Table 3 matched by identifiers
+  - arXiv and OpenAlex FASHI searches
   - GitHub code, issues and pull requests including macrogrants/skydex
-  result: Catalog associations and the surveys are published. No prior report of the 9,127 exact positions was found in the records reviewed. The full Table 3 and further searches including Semantic Scholar, DataCite and OpenAIRE returned HTTP 503. Priority and mechanism remain unverified.
+  result: Catalog associations and the surveys are published. No prior report of the 9,127 exact positions was found in the records reviewed. Full DR2 Table 3 independently defines a sample of 28,352 associations, with 9,062 exact positions in the source tables. Some live indexes remained unavailable. Priority and mechanism remain unverified.
 reported_to: not yet
 ---
 
@@ -106,7 +107,7 @@ Both methods returned 9,127 identical pairs in DR2 at five decimal places in deg
 
 DR1 records four decimal places and DR2 records five. The sky coverage also differs. At a common tolerance of 0.3 arcseconds the counts are 184 in DR1 and 9,080 in DR2. No neighboring cell reproduced an exact DR2 coincidence, and only two of the 9,127 unfiltered pairs have equal tabulated velocities.
 
-All ten pairs printed in Zhang et al. Table 3 pass our cuts. Five are exact in the full source catalogs. Separate 3 arcminute cuts on each coordinate still give 9,079 exact pairs among 28,445 reciprocal matches. Our sample differs from the [28,352 published associations](https://zcp521.github.io/fashi).
+All ten pairs printed in Zhang et al. Table 3 pass our cuts. Five are exact in the full source catalogs. Separate 3 arcminute cuts on each coordinate still give 9,079 exact pairs among 28,445 reciprocal matches. We also matched all [28,352 Table 3 associations](https://zcp521.github.io/fashi) by both IDs. Comparing the original five-decimal coordinates gives 9,062 exact pairs (31.96%), including 78 without an optical position. Our selection shares 28,233 pairs with Table 3.
 
 Applying [Joseph Barbere’s beam-blending cuts](https://github.com/joebarbere/jansky-research/tree/bfb1b79771bfc318735bdc1cdff0607c5f2fc9ba/papers/hiblend) to the Cornell coordinates also reproduces his 22,889-pair sample size. With a 90 arcsecond limit, ALFALFA code 1 and the additional FAST quality cuts, 8,105 pairs (35.41%) have identical coordinates.
 
