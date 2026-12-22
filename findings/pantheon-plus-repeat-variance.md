@@ -67,7 +67,7 @@ reproduce:
 credit:
   observed_by: The supernova surveys compiled by Pantheon+ and the HST SH0ES team
   measured_by: Pantheon+ and SH0ES teams. Repeat comparison and covariance audit by Wentao Li with AI assistance.
-  found_by: Wentao Li (@VictorLiwentao). AI-assisted analysis, code, validation and drafting under the project name GPT-Astra 6.3.
+  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
 data:
   survey: Pantheon+ and SH0ES
   release: Pantheon+SH0ES 82af144, public distance tables, full matrices and SNANA light curves. Input and map sources in sources.csv.
@@ -116,3 +116,7 @@ The ratio of reduced statistics is 0.275, with an approximate 95% interval of 0.
 ## Discussion
 
 A common rescaling preserves that ratio. Among 111 repeated non-calibrator events in the full release, nine fail a variance check under both proposed alignments. In these blocks, removing a shared 240 km/s motion uncertainty in the low-redshift approximation leaves a negative variance direction, in tension with the model in [Brout et al.](https://arxiv.org/abs/2202.04077), Eq. 5. Adding the printed shared term as a sensitivity test after each proposed alignment lowers H₀ by only 0.040–0.046 km/s/Mpc, so a survey-level reconstruction of the original error budget remains necessary. We found no earlier report of this specific partition in the sources checked. Priority remains uncertain.
+
+## Corrections
+
+2026-12-22 — Updated the AI assistance credit. The analysis and results are unchanged.
