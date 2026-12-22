@@ -80,8 +80,8 @@ reproduce:
   data_inputs: "Public MAST SPOC 2-minute light curves (sectors 30, 31, 97, 105, 106, 107) and TESScut full-frame cutouts (sectors 3, 4)"
 credit:
   observed_by: "NASA TESS (SPOC pipeline, via MAST)"
-  measured_by: "Wentao Li, with AI assistance from Claude (Anthropic)"
-  found_by: "Wentao Li (@VictorLiwentao), with AI assistance from Claude (Anthropic)"
+  measured_by: "Wentao Li, with AI assistance from Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li (@VictorLiwentao), with AI assistance from Claude Opus 5.6 (Anthropic)"
 data:
   survey: NASA TESS
   release: "SPOC 2-minute light curves, sectors 30, 31, 97, 105, 106, 107; full-frame images, sectors 3 and 4"
@@ -132,3 +132,7 @@ Single dips were searched for in TESS 2-minute light curves of 3,964 nearby red 
 - **Star activity.** The star flares, and the sector 30 dip in corrected flux fits a single downward step almost as well as a transit.
 - **Not done.** No high-resolution imaging, spectra, limb-darkened fit or false-positive probability exists yet.
 - **Decisive test.** A third dip of 1.7 ppt at a predicted time. Mid-dip predictions (±16 min) include 26 December 2026 11:59 UT (84.3 d), 10 January 2027 09:02 UT (109.1 d), 19 January 02:31 UT (74.2 d) and 23 February 19:48 UT (68.7 d).
+
+## Corrections
+
+2026-12-22 — Named the AI model in the credit. The analysis and results are unchanged.
