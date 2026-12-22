@@ -83,7 +83,7 @@ reproduce:
 credit:
   observed_by: NASA TESS, ESA Gaia, ASAS and NASA NEOWISE
   measured_by: TESS SPOC light curves and target pixels. Eclipse timing and control analysis by Wentao Li with AI assistance.
-  found_by: Wentao Li (@VictorLiwentao). AI-assisted analysis, code, validation and drafting under the project name GPT-Astra 6.3.
+  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
 data:
   survey: TESS, Gaia, ASAS-3, NEOWISE-R
   release: SPOC two-minute sectors 5, 32, 98, 106–109, pixels in 5, 32 and 98, Gaia DR3 and ASAS-3
