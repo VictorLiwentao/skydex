@@ -82,8 +82,9 @@ known_check:
   - Bidenko et al. 2308.05157 and Unite 2609.05053
   - MontePython issue 414 and ayberkdt/astrostuff Hubble diagram
   - Skydex index and repository, GitHub issues and code
-  - arXiv, OpenAlex, Crossref and Zenodo
-  result: Low chi-square, repeat comparisons and row-order concerns are prior results. No earlier numerical partition into the 122 repeat contrasts and the remainder was located in the records reviewed. Further bibliographic queries including Semantic Scholar, DataCite and OpenAIRE returned HTTP 503. Priority remains unverified.
+  - arXiv, OpenAlex, Crossref, DataCite and Zenodo
+  - Zenodo 18167687 on the effect of collapsing duplicates
+  result: Low chi-square, repeat comparisons and row-order concerns are prior results. No earlier numerical partition into the 122 repeat contrasts and the remainder was located in the records reviewed. Further queries returned records via arXiv, OpenAlex, DataCite and Crossref. Some services remained unavailable. Priority remains unverified.
 reported_to: not yet
 ---
 
@@ -93,7 +94,7 @@ Measurements of the same stellar explosion agree more closely than the Pantheon+
 
 ## Introduction
 
-[Keeley et al.](https://arxiv.org/abs/2212.07917) reported low χ² in Pantheon+, and [Scolnic et al.](https://arxiv.org/abs/2112.03863) compared individual surveys. [Meyers and lantesion](https://github.com/PantheonPlusSH0ES/DataRelease/issues/17) examined row ordering, missing covariances and velocity errors. [Unite](https://arxiv.org/abs/2609.05053) revised the treatment of duplicate observations. Here we ask how much of the χ² shortfall lies in differences that cancel cosmological distance exactly in the original release.
+[Keeley et al.](https://arxiv.org/abs/2212.07917) reported low χ² in Pantheon+, and [Scolnic et al.](https://arxiv.org/abs/2112.03863) compared individual surveys. [Meyers and lantesion](https://github.com/PantheonPlusSH0ES/DataRelease/issues/17) examined row ordering, missing covariances and velocity errors. [Unite](https://arxiv.org/abs/2609.05053) revised the treatment of duplicate observations. [An earlier residual study](https://doi.org/10.5281/zenodo.18167687) tested robustness to collapsing duplicates. Here we ask how much of the χ² shortfall lies in differences that cancel cosmological distance exactly in the original release.
 
 ## Methods
 
