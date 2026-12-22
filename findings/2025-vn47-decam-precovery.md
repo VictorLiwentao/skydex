@@ -22,6 +22,8 @@ identifiers:
 - 2025 VN47
 - K25V47N
 - JPL 54691736
+- GCT0335
+- DP2-V001
 images:
   cutout: findings/assets/2025-vn47-decam-precovery/evidence.png
   cutout_label: DECam cutouts centered on the prediction from later years. Offsets are relative to that prediction. The lower panel shows the measured observation dates.
@@ -143,7 +145,7 @@ reproduce:
 credit:
   observed_by: Rubin Observatory (discovery), CTIO Blanco DECam and Pan-STARRS1. Astrometry tied to Gaia DR3.
   measured_by: Rubin team for X05 and Wentao Li for archival DECam measurements
-  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+  found_by: 'Earlier finds of the same object: Gioele Cerati (GCT0335), and Joshua Wolk, Will DePue and Luke Farritor (DP2-V001). These measurements: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.'
 data:
   survey: NSF–DOE Vera C. Rubin Observatory, DECam, Pan-STARRS1, Gaia
   release: MPEC 2026-Y51, NOIRLab public InstCal, PS1 DR2, Gaia DR3
@@ -153,17 +155,19 @@ known_check:
   sources:
   - MPEC 2026-Y51, MPCORB, MPC observations, JPL SBDB and its designation aliases
   - Skydex index and Solar System files, GitHub, OpenAlex, arXiv, Zenodo
-  result: Rubin discovered this object. Both public orbit records start in November 2025. No earlier report of these DECam positions was identified by designation in the sources reviewed. Work under other identifiers could be missed.
+  result: Rubin discovered this object. Both public orbit records start in November 2025. A search by designation found no earlier report of these DECam positions, but the object was already on Skydex under other names, GCT0335 (posted 2026-12-10) and DP2-V001 (posted 2026-12-11). Those entries had used 12 of the 17 exposures measured here.
 reported_to: not yet
 ---
 
 ## Plain-language summary
 
-Rubin Observatory discovered 2025 VN47 beyond Neptune. We traced it back to 2014 in older images, giving us a much longer view of its orbit.
+Rubin Observatory discovered 2025 VN47 beyond Neptune. We traced it back to 2014 in older images, giving us a much longer view of its orbit. Other Skydex contributors had already found the same object under different names, in most of these images.
 
 ## Introduction
 
 [The discovery announcement](https://minorplanetcenter.net/mpec/K26/K26Y51.html) lists 18 positions from November 2025 to November 2026. We asked whether a trajectory fitted to those observations could identify the same moving source in earlier DECam images.
+
+The object had already been found under other names. Gioele Cerati found it in archival DECam images as [GCT0335](https://skydex.org/gct0335). Joshua Wolk, Will DePue and Luke Farritor found it in Rubin's Data Preview 2 as [DP2-V001](https://skydex.org/rubin-dp2-four-large-tnos) and traced it back to 2013. Their entries had used 12 of the 17 exposures measured here, on seven of the eight nights. The night of 1 October 2019 is new. Both earlier orbits have a barycentric semimajor axis of 58.41 au, in agreement with the fit below.
 
 ## Methods
 
@@ -186,3 +190,7 @@ A separate check in 46 Pan-STARRS1 exposures from 2010–14 found more light alo
 ## Discussion
 
 The short arc already placed the object near this orbit. The gain is precision. The formal errors depend on the adopted weights and exclude systematic calibration errors. The controls share pixels and test this field only. Repeating the astrometry with an independent reduction would help assess residual errors before submission to the Minor Planet Center. The orbit alone cannot determine the size or shape of 2025 VN47.
+
+## Corrections
+
+- 2026-12-22: Credited the earlier finders of this object (GCT0335 and DP2-V001), which the first version missed. The measurements and orbit are unchanged. The match comes from [61 archival TNOs matched to MPC designations](https://skydex.org/archival-tnos-matched-to-rubin-designations). Correction prepared with Claude Opus 5.6 (Claude Code).
