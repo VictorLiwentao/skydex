@@ -39,6 +39,8 @@ ircontrols.py selects positions separately in each band using quality A or B, er
 
 The LGGS position differs by 0.55 arcsec from the adopted coordinates. Gaia DR3 303282724697220096 and AllWISE J013310.64+302714.6 lie close to the latter. The nearest VSX entry in the returned cone is 21.99 arcsec away. [Alexeeva & Zhao 2022](https://doi.org/10.3847/1538-4357/ac38ab), Table 1 number 52, measured a nebular spectrum at 23.294479°, +30.454074° in 2013. This flags contamination even at a very small match radius. No isolated infrared host or ejection is claimed. The name also appears in the search results for [earlier massive-star work](https://doi.org/10.12681/eadd/40710).
 
-checks.csv records the last transport status per query, including failed lookups. HTTP success alone does not establish an empty search. The DataCite queries with a zenodo suffix are DOI searches. Direct Zenodo retries failed. No priority claim is made.
+`checks.csv` records the original lookup results, including failed requests. HTTP success alone does not establish an empty search. The DataCite queries with a zenodo suffix are DOI searches. The initial direct Zenodo queries failed.
+
+A later review of [Pinho’s 2026 archive](https://doi.org/10.5281/zenodo.25243217) located 2MASS J01331067+3027146 in the input catalog `data/simbad_confirmed_rsgs.csv`. We found no match among the reported dimming candidates. [TIC 61289411](https://exofop.ipac.caltech.edu/tess/target.php?id=61289411) links this identifier to Gaia DR3 303282724697220096 and the nearby AllWISE source. Direct SIMBAD queries failed. The search cannot rule out an earlier report under another identifier.
 
 ZTF is a partnership led by Caltech with NSF support. NEOWISE is a project of the Jet Propulsion Laboratory and Caltech, funded by NASA. This work uses NASA/IPAC IRSA, Pan-STARRS, ESA Gaia and DPAC, CDS VizieR and AAVSO VSX.

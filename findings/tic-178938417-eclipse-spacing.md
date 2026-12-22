@@ -95,8 +95,9 @@ known_check:
   - Gaia DR3, AAVSO VSX via CfA VizieR, ASAS-3 and NEOWISE
   - Published GitHub analyses by colindm, bytes06runner, kevinlizarazo and doddo15
   - Skydex index and repository, OpenAlex and DataCite
-  - Wheeler and Kipping 2020 via OpenAlex. Direct arXiv, SIMBAD, ExoFOP, NED and Zenodo attempts in checks.csv
-  result: The binary, the shorter period, the catalog discrepancy and an outer-orbit candidate are prior records. This analysis measures differential eclipse spacing. Priority is unverified because several literature services failed.
+  - Battley, Pollacco and Armstrong 2020, Figure 10. Chakraborty, Wheeler and Kipping 2020, Table 1.
+  - Whiting et al. 2023, Table 2. ExoFOP, NED, arXiv and Zenodo. Direct SIMBAD access failed.
+  result: The binary, the shorter period, the catalog discrepancy and an outer-orbit candidate are prior records. This analysis measures differential eclipse spacing. In the sources reviewed, we found no earlier report of the change in eclipse spacing between 2020 and 2026.
 reported_to: not yet
 ---
 
@@ -106,7 +107,7 @@ In the light from TIC 178938417, the wait between a broad eclipse and the next n
 
 ## Introduction
 
-A search for gravitational brightening in 659 TESS targets flagged this known eclipsing system because dips lowered the comparison flux. The [Villanova catalog](https://tessebs.villanova.edu/178938417) lists 6.265319 days, while [SPOC detections](https://github.com/colindm/exofinder/blob/00738c08dff8a69048141cd7470238c765db26d8/checked/178938417-tce-5975.json) and a [previous comparison](https://github.com/bytes06runner/exo_gargantua/blob/bd1bd45a10dbf84adcd837abfd2cc7092bcdc417/results/b6_per_target.csv) already show a period near 5.975 days. We asked whether the two eclipses keep the same spacing.
+A search for gravitational brightening in 659 TESS targets flagged this known eclipsing system because dips lowered the comparison flux. The [Villanova catalog](https://tessebs.villanova.edu/178938417) lists 6.265319 days, while [SPOC detections](https://github.com/colindm/exofinder/blob/00738c08dff8a69048141cd7470238c765db26d8/checked/178938417-tce-5975.json) and a [previous comparison](https://github.com/bytes06runner/exo_gargantua/blob/bd1bd45a10dbf84adcd837abfd2cc7092bcdc417/results/b6_per_target.csv) already show a period near 5.975 days. [Battley et al.](https://doi.org/10.1093/mnras/staa1626) showed the unequal eclipses of HD 28982 in 2020, and [Chakraborty et al.](https://doi.org/10.1093/mnras/staa2928) reported a period of 5.9747 days. We tested whether the interval between eclipses changed.
 
 ## Methods
 
@@ -128,3 +129,7 @@ Across 32 usable injection offsets, the largest absolute change in the control m
 ## Discussion
 
 If the 5.4 km/s velocity amplitude in a [provisional Gaia outer-orbit fit](https://github.com/doddo15/gaia-tess-eb-atlas/blob/8cfe66af6f2e4dcf49b221735c8b0e39df26dbcf/vetting/tebc/joint_new_dom.csv) applies to the eclipsing pair, light travel time alone can change this gap by at most eight seconds. Evolving eclipse shapes, spots, blending and orbital dynamics remain possible. The comparison was exploratory, and Gaia, ASAS-3 and NEOWISE did not independently resolve the timing change. Simultaneous multicolor eclipse timing and radial velocities could test the orbital explanation.
+
+## Corrections
+
+2026-12-22 — Corrected the attribution to Chakraborty, Wheeler and Kipping and added the earlier eclipse observations. The measurements are unchanged.

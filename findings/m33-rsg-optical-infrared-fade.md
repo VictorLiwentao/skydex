@@ -101,8 +101,9 @@ known_check:
   - Alexeeva and Zhao 2022, Table 1 entry 52
   - Gaia DR3, Pan-STARRS DR2, AllWISE, AAVSO VSX via CfA VizieR
   - OpenAlex and DataCite, Skydex index and repository, public full-text searches
-  - arXiv, NED, SIMBAD, Zenodo and ExoFOP attempts recorded in checks.csv
-  result: The star and a coincident nebula are cataloged. The second hit was reported as an LBV candidate. No priority is claimed for the fading or the color change. Some literature services returned HTTP 503.
+  - Pinho 2026, Zenodo 25243217, including the SIMBAD input list and reported candidates
+  - TIC 61289411, ExoFOP, arXiv, NED and Zenodo. Direct SIMBAD access failed.
+  result: The star and a coincident nebula are cataloged. The second hit was reported as an LBV candidate. Pinho included the star in an input catalog. In the sources reviewed, we found no earlier report of the 2023–25 optical fading together with the infrared reddening at this position.
 reported_to: not yet
 ---
 
@@ -112,7 +113,7 @@ A red supergiant in the Triangulum Galaxy was about half as bright in red light 
 
 ## Introduction
 
-[Massey et al.](https://doi.org/10.26093/cds/vizier.51610079) list M33 object 1675 as a red supergiant with an estimated luminosity of 100,000 Suns. We tested whether the faint state of LGGS J013310.71+302714.9 persisted across wavelengths and exceeded earlier variability.
+[Massey et al.](https://doi.org/10.26093/cds/vizier.51610079) list M33 object 1675 as a red supergiant with an estimated luminosity of 100,000 Suns. [Pinho 2026](https://doi.org/10.5281/zenodo.25243217) listed this star in the input catalog as 2MASS J01331067+3027146. We tested whether the faint state of LGGS J013310.71+302714.9 persisted across wavelengths and exceeded earlier variability.
 
 ## Methods
 
@@ -134,3 +135,7 @@ Deleting one infrared pass from each interval gives a color change of +0.122 to 
 ## Discussion
 
 The star remained visible, and the 2025 r change falls to 0.438 mag if 2018 alone sets the baseline. The crowded infrared beam and a [nebular spectrum at the same position](https://doi.org/10.3847/1538-4357/ac38ab) complicate attribution. Resolved infrared imaging and a new optical spectrum could help distinguish ordinary variability, cooling and circumstellar dust. The data establish neither an ejection nor a collapse.
+
+## Corrections
+
+2026-12-22 — Added the earlier catalog match and clarified the scope of the priority search. The measurements are unchanged.
