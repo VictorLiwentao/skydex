@@ -64,7 +64,7 @@ reproduce:
 credit:
   observed_by: FAST Collaboration and the Arecibo ALFALFA team
   measured_by: FASHI and ALFALFA survey teams. Cross-catalog tests by Wentao Li with AI assistance.
-  found_by: Wentao Li (@VictorLiwentao). AI-assisted analysis, code, validation and drafting under the project name GPT-Astra 6.3.
+  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
 data:
   survey: FASHI and ALFALFA
   release: FAST FASHI DR2 Tables 2 and 3, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
@@ -114,3 +114,7 @@ Applying [Joseph Barbere’s beam-blending cuts](https://github.com/joebarbere/j
 ## Discussion
 
 Of the 9,079 exact reciprocal matches, 78 lack an ALFALFA optical position and 562 are over 45 arcseconds from their listed optical counterparts. The catalog data establish positional dependence, while the mechanism and the nature of the sources remain open. Check survey metadata, independently measured radio centroids and the depth of optical images before classifying any such field as starless. We found no earlier report of the full-precision count in the sources checked. Priority remains uncertain.
+
+## Corrections
+
+2026-12-22 — Updated the AI assistance credit. The analysis and results are unchanged.
