@@ -53,6 +53,12 @@ def perez_diaz(p, d):
     return 10 * ratio_4363_5007(np.clip(t, 0.4, 6)) * d.R3 / d.Ne
 
 
+def perez_diaz_density_rule(p, d):
+    """Their published constants with their density rule: 10,000 per cm3 where log O3O2 > 1.2, else 1,000 (eq. 4)."""
+    n = np.where(np.log10(1.3355 * d.R3 / d.R2) > 1.2, 4, 3)
+    return perez_diaz([0.17, 0.04 * n - 0.36, 0.08 * n - 1.10, 0.339], d)
+
+
 LAW = "law: ln[R3 (a + 1/R2^2)]"
 SQRT = "a sqrt(R3/R2)"
 MODELS = {
@@ -73,7 +79,8 @@ MODELS = {
 PUBLISHED = {
     "Pilyugin+06 eq. 11, published": (pilyugin, [-4.264, 3.087]),
     "Pilyugin+06 eq. 14, published": (pilyugin, [-4.151, -3.118, 2.958, -0.680]),
-    "Perez-Diaz+26, published": (perez_diaz, [0.17, 0.04 * 3 - 0.36, 0.08 * 3 - 1.10, 0.339]),
+    "Perez-Diaz+26, published": (perez_diaz, [0.17, 0.04 * 3 - 0.36, 0.08 * 3 - 1.10, 0.339]),  # 1,000 per cm3
+    "Perez-Diaz+26, published, density rule": (perez_diaz_density_rule, None),
 }
 
 

@@ -156,7 +156,8 @@ rows = [
     ("Pilyugin+06 eq. 14, refitted", "Pilyugin+06, refitted (4)"),
     ("constant", "constant"),
     ("Pilyugin+06 eq. 14, published", "Pilyugin+06, published"),
-    ("Perez-Diaz+26, published", "Pérez-Díaz+26, published"),
+    ("Perez-Diaz+26, published, density rule", "Pérez-Díaz+26, density rule"),
+    ("Perez-Diaz+26, published", "Pérez-Díaz+26, fixed density"),
 ]
 p.axvline(1, color=INK, lw=1.8, zorder=1)
 for k, dy in (("SDSS", -0.2), ("DESI", 0), ("JWST", 0.2)):

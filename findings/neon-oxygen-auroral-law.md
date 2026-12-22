@@ -18,7 +18,7 @@ viewer: figure
 equation:
   latex: '\frac{F([\mathrm{O\,III}]\,4363)}{F([\mathrm{Ne\,III}]\,3869)} = \frac{1}{10}\,\ln\!\left[R_3\left(a + \frac{1}{R_2^{2}}\right)\right]'
   params: 'a = 0.579 ± 0.011 · R₃ = [O III] 5007/Hβ, R₂ = [O II] 3727/Hβ, dust-corrected; for R₃ > 3 and 5007/3727 < 16'
-  baseline: 'Unseen galaxies: loss 44–56% below Pilyugin et al. (2006), 61–94% below Pérez-Díaz et al. (2026), 0.7–31% below both refitted with 4 constants'
+  baseline: 'Unseen galaxies: loss 44–56% below Pilyugin et al. (2006), 55–94% below Pérez-Díaz et al. (2026), 0.7–31% below both refitted with 4 constants'
 images:
   figure: "findings/assets/neon-oxygen-auroral-law/auroral_law.webp"
   figure_caption: "A: predicted and measured ratio in three surveys never used in the fit. B: the same against redshift. C: PySR error against complexity. D: loss of every rival formula."
@@ -33,8 +33,8 @@ summary_rows:
     value: "SDSS 0.999 ± 0.008 · DESI 0.936 ± 0.003 · JWST 1.006 ± 0.018"
     dim: "623, 7,932 and 654 unseen galaxies, detected in 4363 or not"
   - label: loss against published relations
-    value: "Pilyugin+06: 56%, 44%, 55% lower · Pérez-Díaz+26: 67%, 61%, 94% lower"
-    dim: "SDSS, DESI, JWST"
+    value: "Pilyugin+06: 56%, 44%, 55% lower · Pérez-Díaz+26: 67%, 55%, 94% lower"
+    dim: "SDSS, DESI, JWST; Pérez-Díaz+26 in whichever of its two published forms does better"
   - label: loss against the same relations refitted (4 constants)
     value: "Pilyugin+06: 10%, 6%, 31% lower · Pérez-Díaz+26: 3.9%, 1.8%, 0.7% lower"
     dim: "95% ranges for Pérez-Díaz+26: 1.9–5.9%, 1.4–2.1%, −1.1 to 2.4% (a tie in JWST)"
@@ -128,7 +128,7 @@ Freeing the fixed numbers gives 0.098 ± 0.003 for the 1/10 and 1.3 ± 0.6 for t
 | DESI | 7,932 | 0.868 | 0.884 | 0.927 | 1.537 | 1.339 |
 | JWST | 654 | 0.719 | 0.724 | 1.045 | 1.595 | 1.223 |
 
-Pérez-Díaz+26 as published scores 2.40, 2.25 and 12.7. It is meant for gas below 13,500 K; within that range the law is still 62%, 24% and 16% better.
+Pérez-Díaz+26 as published scores 2.40, 2.25 and 12.7 at a fixed density of 1,000 cm⁻³, and 2.44, 1.91 and 11.5 with its density rule (10,000 cm⁻³ where [O III]/[O II] is above 16). It is meant for gas below 13,500 K; within that range the law is still at least 62%, 24% and 16% better. Our plan named both forms, but the first version of this page left out the density rule. It was added after submission; the law and every other score are unchanged.
 
 Shuffling the oxygen ratios between galaxies destroys the relation, and mock surveys without a relation never produce it. It holds with no dust correction (amplitudes 0.98, 0.93, 0.99) and with three other lines, 4959, Hγ and 3726, in place of 5007, Hβ and 3727 (1.03, 0.95, 0.96). Keeping only JWST galaxies with 4363 above 3σ would raise the measured average by 13%, which is purely a selection effect.
 

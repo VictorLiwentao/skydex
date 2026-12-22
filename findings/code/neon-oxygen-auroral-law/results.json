@@ -325,6 +325,16 @@
     "amplitude_error": 0.0101,
     "scatter_dex": 0.1249
    },
+   "Perez-Diaz+26, published, density rule": {
+    "loss": 1377.4615,
+    "minus_law": 842.8492,
+    "low95": 739.0139,
+    "high95": 953.8002,
+    "share_law_wins": 1.0,
+    "amplitude": 1.3512,
+    "amplitude_error": 0.0103,
+    "scatter_dex": 0.128
+   },
    "Gaussian process": {
     "loss": 494.339,
     "minus_law": -40.2734,
@@ -500,6 +510,16 @@
     "amplitude": 1.2406,
     "amplitude_error": 0.008,
     "scatter_dex": 0.1383
+   },
+   "Perez-Diaz+26, published, density rule": {
+    "loss": 1518.0213,
+    "minus_law": 1029.8122,
+    "low95": 820.8455,
+    "high95": 1304.0689,
+    "share_law_wins": 1.0,
+    "amplitude": 1.2575,
+    "amplitude_error": 0.0082,
+    "scatter_dex": 0.1296
    },
    "Gaussian process": {
     "loss": 482.9159,
@@ -677,6 +697,16 @@
     "amplitude_error": 0.0017,
     "scatter_dex": 0.186
    },
+   "Perez-Diaz+26, published, density rule": {
+    "loss": 15171.014,
+    "minus_law": 8287.867,
+    "low95": 6977.1372,
+    "high95": 9703.0694,
+    "share_law_wins": 1.0,
+    "amplitude": 0.8692,
+    "amplitude_error": 0.002,
+    "scatter_dex": 0.1769
+   },
    "Gaussian process": {
     "loss": 6411.7953,
     "minus_law": -471.3516,
@@ -853,6 +883,16 @@
     "amplitude_error": 0.0025,
     "scatter_dex": 0.4461
    },
+   "Perez-Diaz+26, published, density rule": {
+    "loss": 7498.0191,
+    "minus_law": 7027.9661,
+    "low95": 5922.5399,
+    "high95": 8149.4263,
+    "share_law_wins": 1.0,
+    "amplitude": 0.1207,
+    "amplitude_error": 0.0027,
+    "scatter_dex": 0.4461
+   },
    "Gaussian process": {
     "loss": 454.9335,
     "minus_law": -15.1195,
@@ -863,6 +903,32 @@
     "amplitude_error": 0.0177,
     "scatter_dex": 0.1377
    }
+  }
+ },
+ "law against Perez-Diaz+26 below 13,500 K": {
+  "SDSS: Perez-Diaz+26, published": {
+   "galaxies": 568,
+   "law lower by": 0.616
+  },
+  "SDSS: Perez-Diaz+26, published, density rule": {
+   "galaxies": 573,
+   "law lower by": 0.629
+  },
+  "DESI: Perez-Diaz+26, published": {
+   "galaxies": 6555,
+   "law lower by": 0.237
+  },
+  "DESI: Perez-Diaz+26, published, density rule": {
+   "galaxies": 6591,
+   "law lower by": 0.247
+  },
+  "JWST: Perez-Diaz+26, published": {
+   "galaxies": 223,
+   "law lower by": 0.158
+  },
+  "JWST: Perez-Diaz+26, published, density rule": {
+   "galaxies": 234,
+   "law lower by": 0.194
   }
  },
  "controls": {

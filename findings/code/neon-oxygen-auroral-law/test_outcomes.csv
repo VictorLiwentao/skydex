@@ -1,9 +1,10 @@
 test,sample,result,outcome
 Rule 1: beats a constant in > 99.9% of resamples,"SDSS, DESI, JWST","loss 55%, 35% and 41% lower; 100% of resamples in each",pass
 Rule 2: beats Pilyugin+06 (published and refitted) in > 97.5% of resamples,"SDSS, DESI, JWST","published: 56%, 44%, 55% lower; refitted eq. 14: 10%, 6%, 31% lower; > 99.9% of resamples",pass
-Rule 2 as amended: beats Perez-Diaz+26 (published and refitted) in > 97.5% of resamples,DESI (blind),published: 61% lower; refitted with four constants: 1.8% lower (95%: 1.4-2.1%),pass
-"Same comparison, not blind","SDSS, JWST",published: 67% and 94% lower; refitted: 3.9% lower (1.9-5.9%) and 0.7% lower (-1.1 to 2.4%),"SDSS better, JWST tie"
-"Perez-Diaz+26 as published, only where it gives less than 13,500 K, its stated range","SDSS, DESI, JWST","law 62%, 24% and 16% lower",law better (added later)
+Rule 2 as amended: beats Perez-Diaz+26 (published and refitted) in > 97.5% of resamples,DESI (blind),"published: 61% lower at fixed density, 55% lower with their density rule (100% of resamples for both); refitted with four constants: 1.8% lower (95%: 1.4-2.1%)",pass
+"Same comparison, not blind","SDSS, JWST","published: 67% and 94% lower at fixed density, 68% and 94% lower with their density rule; refitted: 3.9% lower (1.9-5.9%) and 0.7% lower (-1.1 to 2.4%)","SDSS better, JWST tie"
+"Perez-Diaz+26 as published, only where it gives less than 13,500 K, its stated range","SDSS, DESI, JWST","law 62%, 24% and 16% lower at fixed density, 63%, 25% and 19% lower with their density rule",law better (added later)
+Perez-Diaz+26 with their density rule: named in Amendment 1 but missing from the first version of this entry,"SDSS, DESI, JWST","loss 1518, 15171 and 7498 against 488, 6883 and 470 for the law",departure from the plan; found after submission and added
 Rule 3: at most 2% above the best flexible model,SDSS,1.1% above the Gaussian process,pass
 Rule 3: at most 2% above the best flexible model,DESI,"7.4% above the Gaussian process, 1.3% above a quadratic with six constants",fail
 Rule 4: amplitude 0.95 to 1.05,SDSS,0.999 +- 0.008,pass

@@ -68,6 +68,17 @@ for k in ("train", "SDSS", "DESI", "JWST"):
     out[k] = {"galaxies": len(data[k]), "with 4363 above 5 sigma": int((data[k].Y > 5 * 1.4 * data[k].eY).sum()), "scores": t.round(4).T.to_dict()}
     print(f"\n{k}: {len(data[k])} galaxies\n", t.round(3).to_string())
 
+out["law against Perez-Diaz+26 below 13,500 K"] = {}
+for k in ("SDSS", "DESI", "JWST"):  # the range the paper recommends; temperature as given by the paper's own formula
+    d = data[k]
+    c = loss(d.Y, predict[LAW](d), sigma(d))
+    for n in ("Perez-Diaz+26, published", "Perez-Diaz+26, published, density rule"):
+        m = predict[n](d)
+        i = temperature((m * d.Ne / d.R3 / 10).to_numpy()) < 1.35
+        gain = 1 - c[i].sum() / loss(d.Y, m, sigma(d))[i].sum()
+        out["law against Perez-Diaz+26 below 13,500 K"][f"{k}: {n}"] = {"galaxies": int(i.sum()), "law lower by": round(gain, 3)}
+print("\nbelow 13,500 K:", json.dumps(out["law against Perez-Diaz+26 below 13,500 K"], indent=1))
+
 
 def refit(R2, R3, y, s):
     grid = np.r_[0:0.3:0.05, 0.3:1.2:0.02, 1.2:6:0.3]
