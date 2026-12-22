@@ -79,7 +79,7 @@ known_check:
     - "MPC observations API: all observations filed under each of the 61 designations (last queried 03:28 UTC)"
     - "Skydex repository at commit 640b84c8 (03:59 UTC) and the pull requests then open: searched for every designation, packed designation and Rubin tracklet label"
     - "arXiv:2611.14330, arXiv:2611.38833 and arXiv:2612.01499 with their data files, and the Skydex catalogue of 526 archival precoveries (rubin-discoveries-decam-precoveries)"
-  result: "Of the 61 designations only 2025 VN47 was already on Skydex, in a DECam precovery page posted the same day (2025-vn47-decam-precovery) that does not link it to GCT0335 or DP2-V001. The other 60 appear in no Skydex file, and none of the 61 in those papers or that catalogue. The MPC held non-Rubin observations for 9 of the 61 (2014 HB209, 2014 HJ210, 2014 KG177, 2015 HE197, 2015 HK198, 2015 HN196, 2015 KG176, 2017 FN262, 2017 FP262). 2014 XU61 = GCT0084 is left out because the MPC already lists Cerati's positions for it."
+  result: "Of the 61 designations only 2025 VN47 was already on Skydex, in a DECam precovery page posted the same day (2025-vn47-decam-precovery) that did not link it to GCT0335 or DP2-V001 when this was checked. The other 60 appear in no Skydex file, and none of the 61 in those papers or that catalogue. The MPC held non-Rubin observations for 9 of the 61 (2014 HB209, 2014 HJ210, 2014 KG177, 2015 HE197, 2015 HK198, 2015 HN196, 2015 KG176, 2017 FN262, 2017 FP262). 2014 XU61 = GCT0084 is left out because the MPC already lists Cerati's positions for it."
 reported_to: "not yet. Cerati's catalogue marks 41 of these objects as already submitted to the MPC and Barbaste reports submitting three more, so the MPC may publish the same links itself."
 ---
 
@@ -96,7 +96,7 @@ For 28 objects with archival positions, one orbit (Sun and planets, DE440) was f
 
 ## Results
 - **Positions:** all 28 joint fits leave residuals of 0.03-0.13 arcsec on the MPC positions. The 24 blind predictions miss by 0.08-1.14 arcsec, median 0.15.
-- **Independent check:** the 17 DECam positions on the separate 2025 VN47 page were not used here. They fall within 0.20 arcsec of the orbit in the table, median 0.08.
+- **Independent check:** the 17 DECam positions on the separate 2025 VN47 page were not used here. They fall within 0.20 arcsec of the orbit in the table, median 0.08. Nine of them come from images whose published positions the fit did use. The other eight, four of them on nights the fit has no data for, agree equally well: within 0.20 arcsec, median 0.08.
 - **Elements:** holding the published orbit raises the median Rubin residual only from 0.067 to 0.086 arcsec. The next-best catalogue orbit has a chi-square above 27,000 in every case, against at most 5,995 for the paired one, which is under 100 in 47 of the 56 tests.
 
 | Object | Archival name | H (MPC) | a, MPC (au) | a, this fit (au) | q (au) | Arc |
@@ -112,3 +112,7 @@ For 28 objects with archival positions, one orbit (Sun and planets, DE440) was f
 - The weakest cases are 2025 OR908 (its archival positions fall in the same season as Rubin's, and its published elements fit worst) and 2026 EX177 (eight Rubin positions with 0.18 arcsec scatter even in a free fit).
 - Quoted orbit errors are formal. 2026 EC178 now lies near Neptune's 3:2 resonance, but resonance was not tested.
 - The decisive check is the MPC publishing these links with the archival positions attached.
+
+## Corrections
+
+- 2026-12-22: Added that nine of the 17 positions in the independent check share images with the fit. The other eight agree equally well, and no result changed.
