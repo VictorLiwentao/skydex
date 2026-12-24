@@ -18,8 +18,8 @@ discovered_date: '2026-12-21'
 viewer: figure
 images:
   cutout: null
-  figure: findings/assets/fashi-alfalfa-position-dependence/figure.png
-  figure_caption: The exact-coordinate fraction in reciprocal matches and the optical offsets of tied DR2 sources.
+  figure: findings/assets/fashi-alfalfa-position-dependence/shared-positions.webp
+  figure_caption: Each split ring marks a position listed identically in both radio catalogs. The three optical fields are from Legacy Surveys DR10.
 coords:
   ra_deg: null
   dec_deg: null
@@ -29,6 +29,8 @@ viewer_data: {}
 reproduce:
   command: python3 findings/code/fashi-alfalfa-position-dependence/reproduce.py
   files:
+  - path: findings/code/fashi-alfalfa-position-dependence/cover.py
+    label: Recreate the three galaxy fields and verify the radio positions
   - path: findings/code/fashi-alfalfa-position-dependence/analyze.py
     label: analyze.py
   - path: findings/code/fashi-alfalfa-position-dependence/audit.py
@@ -62,7 +64,7 @@ reproduce:
   repo: null
   data_inputs: FAST FASHI DR2 Tables 2 and 3, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
 credit:
-  observed_by: FAST Collaboration and the Arecibo ALFALFA team
+  observed_by: FAST Collaboration and the Arecibo ALFALFA team. Optical images from the DESI Legacy Imaging Surveys DR10.
   measured_by: FASHI and ALFALFA survey teams. Cross-catalog tests by Wentao Li with AI assistance.
   found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
 data:
@@ -88,6 +90,10 @@ reported_to: not yet
 
 Two large radio catalogs give exactly the same published positions for 9,127 sources. For a gas cloud with no obvious starlight, matching those coordinates alone cannot establish that two telescopes independently located the cloud.
 
+The opening images show three of those matches. In NGC 772, the shared radio position lies 33.7 arcseconds from the optical position listed by ALFALFA. The two halves of the ring have the same centre. The animation switches galaxies, with a scale bar for each field.
+
+Two follow-ups show [how the positions compare with ASKAP](https://skydex.org/fashi-alfalfa-position-dependence#followup-wallaby-offset-test) and [how hydrogen emission varies with velocity in a control galaxy](https://skydex.org/fashi-alfalfa-position-dependence#followup-kwon-arecibo-spectra).
+
 ## Introduction
 
 The [FASHI second release](https://arxiv.org/abs/2606.31539) and [ALFALFA](https://egg.astro.cornell.edu/alfalfa/data/) measure neutral hydrogen. While looking for possible hydroxyl interlopers in the dark-galaxy hunt, two matching separations led us to test whether identical positions are widespread.
@@ -95,6 +101,8 @@ The [FASHI second release](https://arxiv.org/abs/2606.31539) and [ALFALFA](https
 ## Methods
 
 We fixed a separate follow-up protocol, compared the catalogs by a direct decimal join and repeated the test using spherical separations. Among pairs within 180 arcseconds and 100 km/s we kept reciprocal angular nearest neighbors and repeated the procedure for FASHI DR1. We tested displaced sky positions, eight neighboring coordinate cells and a separate northern region.
+
+The optical images of NGC 772, NGC 4565 and NGC 5364 come from the [DESI Legacy Imaging Surveys DR10](https://www.legacysurvey.org/dr10/). We chose them to illustrate the matches after the analysis. The script `cover.py` checks both radio catalogs against `exact.csv` and uses the optical image coordinates to place the markers. The ring size is for visibility. [Imaging credits](https://www.legacysurvey.org/acknowledgment/).
 
 ## Results
 
@@ -104,6 +112,8 @@ Both methods returned 9,127 identical pairs in DR2 at five decimal places in deg
 |---|---:|---:|
 | FASHI DR1 and ALFALFA | 3,619 | 5 |
 | FASHI DR2 and ALFALFA | 28,438 | 9,079 |
+
+![Share of reciprocal radio matches with identical coordinates and the optical offsets of 9,001 matched DR2 sources with optical positions.](findings/assets/fashi-alfalfa-position-dependence/figure.png)
 
 DR1 records four decimal places and DR2 records five. The sky coverage also differs. At a common tolerance of 0.3 arcseconds the counts are 184 in DR1 and 9,080 in DR2. No neighboring cell reproduced an exact DR2 coincidence, and only two of the 9,127 unfiltered pairs have equal tabulated velocities.
 
