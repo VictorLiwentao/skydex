@@ -20,11 +20,6 @@ images:
   survey: auto
   figure: findings/assets/wasp-80b-wasp-17b-hats-6b-period-change-claims/wasp80_clock.webp
   figure_caption: "Animation. WASP-80 b transit times against a steady orbit. Moving four early times from UTC to TDB (+67 s) removes the decay in our refit. The orbit on the left is schematic."
-  figures:
-    - src: findings/assets/wasp-80b-wasp-17b-hats-6b-period-change-claims/hats6_forecast.webp
-      caption: "Animation. HATS-6 b: the published growing-orbit ephemeris (orange) against transits measured later by TESS (blue)."
-    - src: findings/assets/wasp-80b-wasp-17b-hats-6b-period-change-claims/figure.webp
-      caption: "All three planets. Orange: times and trends as published or listed (our refits for the top two). Blue: corrected times, or new TESS transits for HATS-6 b."
 coords:
   ra_deg: 303.16680
   dec_deg: -2.14444
@@ -120,6 +115,10 @@ We listed 67 claims of period change at about 3σ or more from eleven papers and
 - **HATS-6 b (shown):** 25 TESS transits from late 2025 to October 2026 arrive 257 ± 18 s before the published quadratic ephemeris (measurement error only); the rates differ by 4.5σ. No clock error is involved; the claim rested on a short baseline.
 - **WASP-17 b (inferred):** the trend needs one 2008 time that is 408 ± 24 s later than another team's epoch five orbits on. The light travel time that night was 314 s, so it may have been added twice, but the source paper does not name its time scale.
 - **Other claims:** space data also contradict published rates for TrES-2 b, KELT-1 b, TOI-1181 b, WASP-161 b, WASP-19 b, WASP-45 b, WASP-46 b and XO-3 b. The last four are less secure, and several were already doubted. Fifty claims could not be decided or tested.
+
+![Animation. HATS-6 b: the published growing-orbit ephemeris (orange) against transits measured later by TESS (blue)](assets/wasp-80b-wasp-17b-hats-6b-period-change-claims/hats6_forecast.webp)
+
+![All three planets. Orange: times and trends as published or listed (our refits for the top two). Blue: corrected times, or new TESS transits for HATS-6 b](assets/wasp-80b-wasp-17b-hats-6b-period-change-claims/figure.webp)
 
 ## Discussion
 The refits use the published error bars, as the claims did; scaled to the real scatter, the WASP-80 b signal was only −30 ± 18 ms/yr to begin with. The four corrected times still sit about 20 s early, and the authors have not been contacted. A constant period for HATS-6 b also agrees with an independent TESS survey (Jordan 2026, on Skydex: +35 ± 41 ms/yr). The next test is for the authors of the WASP-17 b light curve to confirm its time stamps.
