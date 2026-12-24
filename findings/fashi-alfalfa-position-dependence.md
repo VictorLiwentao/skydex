@@ -75,7 +75,7 @@ reproduce:
 credit:
   observed_by: FAST Collaboration and the Arecibo ALFALFA team. Optical images from the DESI Legacy Imaging Surveys DR10.
   measured_by: FASHI and ALFALFA survey teams. Cross-catalog tests by Wentao Li with AI assistance.
-  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+  found_by: Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
 data:
   survey: FASHI and ALFALFA
   release: FAST FASHI DR2 Tables 2 and 3, FASHI DR1 Table 2 and Arecibo ALFALFA alpha.100 code 1+2 Table 2. Public sources in download.py.
@@ -141,3 +141,5 @@ Of the 9,079 exact reciprocal matches, 78 lack an ALFALFA optical position and 5
 ## Corrections
 
 2026-12-22 — Updated the AI assistance credit. The analysis and results are unchanged.
+
+2026-12-24 — Added three galaxy images and a map of radio offsets, moved the original chart to Results and updated the AI acknowledgment. The sample and conclusions are unchanged.
