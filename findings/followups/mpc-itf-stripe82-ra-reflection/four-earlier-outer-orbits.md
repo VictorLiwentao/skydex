@@ -14,12 +14,14 @@ evidence:
 - label: Independent telescope
   value: 20 MegaCam measurements in 16 exposures agree within 0.30 arcsec. Four exposures each contain two targets.
 images:
-  figure: findings/followups/mpc-itf-stripe82-ra-reflection/assets/four-earlier-outer-orbits/earlier.webp
-  figure_caption: The top row excludes the nights of the matched tracklets. The lower row uses 2003 and 2004 CFHT images. The markers show predictions based only on later observations.
+  figure: findings/followups/mpc-itf-stripe82-ra-reflection/assets/four-earlier-outer-orbits/tk115-track.webp
+  figure_caption: "Four CFHT exposures of the 2014 TK115 candidate. Brackets and open circles mark predictions. Gold dots show measured positions."
 reproduce:
   command: python3 findings/followups/mpc-itf-stripe82-ra-reflection/code/four-earlier-outer-orbits/verify.py
   data_inputs: MPC ITF, MPCORB and OBS80 records, JPL SBDB and DE440s, SDSS Stripe 82, CFHT MegaCam and Gaia DR3.
   files:
+  - path: findings/followups/mpc-itf-stripe82-ra-reflection/code/four-earlier-outer-orbits/presentation.py
+    label: "Replay the four MegaCam exposures and draw the orbital overview"
   - path: findings/followups/mpc-itf-stripe82-ra-reflection/code/four-earlier-outer-orbits/2010PP81.jpl
     label: 2010PP81.jpl
   - path: findings/followups/mpc-itf-stripe82-ra-reflection/code/four-earlier-outer-orbits/2010PP81.mpc
@@ -154,6 +156,8 @@ reproduce:
 
 For 2014 TK115, the published observations in the [Minor Planet Center](https://minorplanetcenter.net/) file begin in November 2013. On 12 September 2004, an object at the predicted position moved 7.8 arcsec in 115 minutes across four Canada–France–Hawaii Telescope (CFHT) exposures. The same track reaches back to July 2004.
 
+The animation holds the sky fixed while the point of light moves. The brackets follow the position predicted from later measurements. On the right, the gold dot with a halo shows the position measured in the current exposure. The two views use different angular scales.
+
 ## Earlier observations
 
 I applied [David Jiménez Alba’s coordinate correction](https://doi.org/10.5281/zenodo.25183747) to Sloan Digital Sky Survey records. Comparing 136,875 groups of observations with 8,833 known orbits yielded repeated matches for 15 bodies. Across 2,000 displaced trials, only one trial had any repeated match. I followed up four potential extensions of at least four calendar years, excluding [2013 RE124](https://skydex.org/mpc-itf-stripe82-ra-reflection#followup-2013-re124-sdss-precovery).
@@ -165,11 +169,17 @@ I applied [David Jiménez Alba’s coordinate correction](https://doi.org/10.528
 | (543734) 2014 OL394 | 2010-06-15 | 2005-09-26 | 11.41 → 16.13 |
 | 2010 VE253 | 2009-09-15 | 2004-07-18 | 16.49 → 21.65 |
 
+![Four model orbits seen from above the ecliptic alongside the proposed increase in years of observations.](findings/followups/mpc-itf-stripe82-ra-reflection/assets/four-earlier-outer-orbits/four-orbits.webp)
+
+The dots show model positions every two years from 2004 to 2026, using fixed orbital elements from MPCORB. The bars compare the published and proposed spans. The model gives an overview. The test below makes its predictions independently of the early images.
+
 ## Testing predictions on other nights
 
 I fitted each orbit using only later observations from the MPC. I stacked Sloan images along the predicted path after excluding the matched nights. For the first three objects the central signal exceeded every local control, including in separate seasons. Only one other night covered 2010 VE253, which failed this test.
 
 I then checked every pre-2005 MegaCam footprint returned by [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/ssois/). Positions calibrated with Gaia stars independently support 2014 TK115, 2010 PP81 and 2010 VE253 on multiple nights each. All eight possible exposures of 2014 OL394 missed the detector.
+
+![Sloan stacks excluding the matched nights above, and independent CFHT images from 2003 and 2004 below. Markers show the predictions.](findings/followups/mpc-itf-stripe82-ra-reflection/assets/four-earlier-outer-orbits/earlier.webp)
 
 ## What the extra years buy
 
@@ -177,4 +187,8 @@ Giving every night the same weight, the formal semimajor-axis uncertainty shrink
 
 These are proposed earlier observations of known bodies. I found no earlier report of the same links in the sources checked. Priority remains uncertain. No measurements have been submitted to the MPC.
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-24 — Added the 2014 TK115 image sequence and four-orbit comparison, retained the original stacks and updated the AI acknowledgment. The measurements and conclusions are unchanged.

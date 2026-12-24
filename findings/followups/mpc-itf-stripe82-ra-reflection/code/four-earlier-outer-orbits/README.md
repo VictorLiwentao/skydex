@@ -1,6 +1,6 @@
 # Testing the early observations
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
 
 ## Replay
 
@@ -29,3 +29,9 @@ The four .mpc files are unmodified 80-column observation rows from the [MPC API]
 ## Prior work and credit
 
 Checked on 24 December 2026 against the Skydex index, the parent, its RE124 follow-up, Karan Singh’s [four unmirrored objects](https://skydex.org/mpc705-four-unmirrored-tnos), the [61 identification table](https://github.com/macrogrants/skydex/blob/main/findings/code/archival-tnos-matched-to-rubin-designations/identifications.csv), current MPC observations, JPL SBDB, arXiv metadata and Zenodo exact designation searches. None of these checks identified the same early arcs for these four targets. Some OpenAlex requests failed. No claim of first publication or of discovering the bodies is made. The original observers, SDSS, CFHT/MegaCam, CADC, Gaia and DPAC, CDS VizieR, MPC and JPL supplied the data. Archive cutouts should remain credited to their providers.
+
+## Reproduce the animations
+
+Run `python3 presentation.py --gif` after `rerun.py` in the working copy. Omit the flag for WebP alone. The script checks four [CFHT MegaCam](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/) files against cfmanifest.csv and repeats the local Gaia registration. The exposures start at the UTC times shown. Each image uses the same tangent plane and stretch after subtracting a broad Gaussian smoothing (13 pixels) from a narrow one (1.6 pixels) and dividing by a robust local sky scatter. Invalid pixels are replaced by the frame median before smoothing. This display does not enter the centroid fit. Times between frames are compressed for readability.
+
+The track uses the predicted and measured coordinates in megacam.csv relative to the mean prediction. The separate orbital overview advances mean anomaly from the tabulated epoch at the fixed MPCORB mean motion, solves Kepler’s equation and projects onto the ecliptic. The spans are the rounded values in the article. Use the full orbit calculation for astrometry.
