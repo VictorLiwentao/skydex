@@ -12,12 +12,17 @@ uat:
   - Black holes
 discoverer: "Wentao Li (@VictorLiwentao)"
 discovered_date: "2026-12-24"
-viewer: data-plot
+viewer: figure
 images:
-  cutout: findings/assets/gaia-dr4-heavy-sb1-light-test/field.webp
-  cutout_label: "Legacy Surveys DR10 · grz · Gaia 3179591300281505664"
-  fov_arcsec: 512
-  scale_label: "1′"
+  cutouts:
+    - src: findings/assets/gaia-dr4-heavy-sb1-light-test/3179591300281505664.webp
+      label: "Gaia 3179591300281505664 · DR10 grz · 8.53′"
+      crosshair: [0.500003, 0.500003]
+    - src: findings/assets/gaia-dr4-heavy-sb1-light-test/5551991527895001728.webp
+      label: "Gaia 5551991527895001728 · DR10 grz · 8.53′"
+      crosshair: [0.500000, 0.500000]
+  figure: findings/assets/gaia-dr4-heavy-sb1-light-test/orbit-sizes.webp
+  figure_caption: "The two models compare orbital sizes at equal fractions of a period. Gold dots on the graph mark these systems among all 408."
 identifiers:
   - "gaiadr4.nss_two_body_orbit, AstroSpectroSB1"
 summary_rows:
@@ -461,6 +466,8 @@ viewer_data:
 reproduce:
   command: "python3 findings/code/gaia-dr4-heavy-sb1-light-test/standalone.py"
   files:
+    - path: findings/code/gaia-dr4-heavy-sb1-light-test/presentation.py
+      label: "Compare two orbital models and plot all 408 systems"
     - path: findings/code/gaia-dr4-heavy-sb1-light-test/orbits.py
       label: "Draw the 408 orbit shapes and animate the RAVE example"
     - path: findings/code/gaia-dr4-heavy-sb1-light-test/standalone.py
@@ -483,9 +490,9 @@ reproduce:
       label: "Survey links, formulas, selection and test limitations"
   data_inputs: "ESA Gaia DR4 NSS and source tables, RAVE DR6 III/283, GALAH DR4 allspec 240705, LAMOST DR11 LRS stellar v1.0"
 credit:
-  observed_by: "ESA Gaia mission and DPAC, RAVE Collaboration, GALAH Collaboration, LAMOST Collaboration"
-  measured_by: "Catalog positions, orbital solutions and spectroscopy by the survey teams. Analysis by Wentao Li with AI assistance from GPT-Astra 6.3."
-  found_by: "Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3."
+  observed_by: "ESA Gaia mission and DPAC, RAVE Collaboration, GALAH Collaboration, LAMOST Collaboration and DESI Legacy Imaging Surveys"
+  measured_by: "Catalog positions, orbital solutions and spectroscopy by the survey teams. Analysis by Wentao Li with AI assistance from GPT-6.3 Astra (OpenAI)."
+  found_by: "Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)."
 data:
   survey: "Gaia, RAVE, GALAH, LAMOST, DESI Legacy Imaging Surveys"
   release: "Gaia DR4, RAVE DR6, GALAH DR4, LAMOST DR11, Legacy Surveys DR10"
@@ -501,11 +508,15 @@ reported_to: "not yet"
 
 A star orbiting a dark companion should move as far across the sky as its measured speed and orbital tilt predict. In 87 of 204 selected binaries the centre of light moves too little, even after allowing generous errors.
 
+The fields show two unresolved binaries. In the diagrams, the gold path traces the centre of light. The blue-green path shows the orbit inferred for the visible star. We give each system one full turn per loop to compare the shapes. Their actual periods differ.
+
+The graph below the orbits plots the ratio of those sizes against the spectroscopic mass function. The dashed line marks equal sizes. Blue points represent the controls and purple points the high mass function sample. Gold highlights the examples.
+
 ## Introduction
 
 A large spectroscopic mass function can suggest a massive companion. If both stars shine, the centre of light can follow a much smaller orbit than the star whose absorption lines dominate the spectrum. This audit applies that familiar geometric check to a broad [Gaia DR4](https://arxiv.org/abs/2612.04623) sample, complementing [earlier candidate checks](https://doi.org/10.5281/zenodo.25422450) and [LAMOST follow-up](https://arxiv.org/abs/2612.09854).
 
-The [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) field shows Gaia 3179591300281505664. The star saturates the detector. Its orbit is far too small to resolve here. The diagram compares two fitted sizes in the orbital plane over one 862-day cycle. The centre of light traces just **29%** of the semimajor axis inferred for the visible star. For this system RAVE measured 67.13 ± 1.56 km/s at an epoch when the Gaia orbit predicts 68.60 km/s.
+The first [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) field shows Gaia 3179591300281505664. The star saturates the detector. Its orbit is far too small to resolve here. The diagram compares two fitted sizes in the orbital plane over one 862-day cycle. The centre of light traces just **29%** of the semimajor axis inferred for the visible star. For this system RAVE measured 67.13 ± 1.56 km/s at an epoch when the Gaia orbit predicts 68.60 km/s.
 
 ![A fixed optical field and an animated orbital model for Gaia 3179591300281505664. The two semimajor axes are 0.344 and 1.201 milliarcseconds.](findings/assets/gaia-dr4-heavy-sb1-light-test/orbit.webp)
 
@@ -528,3 +539,7 @@ RAVE and GALAH supplied usable spectra for nine high-mass-function systems. Eigh
 ## Discussion
 
 The short orbits challenge a simple dark binary interpretation. Light from a second star, a third body, blended velocities or biased astrometry can all contribute. The size ratio and mass function share inputs, and matching does not control stellar type. These counts cannot measure the fraction of black holes. Repeated spectra resolving both stars would test the luminous-companion explanation.
+
+## Corrections
+
+2026-12-24 — Added a second star field and two orbital models above the sample plot. Retained the 408 plotted values and updated the AI acknowledgment. The measurements and conclusions are unchanged.
