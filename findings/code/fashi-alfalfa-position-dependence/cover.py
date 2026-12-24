@@ -1,8 +1,8 @@
-"""Make the square radio catalog comparison from survey tables and optical FITS.
+"""Make the optical cutouts, offset plot and coordinate comparison from survey tables and optical FITS.
 
 Run reproduce.py first. From this directory, run python3 cover.py
-with Python 3.12, NumPy, SciPy, matplotlib, astropy, Pillow and requests.
-The output is shared-positions.webp in the working directory.
+with Python 3.12, pandas, NumPy, SciPy, matplotlib, astropy, Pillow and requests.
+Run from the code directory. This writes five WebP files there.
 """
 
 import csv
@@ -209,10 +209,153 @@ def draw(folder, idx, row):
     return frame
 
 
+def sky_frames(folder, rows):
+    """Square, north-up optical fields. Skydex draws each radio crosshair."""
+    for name, agc, width, url, digest, p, q in rows:
+        w, rgb = optical(folder / f"{agc}.fits", url, digest)
+        lo = (1024 - width) // 2
+        assert 2 * lo + width == 1024
+        x, y = w.all_world2pix([[float(p[0]), float(p[1])]], 0)[0]
+        # Web pixels run from the top. FITS pixel 0 has its centre half a pixel in.
+        u, v = (x + 0.5 - lo) / width, 1 - (y + 0.5 - lo) / width
+        assert 0 < u < 1 and 0 < v < 1
+        length = abs(w.pixel_scale_matrix[0, 0]) * 3600 * width
+        print(
+            name,
+            "field width",
+            round(length, 3),
+            "arcsec, marker",
+            round(u, 6),
+            round(v, 6),
+        )
+        f = plt.figure(figsize=(5.12, 5.12), dpi=100)
+        ax = f.add_axes([0, 0, 1, 1])
+        ax.imshow(
+            rgb[lo : lo + width, lo : lo + width],
+            origin="lower",
+            interpolation="lanczos",
+            interpolation_stage="rgba",
+        )
+        ax.axis("off")
+        f.canvas.draw()
+        data = Image.fromarray(np.asarray(f.canvas.buffer_rgba())[:, :, :3].copy())
+        data.save(name.lower().replace(" ", "") + ".webp", quality=93, method=6)
+        plt.close(f)
+
+
+def offsets(rows):
+    """Radio positions relative to the listed optical counterparts, for mutual pairs."""
+    import pandas as pd
+    from astropy.coordinates import SkyCoord
+
+    d = pd.read_csv(HERE / "results" / "fashi2_mutual.csv")
+    t = d.loc[d.same & d.offset_to_OC.notna()].copy()
+    assert len(d) == 28438 and d.same.sum() == 9079 and len(t) == 9001
+    opt = SkyCoord(t.A_RAdeg_OC, t.A_DECdeg_OC, unit="deg")
+    radio = SkyCoord(t.ra, t.dec, unit="deg")
+    east, north = opt.spherical_offsets_to(radio)
+    x, y = -east.arcsec, north.arcsec
+    sep = opt.separation(radio).arcsec
+    assert np.allclose(sep, t.offset_to_OC, atol=0.0001)
+    outside = sep > 45
+    assert outside.sum() == 562 and (sep > 90).sum() == 17
+    fig = plt.figure(figsize=(9, 9), dpi=110, facecolor=NIGHT)
+
+    def text(x, y, s, size, color=INK, bold=False, align="left"):
+        fig.text(
+            x,
+            y,
+            s,
+            ha=align,
+            va="center",
+            color=color,
+            weight="bold" if bold else "normal",
+            fontsize=size,
+        )
+
+    text(0.055, 0.937, "Radio positions relative to starlight", 24, INK, True)
+    text(
+        0.057, 0.88, "9,001 pairs aligned on their optical counterparts", 16, "#b7cadc"
+    )
+    a = fig.add_axes([0.05, 0.153, 0.90, 0.683], facecolor=NIGHT)
+    a.set(aspect="equal", xlim=(-115, 115), ylim=(-95, 95))
+    a.axis("off")
+    for r in [15, 30, 45, 60, 75, 90]:
+        a.add_patch(
+            plt.Circle(
+                (0, 0), r, color="#445369", fill=False, lw=0.72, alpha=0.63, zorder=0
+            )
+        )
+    for i in range(0, 180, 30):
+        ang = np.deg2rad(i)
+        a.plot(
+            np.array([-90, 90]) * np.cos(ang),
+            np.array([-90, 90]) * np.sin(ang),
+            lw=0.68,
+            color="#344359",
+            alpha=0.66,
+            zorder=0,
+        )
+    for sel, c, sz, alpha in [
+        (~outside, CYAN, 10, 0.27),
+        (outside & (sep <= 90), GOLD, 13, 0.8),
+    ]:
+        a.scatter(x[sel], y[sel], s=sz, c=c, edgecolors="none", alpha=alpha)
+    a.add_patch(
+        plt.Circle((0, 0), 45, fill=False, lw=1.35, color="#fcc88c", ls=(0, (3, 3)))
+    )
+    a.text(-104, 80, "N ↑   E ←", fontsize=12, color="#a8bfd2")
+    a.text(-104, -82, "90″ radius", fontsize=12, color="#a8bfd2")
+    a.plot(0, 0, marker="+", ms=12, mew=2.2, c=NIGHT, zorder=5)
+    for row, (tx, ty) in zip(rows, [(68, 51), (48, 77), (61, -58)]):
+        name, agc, _, _, _, _, _ = row
+        (i,) = np.flatnonzero(
+            (t.A_AGC == agc) & (t.fid == next(g[2] for g in FIELDS if g[0] == agc))
+        )
+        a.plot(x[i], y[i], "o", ms=10, mec=NIGHT, mfc="none", mew=4, zorder=5)
+        a.plot(x[i], y[i], "o", ms=10, mec=INK, mfc="none", mew=1.8, zorder=6)
+        ann = a.annotate(
+            f"{name}\n{sep[i]:.1f}″",
+            xy=(x[i], y[i]),
+            xytext=(tx, ty),
+            fontsize=13.5,
+            weight="bold",
+            ha="left",
+            va="center",
+            color=INK,
+            arrowprops={"arrowstyle": "-", "color": INK, "shrinkB": 7, "lw": 1.3},
+            bbox={"fc": NIGHT, "ec": "none", "alpha": 0.86, "pad": 2},
+            zorder=4,
+        )
+        ann.arrow_patch.set_path_effects(
+            [pe.Stroke(linewidth=3, foreground=NIGHT), pe.Normal()]
+        )
+    text(0.055, 0.111, "●  8,439 within 45″", 17, CYAN, True)
+    text(0.945, 0.111, "●  562 beyond 45″", 17, GOLD, True, "right")
+    text(
+        0.055,
+        0.051,
+        "Counts include the 17 positions beyond the edge of the map.",
+        13,
+        "#adbed3",
+    )
+    fig.canvas.draw()
+    panel = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
+    plt.close(fig)
+    for quality in [92, 90, 88, 85, 82, 78, 74]:
+        panel.save("radio-offsets.webp", quality=quality, method=6)
+        if Path("radio-offsets.webp").stat().st_size < 149000:
+            break
+    else:
+        raise ValueError("Check Skydex file size limit")
+
+
 def main():
     table = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "input"
     folder = Path(sys.argv[2]) if len(sys.argv) > 2 else table
     rows = check_catalogs(table)
+    sky_frames(folder, rows)
+    offsets(rows)
     frames = [draw(folder, i, row) for i, row in enumerate(rows)]
     dest = Path("shared-positions.webp")
     for quality in [87, 86, 84, 82, 80, 78, 76, 74, 70, 66, 62, 58, 54]:

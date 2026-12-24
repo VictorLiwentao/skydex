@@ -17,9 +17,18 @@ github:
 discovered_date: '2026-12-21'
 viewer: figure
 images:
-  cutout: null
-  figure: findings/assets/fashi-alfalfa-position-dependence/shared-positions.webp
-  figure_caption: Each split ring marks a position listed identically in both radio catalogs. The three optical fields are from Legacy Surveys DR10.
+  cutouts:
+    - src: findings/assets/fashi-alfalfa-position-dependence/ngc772.webp
+      label: "NGC 772 · Legacy Surveys DR10 grz · 5.04′ across"
+      crosshair: [0.584448, 0.427231]
+    - src: findings/assets/fashi-alfalfa-position-dependence/ngc4565.webp
+      label: "NGC 4565 · Legacy Surveys DR10 grz · 15.77′ across"
+      crosshair: [0.515700, 0.477776]
+    - src: findings/assets/fashi-alfalfa-position-dependence/ngc5364.webp
+      label: "NGC 5364 · Legacy Surveys DR10 grz · 6.19′ across"
+      crosshair: [0.540180, 0.535001]
+  figure: findings/assets/fashi-alfalfa-position-dependence/radio-offsets.webp
+  figure_caption: "Each dot shows a shared radio position relative to its optical counterpart. The three labeled points match the galaxy images."
 coords:
   ra_deg: null
   dec_deg: null
@@ -30,7 +39,7 @@ reproduce:
   command: python3 findings/code/fashi-alfalfa-position-dependence/reproduce.py
   files:
   - path: findings/code/fashi-alfalfa-position-dependence/cover.py
-    label: Recreate the three galaxy fields and verify the radio positions
+    label: Recreate the galaxy images, radio offset map and coordinate animation
   - path: findings/code/fashi-alfalfa-position-dependence/analyze.py
     label: analyze.py
   - path: findings/code/fashi-alfalfa-position-dependence/audit.py
@@ -90,7 +99,7 @@ reported_to: not yet
 
 Two large radio catalogs give exactly the same published positions for 9,127 sources. For a gas cloud with no obvious starlight, matching those coordinates alone cannot establish that two telescopes independently located the cloud.
 
-The opening images show three of those matches. In NGC 772, the shared radio position lies 33.7 arcseconds from the optical position listed by ALFALFA. The two halves of the ring have the same centre. The animation switches galaxies, with a scale bar for each field.
+The images cycle through three galaxies. Each crosshair marks the position that both radio catalogs report. In NGC 772 it falls 33.7 arcseconds from the optical position listed by ALFALFA. The map places every optical counterpart at the same central point so you can compare these offsets.
 
 Two follow-ups show [how the positions compare with ASKAP](https://skydex.org/fashi-alfalfa-position-dependence#followup-wallaby-offset-test) and [how hydrogen emission varies with velocity in a control galaxy](https://skydex.org/fashi-alfalfa-position-dependence#followup-kwon-arecibo-spectra).
 
@@ -102,7 +111,7 @@ The [FASHI second release](https://arxiv.org/abs/2606.31539) and [ALFALFA](https
 
 We fixed a separate follow-up protocol, compared the catalogs by a direct decimal join and repeated the test using spherical separations. Among pairs within 180 arcseconds and 100 km/s we kept reciprocal angular nearest neighbors and repeated the procedure for FASHI DR1. We tested displaced sky positions, eight neighboring coordinate cells and a separate northern region.
 
-The optical images of NGC 772, NGC 4565 and NGC 5364 come from the [DESI Legacy Imaging Surveys DR10](https://www.legacysurvey.org/dr10/). We chose them to illustrate the matches after the analysis. The script `cover.py` checks both radio catalogs against `exact.csv` and uses the optical image coordinates to place the markers. The ring size is for visibility. [Imaging credits](https://www.legacysurvey.org/acknowledgment/).
+The optical images of NGC 772, NGC 4565 and NGC 5364 come from the [DESI Legacy Imaging Surveys DR10](https://www.legacysurvey.org/dr10/). We chose them to illustrate the matches after the analysis. The script `cover.py` checks both radio catalogs against `exact.csv` and uses the optical image coordinates to place the markers. The map includes reciprocal pairs with identical radio coordinates and a listed optical counterpart. It shows offsets out to 90 arcseconds. The totals include all 17 pairs beyond that radius. [Imaging credits](https://www.legacysurvey.org/acknowledgment/).
 
 ## Results
 
@@ -120,6 +129,10 @@ DR1 records four decimal places and DR2 records five. The sky coverage also diff
 All ten pairs printed in Zhang et al. Table 3 pass our cuts. Five are exact in the full source catalogs. Separate 3 arcminute cuts on each coordinate still give 9,079 exact pairs among 28,445 reciprocal matches. We also matched all [28,352 Table 3 associations](https://zcp521.github.io/fashi) by both IDs. Comparing the original five-decimal coordinates gives 9,062 exact pairs (31.96%), including 78 without an optical position. Our selection shares 28,233 pairs with Table 3.
 
 Applying [Joseph Barbere’s beam-blending cuts](https://github.com/joebarbere/jansky-research/tree/bfb1b79771bfc318735bdc1cdff0607c5f2fc9ba/papers/hiblend) to the Cornell coordinates also reproduces his 22,889-pair sample size. With a 90 arcsecond limit, ALFALFA code 1 and the additional FAST quality cuts, 8,105 pairs (35.41%) have identical coordinates.
+
+The catalogs list the same right ascension (RA) and declination (Dec) for each of these examples. The two halves of each ring mark the shared coordinate. Its size is for visibility.
+
+![FASHI and ALFALFA coordinates on the same three optical fields. Each frame shows a different galaxy.](findings/assets/fashi-alfalfa-position-dependence/shared-positions.webp)
 
 ## Discussion
 
