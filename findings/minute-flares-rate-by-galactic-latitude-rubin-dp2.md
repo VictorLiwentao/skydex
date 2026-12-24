@@ -43,16 +43,12 @@ summary_rows:
     value: "4.5 minutes"
 viewer_data: {}
 reproduce:
-  command: "python3 findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/fit_rates.py"
+  command: null
   files:
-    - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/fit_rates.py
-      label: Rates from the binned counts (runs without Rubin access)
     - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/binned.json
       label: Flare counts and simulated effective exposure
     - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/dia_object_ids.csv
       label: Rubin object IDs of the 296 flares
-    - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/pipeline/README.md
-      label: Search and simulation scripts (need Rubin data rights to rerun)
   repo: null
   data_inputs: "Rubin DP2 DiaSource table, 398,436,146 rows"
 credit:
@@ -100,3 +96,6 @@ These rates are lower limits. Stars seen active on more than one night were drop
 
 ## Acknowledgement
 This entry is based in part on proprietary Rubin Observatory Legacy Survey of Space and Time (LSST) data and was prepared in accordance with the Rubin data rights and access policies. Rubin Observatory is funded by the U.S. National Science Foundation and the U.S. Department of Energy. Data release: https://rtn-115.lsst.io
+
+## Corrections
+- 2026-12-24: The analysis scripts were removed from this entry. The results are unchanged.
