@@ -16,12 +16,18 @@ evidence:
 - label: ASKAP controls
   value: Two control cube centroids within 6.2 km/s of Arecibo.
 images:
-  figure: findings/followups/fashi-alfalfa-position-dependence/assets/kwon-arecibo-spectra/profiles.png
-  figure_caption: Catalog recovery by strength of the original radio lines. Three unmatched candidate profiles are shown below. The gray strip marks missing spectral channels.
+  figure: findings/followups/fashi-alfalfa-position-dependence/assets/kwon-arecibo-spectra/spectra.webp
+  figure_caption: One row per pair, ordered by mean line width. Brighter pixels show stronger Arecibo emission. Cyan ticks indicate FAST matches.
 reproduce:
   command: python3 findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/replay.py
-  data_inputs: NASA/IPAC NED ALFALFA 2018 spectra, Kwon candidate list, FASHI DR2 crossmatch, CASDA catalogs and CADC WALLABY cubes.
+  data_inputs: NASA/IPAC NED ALFALFA 2018 spectra, Kwon candidate list, FASHI DR2 crossmatch, CASDA catalogs and CADC WALLABY cubes. Optical background from Legacy Surveys DR10.
   files:
+  - path: findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/spectra_map.py
+    label: Render both sets of 127 Arecibo profiles
+  - path: findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/lines.csv
+    label: Binned spectra in units of local noise
+  - path: findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/channels.py
+    label: Animate the ASKAP cube over a Legacy Surveys image
   - path: findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/README.md
     label: README.md
   - path: findings/followups/fashi-alfalfa-position-dependence/code/kwon-arecibo-spectra/requirements.txt
@@ -79,6 +85,10 @@ I summed the signal within a window 1.5 times the published line width, centered
 
 At the primary cutoff, only the comparison source matched in 58 pairs. Only the candidate matched in three. Repeating the test with windows one and two line widths across gave gaps of 43.3 and 41.4 percentage points. The difference persists after checking the spectra. The surveys differ in coverage, resolution, interference and how they select sources. [FASHI DR2](https://arxiv.org/abs/2606.31539) combines blind searches with optically guided extractions.
 
+In the paired image above, each row compares a candidate on the left with its control on the right. The color scale uses each spectrum’s own noise. A bright stripe indicates line strength relative to that noise. A cyan tick marks a FAST match. The match counts differ even in rows with clear lines on both sides.
+
+![FAST recovery by Arecibo line strength with three unmatched candidate spectra. Gray shading marks missing channels.](findings/followups/fashi-alfalfa-position-dependence/assets/kwon-arecibo-spectra/profiles.png)
+
 ## Can the identical radio positions account for the difference?
 
 The [parent analysis](https://skydex.org/fashi-alfalfa-position-dependence) found identical coordinates in many FASHI and ALFALFA records. In the 127 pairs, 11 candidate and 28 control matches have exactly equal radio coordinates. Counting only matches with different coordinates leaves **40 candidates and 78 controls**. The gap is 29.9 percentage points, with a 15.7–42.5 point range across 20,000 resamples of 17 sky regions. Requiring more than 15″ separation leaves 38 versus 70. All 127 pairs stay in each denominator.
@@ -90,6 +100,10 @@ These are exploratory splits. Exact coordinate agreement alone cannot account fo
 ## Independent telescope checks
 
 The WALLABY pilot catalogs match two controls and no candidates in the sample. I remeasured both ASKAP control cubes using the published masks. Their line centers agree with Arecibo within 6.2 km/s. Six candidates fall inside nominal field outlines, but local sensitivity is unverified. These data cannot set candidate flux limits.
+
+![Hydrogen emission in AGC 225319 at successive velocities. The shaded band tracks the channels shown over the optical galaxy.](findings/followups/fashi-alfalfa-position-dependence/assets/kwon-arecibo-spectra/hydrogen.webp)
+
+AGC 225319 is one of the two **control galaxies**. The contours show neutral hydrogen from the same radio observation at different Doppler velocities. The optical background comes from Legacy Surveys DR10. The dashed circle gives the ASKAP beam size. These frames trace a spectrum, so elapsed time has no physical meaning here.
 
 AGC 311353 scores 11.9 in Arecibo despite lacking a FAST catalog match. [Wolk reports a separate Apertif detection](https://skydex.org/hi-dark-apertif-fashi-wallaby-census). The missing FAST association cannot by itself show the Arecibo detection is false. A [separate Skydex analysis](https://skydex.org/fashi-dr1-dark-galaxy-candidates-dr2-audit) reports a recovery gap for a different candidate list selected from FASHI DR1.
 

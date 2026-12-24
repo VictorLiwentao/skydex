@@ -40,3 +40,11 @@ askap.csv and strict.csv give the broad and tight pairs. Coordinates are degrees
 summaries.csv gives counts and medians. The labels Same, Distinct and Unpaired refer to the FAST versus Arecibo H I position comparison. Values le1, le30 and le60 count pairs within those arcsecond radii. The optical annulus is from one to √2 arcsec, with the same nominal area as the inner circle. Neither optical selection nor aperture geometry exactly reproduces the DR2 survey paper.
 
 These data come from FAST, Arecibo, WAVES South via CDS VizieR, the Australian SKA Pathfinder operated by CSIRO, WALLABY through CASDA, DESI via NOIRLab Astro Data Lab and SDSS via SkyServer. The measurements concern relative catalog positions. No pointing error, change to individual coordinates or claim of first priority follows.
+
+## Reproduce the new graphics
+
+Run `python positions.py` in a working copy for the three offset maps. Each segment runs from the east and north offsets in askap.csv to the trial coordinates, plotted in a tangent plane. The counts and medians use the full table, including points beyond the central 168 arcsec square.
+
+Run `python positions.py . --gif` to retrieve the two optical fields and render the coordinate comparison in WebP and GIF. We chose FASHI 20260117401 and 20260123993 to illustrate improvement and worsening. The marker positions are projected through each image's world coordinate system. The script checks both initial and trial angular separations against the table to within 0.05 arcsec. The optical images remain fixed through the animation.
+
+The optical fields come from the [DESI Legacy Imaging Surveys DR10](https://www.legacysurvey.org/dr10/) viewer, using the g, r and z coadds. The optical images provide sky context only. They do not enter any test statistic. The script records the FITS URLs and SHA-256 values, smooths each band by 0.88 pixels and uses an asinh stretch with z, r, g mapped to red, green, blue. North is up and east is left. The imaging was obtained at the Blanco telescope at CTIO with DECam. See the [Legacy Surveys acknowledgments and data credits](https://www.legacysurvey.org/acknowledgment/).

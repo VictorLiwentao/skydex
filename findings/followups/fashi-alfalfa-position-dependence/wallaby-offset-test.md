@@ -14,12 +14,14 @@ evidence:
 - label: Signal strength check
   value: In 76 pairs matched by field and FAST signal-to-noise, 63 different-coordinate and 29 identical-coordinate sources move closer.
 images:
-  figure: findings/followups/fashi-alfalfa-position-dependence/assets/wallaby-offset-test/offsets.png
-  figure_caption: Each curve gives the fraction of sources inside the indicated distance from ASKAP. Dots show median separations. The groups compare FASHI and ALFALFA radio coordinates.
+  figure: findings/followups/fashi-alfalfa-position-dependence/assets/wallaby-offset-test/positions.webp
+  figure_caption: Two examples of the same trial offset. The white cross marks ASKAP. Only the FAST coordinate changes between frames.
 reproduce:
   command: python3 findings/followups/fashi-alfalfa-position-dependence/code/wallaby-offset-test/replay.py
-  data_inputs: FASHI DR1 and DR2, ALFALFA α.100, ASKAP WALLABY pilot DR1 and PDR2, WAVES South, DESI DR1 and SDSS DR18.
+  data_inputs: FASHI DR1 and DR2, ALFALFA α.100, ASKAP WALLABY pilot DR1 and PDR2, WAVES South, DESI DR1 and SDSS DR18. Optical background from Legacy Surveys DR10.
   files:
+  - path: findings/followups/fashi-alfalfa-position-dependence/code/wallaby-offset-test/positions.py
+    label: Draw the offset map and blink two real galaxy fields
   - path: findings/followups/fashi-alfalfa-position-dependence/code/wallaby-offset-test/README.md
     label: README.md
   - path: findings/followups/fashi-alfalfa-position-dependence/code/wallaby-offset-test/requirements.txt
@@ -60,9 +62,17 @@ I searched all 156,411 FAST sources against 2,824 distinct WALLABY pilot records
 | Different radio positions | 94/122 | 26.16″ | 21.72″ |
 | Identical to five decimals | 37/100 | 12.58″ | 16.33″ |
 
+In the two [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) fields, the shift reduces the left galaxy’s separation from 34.1″ to 25.4″ and increases the right galaxy’s from 10.1″ to 20.7″. Both skies stay fixed. I selected these examples to show the two possible outcomes.
+
+![Original offsets and trial positions relative to ASKAP. Each line ends in a dot at the shifted position.](findings/followups/fashi-alfalfa-position-dependence/assets/wallaby-offset-test/vectors.webp)
+
+The plots centre each source on its ASKAP reference point. The dots show where the FAST coordinates land after the trial shift. The central 168″ square shows the concentration near the origin. The counts and medians include all 401 sources.
+
 The 179 sources outside the Arecibo pairs had median FAST offsets of 14.18″ west and 6.89″ north of ASKAP. The three other sign choices gave median separations of 27.40″ to 35.79″. Moving the FAST catalog 15 arcmin east or west before matching yielded one association each in this group.
 
 The fraction moving closer varied by field, from 27/54 in NGC 4808 to 42/54 in NGC 4636 and 56/71 in NGC 5044. The median fell in each. Excluding any Arecibo neighbor within 6 arcmin and 300 km/s gave 122/175 closer. Among the other two groups I paired 76 sources in each by field and FAST signal-to-noise within a factor of 1.25. The contrast persisted, with 63 improving in the different-coordinate group and 29 in the identical group. This last check was exploratory.
+
+![Fraction of sources within each distance of ASKAP before and after the shift. Dots give the medians.](findings/followups/fashi-alfalfa-position-dependence/assets/wallaby-offset-test/offsets.png)
 
 ## How far does the result carry?
 
