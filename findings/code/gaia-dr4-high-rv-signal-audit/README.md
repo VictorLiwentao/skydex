@@ -1,6 +1,6 @@
 # Checking extreme Gaia DR4 velocities
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
 
 ## Reproduce the measurements
 
@@ -37,3 +37,7 @@ This work has made use of data from the European Space Agency mission [Gaia](htt
 Guoshoujing Telescope (the Large Sky Area Multi-Object Fiber Spectroscopic Telescope, LAMOST) is a National Major Scientific Project built by the Chinese Academy of Sciences. Funding for the project has been provided by the National Development and Reform Commission. LAMOST is operated and managed by the National Astronomical Observatories, Chinese Academy of Sciences. See [DR11 v1.0](https://www.lamost.org/dr11/v1.0/catalogue).
 
 We thank SDSS-IV/APOGEE, GALAH and the VizieR catalogue access tool, CDS, Strasbourg, France. See [APOGEE DR17](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=III/286), Abdurro'uf et al. 2022, ApJS 259, 35, and [GALAH DR3](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/MNRAS/506/150), Buder et al. 2021, MNRAS 506, 150.
+
+## Displaying the spectra
+
+Run `python3 presentation.py --gif` in the code directory with NumPy, pandas, SciPy, matplotlib, Astropy, Pillow and requests. Omit the flag for WebP alone. The script verifies the downloaded Legacy Surveys DR10 FITS fields and the nine LAMOST DR11 coadds by digest. It checks the pixel counts against lines.csv. Wavelengths are heliocentric and in vacuum. The velocity coordinate is c times the fractional wavelength offset from the line centre in lines.py. The two fields are centred at the matched coordinates for observation IDs 184401168 and 140807178. Only the spectra and tabulated survey measurements enter the comparison.
