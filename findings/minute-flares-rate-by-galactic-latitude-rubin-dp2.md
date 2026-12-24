@@ -1,9 +1,9 @@
 ---
 id: minute-flares-rate-by-galactic-latitude-rubin-dp2
-name: How often stars flare across the sky, from 296 flares in Rubin DP2
-batch_count: 296
-short_description: "296 star flares lasting minutes, about 30 times more frequent along the Milky Way than far from it"
-claim: "A search of 398 million Rubin DP2 difference-image detections finds 296 flares lasting minutes, and the rate with peak g-equivalent brighter than 21.5 is at least 0.81 per square degree per hour within 5 degrees of the Galactic plane and 0.024 beyond 30 degrees."
+name: How often stars flare across the sky, from 499 flares in Rubin DP2
+batch_count: 499
+short_description: "499 star flares lasting minutes, about 8 times more frequent along the Milky Way than far from it"
+claim: "In Rubin DP2, star flares lasting minutes with ultraviolet (u) peaks brighter than 21.2 happen about 3.2 times per square degree per hour within 5 degrees of the Galactic plane and 0.37 times beyond 30 degrees, a ratio of about 8 (68% range 6 to 13)."
 claim_type: new measurement
 kind: stellar flares
 uat:
@@ -16,9 +16,11 @@ discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad, Mithil Salunkhe"
 discovered_date: "2026-12-23"
 viewer: figure
 images:
-  cutout: null
+  cutout: findings/assets/minute-flares-rate-by-galactic-latitude-rubin-dp2/cutout.webp
+  cutout_label: "64 real flares replayed, drawn from Rubin measurements"
+  crosshair: false
   figure: findings/assets/minute-flares-rate-by-galactic-latitude-rubin-dp2/figure.png
-  figure_caption: "Left: flare rate against angle from the Milky Way's plane, with 68% intervals. Right: one flash, seen 29 times in 23 minutes on 9 July 2025, probably a flare on a red dwarf."
+  figure_caption: "Left: flare rate by angle from the Milky Way, 68% ranges. Right: the gap with a 2021 DECam study, before and after."
 coords:
   ra_deg: null
   dec_deg: null
@@ -26,39 +28,36 @@ coords:
 identifiers: []
 summary_rows:
   - label: flares
-    value: "296 on 126 nights searched"
-  - label: "rate, 0 to 5 deg from the plane"
-    value: "0.81 per deg² per hour"
-    dim: "0.70 to 0.92, 188 flares"
-  - label: "rate, 5 to 15 deg"
-    value: "0.28"
-    dim: "0.20 to 0.39, 12 flares"
-  - label: "rate, 15 to 30 deg"
-    value: "0.20"
-    dim: "0.16 to 0.24, 74 flares"
-  - label: "rate, 30 to 90 deg"
-    value: "0.024"
-    dim: "0.018 to 0.031, 22 flares"
+    value: "499 on 481 stars"
+    dim: "126 nights searched"
+  - label: "u rate, 0 to 5 deg from the plane"
+    value: "3.2 per deg² per hour"
+    dim: "2.7 to 3.8, 205 flares"
+  - label: "u rate, 30 to 90 deg"
+    value: "0.37 per deg² per hour"
+    dim: "0.27 to 0.53, 24 flares"
+  - label: "g rate, 0 to 5 deg"
+    value: "1.3 per deg² per hour"
+    dim: "1.2 to 1.5, 66 flares"
+  - label: "g rate, 30 to 90 deg"
+    value: "0.16 per deg² per hour"
+    dim: "0.10 to 0.23, 15 flares"
   - label: median time to fade by half
-    value: "4.5 minutes"
+    value: "3.9 minutes"
 viewer_data: {}
 reproduce:
   command: null
-  files:
-    - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/binned.json
-      label: Flare counts and simulated effective exposure
-    - path: findings/code/minute-flares-rate-by-galactic-latitude-rubin-dp2/dia_object_ids.csv
-      label: Rubin object IDs of the 296 flares
+  files: []
   repo: null
-  data_inputs: "Rubin DP2 DiaSource table, 398,436,146 rows"
+  data_inputs: "Rubin DP2"
 credit:
   observed_by: "NSF-DOE Vera C. Rubin Observatory"
   measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
   found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
 data:
   survey: "Rubin Observatory LSSTCam"
-  release: "Data Preview 2 (DP2), DiaSource"
-  usage_rules: "DP2 is proprietary to Rubin data rights holders. This entry gives only derived results: rates, plots and object IDs. Catalogue positions and fluxes are left out. The authors hold Rubin data rights."
+  release: "Data Preview 2 (DP2)"
+  usage_rules: "DP2 is proprietary to Rubin data rights holders. This entry gives only derived results: rates and plots. Catalogue positions, fluxes and object lists are left out. The authors hold Rubin data rights."
 known_check:
   date: "2026-12-23"
   sources:
@@ -67,35 +66,38 @@ known_check:
     - "Kowalski et al. 2009 (arXiv:0906.2030)"
     - "Webb et al. 2021 (arXiv:2106.13026)"
     - "arXiv:2610.09394 (flashes under 30 seconds in Rubin data)"
-    - "Fermi GBM trigger catalogue"
+    - "Fermi GBM and Swift burst lists for 2025"
   result: "No earlier flare rate from DP2 was found. That flares become rarer away from the plane was already known from SDSS (Kowalski et al. 2009, 23 to 64 degrees). The individual flares were not checked against SIMBAD or VSX."
 reported_to: "not yet"
 ---
 
 ## Plain-language summary
-Small red stars can brighten many times over for a few minutes. We counted 296 such flares in early Rubin Observatory data and measured how often they happen, from the crowded band of the Milky Way to the emptier sky far from it.
+Small red stars can brighten many times over for a few minutes. We counted 499 such flares in early Rubin Observatory data. They are about 8 times more common along the band of the Milky Way than far from it. The first version of this page said about 30 times, and that was wrong.
 
 ## Introduction
-Star flares are the main false alarm for anyone hunting rare fast explosions, such as the afterglow of a gamma-ray burst whose burst was missed. An SDSS study found that flares thin out between 23 and 64 degrees from the Galactic plane, and a DECam study measured 12 fields between 19 and 53 degrees. Here one telescope covers the plane itself through to high latitude.
+Star flares are the main false alarm for anyone hunting rare fast explosions, such as the afterglow of a gamma-ray burst whose burst was missed. An SDSS study found that flares thin out between 23 and 64 degrees from the Galactic plane, and a 2021 DECam study measured fields between 19 and 53 degrees. Here one telescope covers the plane itself through to high latitude.
 
 ## Methods
-We kept spots with two or more good detections on one night, no motion, and nothing there on any other night, then required at least three detections in one filter and a clear fade to less than half the peak brightness within an hour. The first sample had 329. Looking at every light curve showed that some did not fade, so a stricter fading test was added afterwards. It removed 33, including 10 of the 11 found between 5 and 10 degrees from the plane. Three of the remaining 296 still look doubtful by eye. To turn counts into rates we put artificial flares (Davenport et al. 2014 shape, 10,000 K) into the real times and depths of the visits and applied the same light-curve cuts.
+We searched Rubin DP2 for stationary sources that brighten and fade within one night, and removed asteroids, image artefacts and slower variable stars. We looked at the light curves of a random sample by eye. To turn counts into rates, we simulated flares with the real times and depths of the observations.
 
 ## Results
-| Angle from the plane | Flares | Rate per deg² per hour (68% range) |
-|---|---|---|
-| 0 to 5° | 188 | 0.81 (0.70 to 0.92) |
-| 5 to 15° | 12 | 0.28 (0.20 to 0.39) |
-| 15 to 30° | 74 | 0.20 (0.16 to 0.24) |
-| 30 to 90° | 22 | 0.024 (0.018 to 0.031) |
+| Angle from the plane | Ultraviolet (u) rate | Green (g) rate | Flares |
+|---|---|---|---|
+| 0 to 5° | 3.2 (2.7 to 3.8) | 1.3 (1.2 to 1.5) | 271 |
+| 5 to 15° | 3.1 (1.9 to 4.2) | 0.9 (0.6 to 1.3) | 16 |
+| 15 to 30° | 2.7 (2.5 to 3.1) | 0.8 (0.6 to 0.9) | 173 |
+| 30 to 90° | 0.37 (0.27 to 0.53) | 0.16 (0.10 to 0.23) | 39 |
 
-The rates are for flares whose peak would be brighter than g = 21.5. The typical flare fades by half in 4.5 minutes. A catalogued red star lies at the position of 186 of the 296, with median colours (r−i = 1.53, i−z = 0.73) typical of mid-type red dwarfs. In the figure's example, a flash on 9 July 2025 faded from 114 to 9 microjansky in 23 minutes, with no Fermi GBM trigger that matches it. Public images from before the flash (Legacy Surveys DR11) show a very faint, very red source there, so it is probably a red-dwarf flare. A distant red galaxy is not ruled out.
+Rates are per square degree per hour, with 68% ranges, for flares whose added light peaks brighter than 21.2 in u or 21.0 in g. The typical flare fades by half in 3.9 minutes. The plane to high-latitude ratio is 8.5 in u (5.7 to 12.7) and 8.3 in g (5.4 to 13.6).
+
+For nearby red dwarfs between 19 and 54 degrees, choosing stars and brightness limits the same way in both surveys, we find 0.71 ± 0.23 in u and the DECam study found 0.38 ± 0.04 in g. The two agree within the errors. No flare matched a known gamma-ray burst in time, place and speed of fading.
 
 ## Discussion
-These rates are lower limits. Stars seen active on more than one night were dropped, and so were flares seen fewer than three times in one filter. The DECam study found about 0.42 per deg² per hour at 19 to 53 degrees, roughly ten times our 0.04 for similar latitudes, and we have not worked out how much of that comes from different selection. Most flares also come from a few heavily observed fields: five hold 171 of the 188 nearest the plane, and three hold 68 of the 74 at 15 to 30 degrees. So these are averages over the fields observed, and other directions at the same latitude could differ. Dust, which dims flares near the plane, is not corrected for. Forced photometry on the images, for all known red dwarfs in the same fields, would test the rates directly.
+Nearly all of the 15 to 30 degree flares come from one region toward Lupus, probably rich in young stars, so that row does not describe a typical direction at that latitude. The rates are averages over the fields observed, and dust near the plane is not corrected for. Some real flares fail our quality checks, so true rates may be somewhat higher. The u and g rates have different brightness limits and should not be compared directly.
 
 ## Acknowledgement
 This entry is based in part on proprietary Rubin Observatory Legacy Survey of Space and Time (LSST) data and was prepared in accordance with the Rubin data rights and access policies. Rubin Observatory is funded by the U.S. National Science Foundation and the U.S. Department of Energy. Data release: https://rtn-115.lsst.io
 
 ## Corrections
 - 2026-12-24: The analysis scripts were removed from this entry. The results are unchanged.
+- 2026-12-24: The headline was wrong. The first version left out bright stars and stars that flared on more than one night. That removed most real flares, and more of them far from the Milky Way, so the rates were several times too low and the "about 30 times" contrast was too high. It is about 8 times. The unexplained tenfold gap with the 2021 DECam study came from the same omission. The object list and data table of the first version were withdrawn.
