@@ -13,6 +13,11 @@ uat:
 discoverer: "Wentao Li (@VictorLiwentao)"
 discovered_date: "2026-12-24"
 viewer: data-plot
+images:
+  cutout: findings/assets/gaia-dr4-heavy-sb1-light-test/field.webp
+  cutout_label: "Legacy Surveys DR10 · grz · Gaia 3179591300281505664"
+  fov_arcsec: 512
+  scale_label: "1′"
 identifiers:
   - "gaiadr4.nss_two_body_orbit, AstroSpectroSB1"
 summary_rows:
@@ -456,6 +461,8 @@ viewer_data:
 reproduce:
   command: "python3 findings/code/gaia-dr4-heavy-sb1-light-test/standalone.py"
   files:
+    - path: findings/code/gaia-dr4-heavy-sb1-light-test/orbits.py
+      label: "Draw the 408 orbit shapes and animate the RAVE example"
     - path: findings/code/gaia-dr4-heavy-sb1-light-test/standalone.py
       label: "Offline orbit-size and external velocity checks"
     - path: findings/code/gaia-dr4-heavy-sb1-light-test/orbits.csv
@@ -480,8 +487,8 @@ credit:
   measured_by: "Catalog positions, orbital solutions and spectroscopy by the survey teams. Analysis by Wentao Li with AI assistance from GPT-Astra 6.3."
   found_by: "Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3."
 data:
-  survey: "Gaia, RAVE, GALAH, LAMOST"
-  release: "Gaia DR4, RAVE DR6, GALAH DR4, LAMOST DR11"
+  survey: "Gaia, RAVE, GALAH, LAMOST, DESI Legacy Imaging Surveys"
+  release: "Gaia DR4, RAVE DR6, GALAH DR4, LAMOST DR11, Legacy Surveys DR10"
   usage_rules: "Public stellar catalogs. See the cited survey releases for acknowledgments and conditions."
 known_check:
   date: "2026-12-24"
@@ -498,6 +505,10 @@ A star orbiting a dark companion should move as far across the sky as its measur
 
 A large spectroscopic mass function can suggest a massive companion. If both stars shine, the centre of light can follow a much smaller orbit than the star whose absorption lines dominate the spectrum. This audit applies that familiar geometric check to a broad [Gaia DR4](https://arxiv.org/abs/2612.04623) sample, complementing [earlier candidate checks](https://doi.org/10.5281/zenodo.25422450) and [LAMOST follow-up](https://arxiv.org/abs/2612.09854).
 
+The [Legacy Surveys DR10](https://www.legacysurvey.org/dr10/) field shows Gaia 3179591300281505664. The star saturates the detector. Its orbit is far too small to resolve here. The diagram compares two fitted sizes in the orbital plane over one 862-day cycle. The centre of light traces just **29%** of the semimajor axis inferred for the visible star. For this system RAVE measured 67.13 ± 1.56 km/s at an epoch when the Gaia orbit predicts 68.60 km/s.
+
+![A fixed optical field and an animated orbital model for Gaia 3179591300281505664. The two semimajor axes are 0.344 and 1.201 milliarcseconds.](findings/assets/gaia-dr4-heavy-sb1-light-test/orbit.webp)
+
 ## Methods
 
 We selected 171,714 joint orbits with periods between 5 and 4,000 days, eccentricities below 0.95, velocity amplitudes exceeding ten quoted errors and periods exceeding thirty. We compared the measured photocentre size to the stellar orbit inferred from the velocity amplitude, period, eccentricity and inclination. We maximized their ratio over three quoted errors in each input, including parallax and angular orbit size. The error box has no assigned confidence level.
@@ -505,6 +516,10 @@ We selected 171,714 joint orbits with periods between 5 and 4,000 days, eccentri
 For each of 204 systems with a mass function of at least one solar mass, we matched one system between 0.05 and 0.30 solar masses on period, eccentricity and three precision measures. The mass-function cut preceded inspection. Geometry and control analyses were exploratory.
 
 ## Results
+
+![Fitted orbits aligned by centre and major axis. Gold marks systems whose light travels too little throughout the three-error box.](findings/assets/gaia-dr4-heavy-sb1-light-test/ellipses.webp)
+
+The ellipses share a scale. In each system the white bar spans the major axis inferred from the velocity and inclination. Centring and rotating the fitted ellipses lets us compare their sizes across different stars.
 
 The median size ratio was 0.746 against 1.104 for controls. Even the maximum ratio fell below one for 87 systems versus four controls. Widening the box to five errors left 49 versus two. Gaia BH12 and BH26 passed, as did a [known eclipsing contaminant](https://skydex.org/gaia-dr4-spectro-bh-null-and-refutations). Removing Gaia-labelled eclipsing systems left 61 of 166 flagged.
 
