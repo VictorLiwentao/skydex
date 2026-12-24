@@ -107,4 +107,8 @@ AGC 225319 is one of the two **control galaxies**. The contours show neutral hyd
 
 AGC 311353 scores 11.9 in Arecibo despite lacking a FAST catalog match. [Wolk reports a separate Apertif detection](https://skydex.org/hi-dark-apertif-fashi-wallaby-census). The missing FAST association cannot by itself show the Arecibo detection is false. A [separate Skydex analysis](https://skydex.org/fashi-dr1-dark-galaxy-candidates-dr2-audit) reports a recovery gap for a different candidate list selected from FASHI DR1.
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-24 — Retained the existing figures and data. Updated the AI acknowledgment. The science results are unchanged.

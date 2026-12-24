@@ -82,4 +82,8 @@ The optical comparison failed to reproduce the full offset for sources without A
 
 In an exploratory check, all 11 of the 179 sources with such close optical matches moved farther from ASKAP. At a 30″ search radius across all 179, the trial brought 19 associations inside and pushed one outside. A narrow search can therefore miss plausible counterparts. Three ASKAP fields cannot establish an all-sky calibration. Gas morphology, beam size, selection and local astrometry can all contribute. I recommend checking independent positions before classifying an apparently isolated source.
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-24 — Retained the existing figures and data. Updated the AI acknowledgment. The science results are unchanged.

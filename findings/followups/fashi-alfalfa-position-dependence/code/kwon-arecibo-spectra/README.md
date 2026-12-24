@@ -1,6 +1,6 @@
 # Checking 282 Arecibo spectra behind a FAST recovery gap
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3. 24 December 2026 UTC.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI). 24 December 2026 UTC.
 
 **77 of 85 candidates with no FAST catalog match and an accessible spectrum pass the fixed-window test in the original Arecibo observations.** In 127 matched pairs with both sources scoring at least 5, FAST lists 51 candidates and 106 controls. Those are 40.2% and 83.5%. A local spectral score of 5 is a descriptive cutoff. The authors selected the lines in the same data, so it cannot be treated as a new detection significance.
 
