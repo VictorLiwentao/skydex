@@ -78,4 +78,8 @@ All surveys observe the same host motion. If its printed uncertainty acts as one
 
 As an exploratory test, adding the printed shared term to off-diagonal entries raises repeat χ² to 98.96. This can double count correlations. The fitted matter density shifts by 0.0013 compared with a conditional uncertainty of 0.0112. The test cannot identify a pipeline cause or determine H₀. Priority for these numbers remains unverified.
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-24 — Updated the AI acknowledgment. The measurements and conclusions are unchanged.

@@ -1,6 +1,6 @@
 # How to check the Unite repeat calculation
 
-Wentao Li (@VictorLiwentao), with AI assistance from GPT-Astra 6.3. 24 December 2026 UTC.
+Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI). 24 December 2026 UTC.
 
 ## Reproduce
 
