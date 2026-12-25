@@ -1,0 +1,160 @@
+{
+ "raw shift of the field sources (arcsec)": [
+  -0.37,
+  -0.425
+ ],
+ "field sources about it: chi2 of all 20 (38 degrees of freedom)": 91.0,
+ "two faint sources far off axis disagree; chi2 of the other 18 (34 degrees of freedom)": 31.2,
+ "motion from this table": [
+  -14.2,
+  19.8
+ ],
+ "counting error": [
+  4.6,
+  4.4
+ ],
+ "without those two sources": [
+  -14.2,
+  19.8
+ ],
+ "field sources drawn again 2,000 times: motion not to the north-west": 6,
+ "leaving out one source: range east": "-16.5 to -11.9",
+ "leaving out one source: range north": "18.5 to 20.8",
+ "adopted east, north": [
+  -17.6,
+  19.8
+ ],
+ "error counting only": [
+  5.0,
+  4.8
+ ],
+ "error with systematics": [
+  6.4,
+  6.2
+ ],
+ "significance counting only": 5.1,
+ "significance with systematics": 3.8,
+ "second program, same photons: significance with systematics": 3.7,
+ "total motion": 26.5,
+ "direction, degrees from north through east": 318,
+ "speed across the sky at 2.5 kpc, km/s": 314,
+ "the same at 1.8 and 3.2 kpc, km/s": [
+  226,
+  402
+ ],
+ "significance if the hidden error were 3 mas/yr instead of 4": 4.2,
+ "significance if the hidden error were 5 mas/yr instead of 4": 3.4,
+ "significance if the hidden error were 6 mas/yr instead of 4": 3.0,
+ "speed relative to its surroundings, km/s": [
+  193.0,
+  263.0,
+  337.0,
+  410.0,
+  482.0
+ ],
+ "2400 years ago: arcmin from today's place": [
+  0.65,
+  0.89,
+  1.14,
+  1.38,
+  1.63
+ ],
+ "2400 years ago: share of the shell radius": 0.08,
+ "2400 years ago: chance to be inside the shell": 1.0,
+ "5000 years ago: arcmin from today's place": [
+  1.35,
+  1.85,
+  2.37,
+  2.88,
+  3.39
+ ],
+ "5000 years ago: share of the shell radius": 0.17,
+ "5000 years ago: chance to be inside the shell": 1.0,
+ "9000 years ago: arcmin from today's place": [
+  2.44,
+  3.33,
+  4.26,
+  5.19,
+  6.1
+ ],
+ "9000 years ago: share of the shell radius": 0.3,
+ "9000 years ago: chance to be inside the shell": 1.0,
+ "offset from the neutron star, arcsec": [
+  17.4,
+  -16.0
+ ],
+ "distance on the sky, arcsec": 23.7,
+ "the same in light-years": 0.94,
+ "O star relative to its surroundings, km/s": 29,
+ "closest approach on the sky, years ago": [
+  531.0,
+  620.0,
+  746.0,
+  933.0,
+  1228.0
+ ],
+ "closest approach, arcsec": [
+  0.2,
+  1.2,
+  4.1,
+  8.2,
+  12.7
+ ],
+ "motion needed to have left the O star 2400 years ago": [
+  -5.6,
+  3.4
+ ],
+ "2400 years: the measured motion differs from that by (sigma)": 2.8,
+ "motion needed to have left the O star 4000 years ago": [
+  -2.7,
+  0.7
+ ],
+ "4000 years: the measured motion differs from that by (sigma)": 3.4,
+ "motion needed to have left the O star 6000 years ago": [
+  -1.3,
+  -0.6
+ ],
+ "6000 years: the measured motion differs from that by (sigma)": 3.7,
+ "motion needed to have left the O star 9000 years ago": [
+  -0.3,
+  -1.5
+ ],
+ "9000 years: the measured motion differs from that by (sigma)": 4.0,
+ "chance of one within 25 arcsec, listed O stars (ALS II) within 3 degrees": 0.00013,
+ "chance of one within 25 arcsec, the same within 2 degrees": 0.0002,
+ "chance of one within 25 arcsec, stars tagged O by Gaia DR3 and as bright": 0.00029,
+ "chance of one within 25 arcsec, all tagged O by Gaia DR3, many wrongly": 0.0019,
+ "orbit of its light, AU": 1.41,
+ "mass function, Suns": 0.154,
+ "companion if dark, for an O star of 25 Suns": 5.2,
+ "companion if dark, for an O star of 35 Suns": 6.4,
+ "companion if dark, for an O star of 45 Suns": 7.5,
+ "2027.5: shift since 2021, arcsec": [
+  -0.11,
+  0.12
+ ],
+ "2027.5: its error": [
+  0.04,
+  0.04
+ ],
+ "2027.5: shift since 2008, total": 0.51,
+ "2027.5: error of the motion, mas/yr": [
+  4.2,
+  4.1
+ ],
+ "2027.5: significance if the motion is as measured": 6.0,
+ "2030.5: shift since 2021, arcsec": [
+  -0.16,
+  0.18
+ ],
+ "2030.5: its error": [
+  0.06,
+  0.06
+ ],
+ "2030.5: shift since 2008, total": 0.59,
+ "2030.5: error of the motion, mas/yr": [
+  3.7,
+  3.6
+ ],
+ "2030.5: significance if the motion is as measured": 6.9
+}
