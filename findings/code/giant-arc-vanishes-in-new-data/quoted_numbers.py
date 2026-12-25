@@ -282,3 +282,29 @@ for r in read("ring_sizes.csv"):
     line(
         f"  ring {float(r['size']):.2f} times as large: {float(r['extra_density']):+.2f} +- {float(r['error']):.2f}; a real ring, or a chance patch that reads as high at the claimed size, would give {float(r['if_the_ring_were_real']):+.2f}"
     )
+
+# ---------------------------------------------------------------- second round (plan 5)
+line("\nSECOND ROUND: OUR OWN SEARCH OF DESI'S RAW SPECTRA")
+PURITY = 0.74  # share of its clouds that are real, from their iron lines
+for v in ("hull", "tube"):
+    for place, name in (("arc", "at the arc"), ("nearer", "nearer slice"), ("farther", "farther slice")):
+        r, p = read(f"own_search_{v}_{place}.csv"), [q for q in read(f"own_search_places_{v}_{place}.csv") if float(q["deg_from_arc"]) > 25]
+        n, e, x = float(r[0]["found"]), float(r[0]["expected"]), col(p, "found") / col(p, "expected") - 1
+        s, a = x.std(), n / e - 1
+        line(f"  {v}, {name}: {n:.0f} found, {e:.1f} expected, excess {a:+.3f} +- {s:.3f} ({len(p)} places); in real clouds {a / PURITY:+.2f} +- {s / PURITY:.2f}, 95% limit {(a + 1.645 * s) / PURITY:+.2f}; an excess of 1.0 would give {e * (1 + PURITY):.0f}, 1.3 {e * (1 + 1.3 * PURITY):.0f}; {(PURITY - a) / s:.1f} scatters below 1.0")
+        for q in r[1:]:
+            line(f"      {q['place']}: {q['found']} found, {float(q['expected']):.1f} expected")
+line("  quasars that the discoverers used, behind the arc and behind the same outline elsewhere:")
+for r in read("discovery_quasars.csv"):
+    line(f"      {r['volume']}, {r['what']}: {float(r['at_the_arc']):.4g} against {float(r['elsewhere']):.4g} +- {float(r['scatter']):.2g}")
+r = read("sdss_v.csv")[0]
+line(f"  SDSS-V: {r['entries']} quasars, {r['new_quasars_beyond_the_slice']} new ones beyond the slice, {r['behind_hull']} behind the hull")
+
+line("\nSIMULATED UNIVERSES")
+for r in read("universes_against_real_groups.csv"):
+    line(f"  {r['test']:10s} groups with at least {100 * float(r['covered_from']):.0f}% of their sightlines in DESI's map: real {100 * float(r['real_excess']):+.1f}% ({r['real_groups']}), simulated {100 * float(r['simulated_excess']):+.1f}% ({r['simulated_groups']}), scatter {100 * float(r['scatter']):.1f}%, {float(r['scatters_apart']):+.1f} apart")
+for r in read("universes_how_often.csv"):
+    line(f"  {r['clouds']}, {r['group']}, {r['where']}: {r['per_100_slice_skies']} +- {r['error']} in 100 slices of the northern sky")
+
+line("\nTHE DISCOVERERS' OWN STATISTICS (own_statistics.py)")
+line((T / "discoverers_tests.txt").read_text())

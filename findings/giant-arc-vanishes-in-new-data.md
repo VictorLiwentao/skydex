@@ -4,7 +4,8 @@ name: The Giant Arc vanishes in new data
 short_description: The extra matter claimed for a 3.3-billion-light-year arc is absent from new quasar light, galaxy maps and gravity
 claim: >-
   Quasars that were not searched for the Giant Arc show 73 gas clouds in its volume where 75 are expected (about 174 if
-  the claim held), and DESI's red galaxies there are 4.5 ± 7.8% above average against a claimed 130%. Weighed by the
+  the claim held). Our own search of DESI's public spectra gives 68 for 66, and DESI's red galaxies there are 4.5 ± 7.8%
+  above average against a claimed 130%. Weighed by the
   bending of the cosmic microwave background, six claimed giants together hold 11 ± 8% of the extra matter that their
   clouds and quasars suggest.
 claim_type: null-result
@@ -26,6 +27,8 @@ images:
       label: "Simulation: what new quasars would show if the arc were real"
     - src: findings/assets/giant-arc-vanishes-in-new-data/new_light.webp
       label: "What new quasars do show: 73 clouds, 75 expected"
+    - src: findings/assets/giant-arc-vanishes-in-new-data/own_search.webp
+      label: "Our own search of DESI's public spectra: 68 clouds, 66 expected"
     - src: findings/assets/giant-arc-vanishes-in-new-data/desi_galaxies.webp
       label: "DESI's red galaxies in the same slice, arc volume outlined"
     - src: findings/assets/giant-arc-vanishes-in-new-data/mass_if_real_simulated.webp
@@ -52,6 +55,9 @@ summary_rows:
   - label: arc, gas in new light
     value: 73 clouds, expected 75
     dim: "about 174 if the claim held"
+  - label: arc, our own search
+    value: 68 clouds, expected 66
+    dim: "public DESI spectra; about 130 if the claim held"
   - label: arc, DESI red galaxies
     value: "+4.5 ± 7.8%"
     dim: "claimed +130 ± 30%"
@@ -89,6 +95,8 @@ reproduce:
       label: Plan for the Giant Ring in DESI's galaxies
     - path: findings/code/giant-arc-vanishes-in-new-data/plan_4.md
       label: Plan for the weighing and for SDSS galaxies
+    - path: findings/code/giant-arc-vanishes-in-new-data/plan_5.md
+      label: Plan for the second round
     - path: findings/code/giant-arc-vanishes-in-new-data/run_all.sh
       label: Everything from the public catalogues to the pictures
     - path: findings/code/giant-arc-vanishes-in-new-data/lib.py
@@ -105,6 +113,14 @@ reproduce:
       label: DESI galaxies in the Giant Ring, and the rings in their own discovery list
     - path: findings/code/giant-arc-vanishes-in-new-data/lensing_checks.py
       label: Is the gravity seen toward the Giant Ring really in the ring?
+    - path: findings/code/giant-arc-vanishes-in-new-data/finder.py
+      label: Our own search for magnesium clouds in DESI's public spectra
+    - path: findings/code/giant-arc-vanishes-in-new-data/own_gas.py
+      label: The arc's volume in our own list, with controls
+    - path: findings/code/giant-arc-vanishes-in-new-data/own_statistics.py
+      label: The discoverers' three statistics on old and new light
+    - path: findings/code/giant-arc-vanishes-in-new-data/universes.py
+      label: Gas clouds in 25 simulated universes
     - path: findings/code/giant-arc-vanishes-in-new-data/second_analysis/results.txt
       label: Main tests repeated by separately written code
     - path: findings/code/giant-arc-vanishes-in-new-data/tables/members.csv
@@ -113,7 +129,7 @@ reproduce:
       label: The 140 groups in original and new light
   repo: null
   data_inputs: >-
-    DESI DR1 quasars, magnesium absorbers (Napolitano et al. 2023), clustering catalogues v1.5 and AbacusSummit mocks; SDSS
+    DESI DR1 quasars and spectra, SDSS-V DR20 quasars, magnesium absorbers (Napolitano et al. 2023), clustering catalogues v1.5 and AbacusSummit mocks; SDSS
     DR7 and DR16 quasars and eBOSS galaxies; absorbers of Zhu & Menard 2013 and Anand et al. 2021; Planck PR3 and PR4
     lensing maps; DESI Legacy imaging galaxies (Zhou et al. 2023); Quaia
     quasars (Storey-Fisher et al. 2024)
@@ -123,7 +139,7 @@ credit:
   found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic). The arc was reported by Lopez, Clowes & Williger; the first test with DESI spectra is by R. Ou."
 data:
   survey: DESI, SDSS, Planck
-  release: DESI DR1; SDSS DR7, DR12 and DR16; Planck PR3 and PR4
+  release: DESI DR1; SDSS DR7, DR12, DR16 and DR20; Planck PR3 and PR4
   usage_rules: "Public data. Cite DESI DR1 (arXiv:2503.14745, with the acknowledgement text given in the README), SDSS, Planck and the absorber catalogues."
 known_check:
   date: "2026-12-25"
@@ -147,12 +163,16 @@ The arc was drawn from 55 magnesium clouds, seen as shadows in quasar light, at 
 ## Methods
 If the arc is real, every quasar behind it must show it. We rebuilt its volume with the authors' recipe, wrote down our rules, and counted clouds toward 10,573 DESI and SDSS quasars outside the original search. Each spectrum's quality gives the number to expect. Then we counted galaxies, and weighed the volume with Planck's map of how all matter bends the oldest light. Random places and simulated universes give the usual scatter.
 
+In a second round on the same day we searched 824,000 public DESI spectra ourselves, hid fake clouds in them to measure what we miss, ran the discoverers' own three tests on the new light, and drew clouds in 25 simulated universes.
+
 ## Results
 
 | Volume and tracer | excess found | claimed |
 |---|---|---|
 | Arc, original quasars (57 clouds, 23.9 expected) | +138 ± 32% | +130 ± 30% |
 | **Arc, new quasars (73 clouds, 75.4 expected)** | −3 ± 14% | |
+| **Arc, our own search (68 clouds, 66.1 expected; false ones, about a quarter, allowed for)** | +4 ± 15% | |
+| Our own search, slices in front and behind | +12 ± 19%, +17 ± 14% | none |
 | **Arc, DESI red galaxies** | +4.5 ± 7.8% | |
 | **Arc, gravity** | +39 ± 23% | |
 | Big Ring, SDSS galaxies | +4 ± 10% | +75% |
@@ -161,7 +181,9 @@ If the arc is real, every quasar behind it must show it. We rebuilt its volume w
 | 140 groups by the arc's recipe, original quasars | +67 ± 5% | |
 | The same groups, new quasars | +3.9 ± 1.5% | |
 
-The clouds themselves are real: DESI sees both magnesium lines in 40 of 42 spectra. Random clouds on the original sightlines make a group as rich and as dense in 1 sky of 17, one that is also as long in about 1 of 250. The discoverers found the arc again in a newer SDSS catalogue; so do we, but only through the old quasars. By gravity, six giants hold 11 ± 8% of the extra matter that their clouds and quasars suggest. The 140 groups keep a few percent, as places picked for their clouds should.
+The clouds themselves are real: DESI sees both magnesium lines in 40 of 42 spectra. Random clouds on the original sightlines make a group as rich and as dense in 1 of 17 slices of the sky, one that is also as long in about 1 of 250. Simulated universes make them no more often, and their groups fade in new light much as the real ones do. The discoverers found the arc again in a newer SDSS catalogue; so do we, but only through the old quasars.
+
+The discoverers' three tests return nearly their published numbers on the old light. On the new light the first, linking clouds into groups, finds nothing at the arc, where it would catch an arc of the claimed strength in 92 to 95% of trials. The other two find nothing significant either, but could miss a real arc more easily. By gravity, six giants hold 11 ± 8% of the extra matter that their clouds and quasars suggest. The 140 groups keep a few percent, as places picked for their clouds should.
 
 ## Discussion
-The claimed strength is ruled out by our rules. Up to 17% more galaxies could still hide in the volume, or 40% in a narrow tube along the chain (95% limits). Loose ends: gravity reads high at the Giant Ring (+54 ± 23%), where galaxies do not; our control, the Sloan Great Wall, stands out at 3 sigma, not the 5 we asked for; DESI covers 78% of the arc. If clouds gather more strongly than matter, gravity alone cannot exclude the arc. We corrected several mistakes of our own, listed in the README; no verdict on the arc changed. DESI's second release can settle the rest. AI-assisted analysis, not peer reviewed; the authors of the original studies have not been contacted.
+The claimed strength is ruled out by our rules. Up to 17% more galaxies could still hide in the volume, or 40% in a narrow tube along the chain (95% limits). Loose ends: gravity reads high at the Giant Ring (+54 ± 23%), where galaxies do not; one of the three tests reads high at one of three scales (1.7% of simulated skies do too); in our own search the narrow tube alone decides nothing; our control, the Sloan Great Wall, stands out at 3 sigma, not the 5 we asked for; DESI covers 78% of the arc. If clouds gather more strongly than matter, gravity alone cannot exclude the arc. We corrected several mistakes of our own, listed in the README; no verdict on the arc changed. DESI's second release can settle the rest. AI-assisted analysis, not peer reviewed; the authors of the original studies have not been contacted.
