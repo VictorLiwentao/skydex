@@ -1,5 +1,7 @@
 # Does the 16-to-1 angle stay bounded for 2003 SS422?
 
+This file documents the original catalog calculation. See [the recovery analysis](recovery/README.md) for the later DECam measurements and orbit sensitivity.
+
 This is a dynamical test of **an already cataloged object**. The inputs are solar system orbits. No new sky position, body, satellite, diameter or discovery priority is claimed. Only the fitted orbits can be tested here. A formal classification would require the astrometry, a realistic error model, integrations of admissible orbits and scrutiny of related arguments.
 
 ## Reproduction
@@ -44,4 +46,4 @@ The label "line t" means x_MPC + t (x_JPL − x_MPC) for the complete six-compon
 - [MPCORB](https://minorplanetcenter.net/iau/MPCORB/MPCORB.DAT.gz), 24 December 2026 download, SHA-256 e899c3afb4a84b4bfcc7d4da47f8eac5baf2bec8cd9b87eda4ee4b615b2cbbe9.
 - [JPL numbered](https://ssd.jpl.nasa.gov/dat/ELEMENTS.NUMBR.gz) and [unnumbered](https://ssd.jpl.nasa.gov/dat/ELEMENTS.UNNUM.gz) files, 22 December 2026 download, SHA-256 e63c78d2ebd6a004b08a30b0364ebc361fcaf42ca3f6bec49d37415dc2907420 and cfa08e3d001d30132183931efd6b5d709a2e72a867f1d3b350a1482a8d0390f6. The unnumbered 2003 SS422 record was JPL solution 9.
 - [DE440s](https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp), Park et al. 2021, SHA-256 c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2. [REBOUND](https://rebound.readthedocs.io/) by Rein and Liu (2012), WHFast by Rein and Tamayo (2015). For background on orbital classification see Gladman, Marsden and VanLaerhoven (2008), Nomenclature in the Outer Solar System.
-- Exact-name Skydex, GitHub and arXiv metadata searches did not identify a directly matching analysis. Unindexed tables, other spellings, classifications and prior simulations may contain the same result. Live OpenAlex, Zenodo, SBDB and MPC observation requests failed during this search. This comparison makes no claim to be first.
+- Correction on 25 December 2026. The original metadata search missed [Volk and Malhotra 2022](https://arxiv.org/abs/2208.02248) and [Volk and Malhotra 2024, Fig. 7.7](https://arxiv.org/abs/2405.05185). They already studied this object's 16:1 resonance and classified 91 of 100 draws from the same JPL solution as resonant. This page adds a different calculation and subsequent observations.
