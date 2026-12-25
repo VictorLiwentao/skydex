@@ -165,3 +165,4 @@ if __name__ == "__main__":
     import catalogs
 
     catalogs.check(q)
+    catalogs.track(q, test(m, False)[2])
