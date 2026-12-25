@@ -7,7 +7,12 @@ Quick check, with numpy and scipy only (a few seconds):
 
     python reproduce.py
 
-It reads the small tables here, prints every main number and writes `results.json`. `reproduce_output.txt` is what it printed for us.
+    python reproduce_second_round.py
+
+They read the small tables here, print every main number and write `results.json` and `results_second_round.json`. `reproduce_output.txt` is what the first one printed for us.
+
+**Two rounds.** The first round (published 25 December 2026) fixed the distance and one dust layout and gave 1.42 Suns. The second round, the same day, tested the distance and the
+camera on their own and then left everything free: 1.26 Suns. That is the number of the entry now. Most of this file describes the first round; the second is in "The second round" below and in `second_round/`.
 
 ## Files
 
@@ -15,6 +20,8 @@ It reads the small tables here, prints every main number and writes `results.jso
 |---|---|
 | `reproduce.py` | the glow test, the masses and the telescope comparison, from the tables here |
 | `reproduce_output.txt`, `results.json` | its output |
+| `reproduce_second_round.py`, `results_second_round.json` | the mass with everything free, the vanishing stars and the calibration lamp, from the tables here |
+| `second_round/` | plan, choices and scripts of the second round |
 | `extract_xmm.sh` | makes the XMM-Newton spectra from the public raw data, with every circle, background and flare limit |
 | `fit_xspec.py` | the 2022 set-up, evenly spread dust and three dust sheets in XSPEC, mass stepped |
 | `fit_mass.py` | the second analysis: calibration errors as covariance, sampler |
@@ -25,13 +32,16 @@ It reads the small tables here, prints every main number and writes `results.jso
 | `DECISION.md` | the choices of the second analysis, written before its first mass fit, unchanged |
 | `DEVIATIONS.md` | everything done differently from the plan, why, and all planned results, also the ones that speak against us |
 | `pictures/` | the scripts behind the pictures (need matplotlib, scipy and Pillow) |
-| `samples/` | 2,000 samples per case, picked from the full chains evenly in mass: mass, radius, temperature (million K), absorption (1e22 hydrogen atoms per square cm) |
+| `samples/everything_free.csv` | 2,000 samples for each run and atmosphere of the second round: mass, radius, distance |
+| `samples/`, other files | 2,000 samples per case, picked from the full chains evenly in mass: mass, radius, temperature (million K), absorption (1e22 hydrogen atoms per square cm) |
 
 `tables/`:
 
 | file | what it is |
 |---|---|
 | `masses.csv` | median, 68% and 95% ranges and P(<1.0), P(<1.17) of every case, from the full chains |
+| `masses_free.csv` | the same for every run of the second round |
+| `mass_profile.csv` | second round: how much worse the best fit gets at each fixed mass |
 | `chandra_rings.csv`, `chandra_pileup.csv` | photons per ring and energy band in the two Chandra images; light lost where two photons arrive at once |
 | `scattering_strength.csv` | how strongly the dust scatters at each energy, from XSPEC's `xscat` table |
 | `xmm_ring_ratio.csv` | light within 50 over light within 20 arcsec in XMM-Newton, seen and predicted |
@@ -47,11 +57,11 @@ It reads the small tables here, prints every main number and writes `results.jso
    The 2022 paper put all of it in one sheet at 88% of the way. The glow in the images rules that out at the strength assumed. The two images hold 1,117 photons of glow between 11 and 56 arcsec; that sheet predicts about 3,580, evenly spread dust about 1,130.
    The place in the images is measured without any mass.
 2. **Soft light below 1.2 keV.** XMM-Newton's cameras disagree there: pn sees more than MOS. Chandra and Suzaku side with MOS. We do not know that pn is wrong. We leave its light below 1.2 keV out and show both ways.
-3. **Distance.** 2.5 kpc, as in 2022, unless said. Mass rises by about 0.45 Suns per kpc. At 1.8 kpc the fit gives about 1.1 Suns and a radius of 7.9 km, too small for an ordinary neutron star, so there the carbon model itself is in doubt. The glow slightly prefers a distance near 1.8 kpc (see `DEVIATIONS.md`).
+3. **Distance.** 2.5 kpc, as in 2022, unless said (free in the second round). Mass rises by about 0.45 Suns per kpc. At 1.8 kpc the fit gives about 1.1 Suns and a radius of 7.9 km, too small for an ordinary neutron star, so there the carbon model itself is in doubt. The glow slightly prefers a distance near 1.8 kpc (see `DEVIATIONS.md`).
 4. **The atmosphere.** Pure carbon over the whole surface, one temperature. A 1.4-Sun star with a small hot spot, or with hydrogen on a tenth of its surface, fits as well, so the light alone does not prove what the star is.
    (The hydrogen fit wants 3.3 million K, just past the end of the `nsatmos` tables at 3.16; the model is continued there.)
 
-## The masses in short (Suns)
+## The masses in short (Suns), first round
 
 | | median | 68% | 95% |
 |---|---|---|---|
@@ -63,6 +73,24 @@ It reads the small tables here, prints every main number and writes `results.jso
 | **second analysis, method fixed before the first fit** | **1.42** | 1.14 to 1.60 | 0.84 to 1.74 |
 
 Chains started again give medians that differ by 0.01 to 0.03, so the last digit here and in `reproduce_output.txt` can differ.
+
+## The second round
+
+`second_round/PLAN2.md` was written before any of its tests was run; each `DECISION.md` was written before the numbers it names were seen. It was not blind to the masses of the first round.
+
+| test | result |
+|---|---|
+| grating spectrometer against the cameras, 0.90 to 1.15 keV | undecided: seen over predicted 1.22 (+0.22, -0.21) for the MOS model, 0.85 (+0.15, -0.14) for the pn model; the two were expected to lie only 2.5 sigma apart |
+| calibration lamp, Al line at 1.49 keV | 11 to 14% of pn single-pixel events lose 75 eV on average more than the public response file says; two-pixel events 0 to 10%, depending on the row of the detector |
+| distance | dust cloud in front of the north-west at 1.96 +- 0.08 kpc; the remnant is behind it or touches it: beyond about 1.85 kpc (95%) |
+| mass, everything free | 1.26 (1.01 to 1.50; 95% 0.75 to 1.89), radius 8.9 km, distance 2.27 kpc (2.00 to 2.76) |
+| the same at 2.50 (+0.14, -0.12) kpc | 1.38 (1.13 to 1.53; 95% 0.80 to 1.65) |
+| radius held at 12.2 +- 0.8 km | 1.33 with the distance free (then about 2.8 to 3.0 kpc), 1.06 at 2.5 kpc |
+| 2022 set-up, only the pn response repaired | 0.90 (carbatm), 0.63 (nsx), against 0.71 and 0.52 before |
+| the same with dust from the images | 1.01 (carbatm), 0.75 (nsx) |
+
+The 1.38 at 2.5 kpc is the number to hold against the 1.42 of the first round. The scripts in `second_round/` are the ones we ran. They document the method and need the data products, so they do not run from this folder alone:
+paths starting with `work/` stand for our working folder, and tables too large for this folder (atmosphere models, response files, the image emulator that `setup.py` trains) are left out.
 
 ## Running the full fits
 

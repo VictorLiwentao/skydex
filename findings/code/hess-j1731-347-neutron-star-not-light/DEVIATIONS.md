@@ -78,3 +78,25 @@ The p-values come from the chi-square law. The planned simulations of the qualit
   What is excluded is the sheet at full strength, the one behind the published mass (chi-square 4963 against 1870 to 1940 for 1818 degrees of freedom).
 - With nsx, image dust and all pn light in the 50 arcsec circle the mass stays at 0.77 to 0.86.
 - The spectra cannot tell a light from a normal star well: 0.8 and 1.4 Suns differ by at most 1% in any band from 1 to 5 keV. In tests with made-up spectra the second analysis read 1.48 for a true 1.40 and 1.02 for a true 0.80.
+
+# The second round
+
+`second_round/PLAN2.md` was written at 11:06 UTC on 25 December 2026, before any of its tests was run. In that file and in the `DECISION.md` files only paths and working names were changed afterwards.
+
+| planned | done | result |
+|---|---|---|
+| 1. grating spectrometer as umpire | yes | undecided. It agrees with both cameras within about 1 sigma, and the lean changes sign with the background used |
+| 2. distance from the remnant's own absorption | yes, with changes | see below |
+| 3. why pn sees more | yes | a low-energy tail is missing in the public response file. It explains a quarter to a half of the star's extra light, not all of it |
+| 4. one mass with everything free | yes | first run 1.12 (0.66 to 1.93, 95%); repeated with the repaired response and the distance limit: 1.26 (1.01 to 1.50) |
+
+- **Test 2 changed after a check.** PLAN2.md notes "D > 2.0 kpc (95%)". A second look that timed the vanishing of the stars directly, without the shape of the prior, gave a cloud at 1.96 +- 0.08 kpc and allows the remnant to touch it: beyond about 1.85 kpc. The entry gives this weaker limit.
+  The mass fit used the earlier distance likelihood. Reweighted with the later one the mass is 1.22 to 1.29, with a flat distance 1.17, and with the remnant touching the cloud at 1.96 kpc 1.13 (0.92 to 1.23).
+- **Test 2 is not strong against 1.81 kpc.** The odds are about 30 to 1, but only 2 or 3 to 1 if the darkest half of the cloud is a nearer cloud. Our own XMM-Newton columns alone are too weak to tell.
+- **The planned prior tied to 1.81 kpc** (Liu et al. 2026) was run only in the first run of test 4, before the response was repaired: 1.02 (carbatm) and 1.04 (nsx) Suns, radius 7 to 8 km. A normal star (1.4 Suns, 12 km, uniform carbon) is excluded at that distance.
+- **Test 3.** The size of the tail depends on the shape assumed for it (12 to 18% for mean losses of 100 to 50 eV). It is measured at 1.49 keV and assumed to hold at 1.0 to 1.4 keV. We first wrote 14%; the check gave 8 to 12% for all events together.
+- **The fits set the camera errors themselves.** They ask for 0.56 of the size we assumed. With the full size, 1.4 Suns is only 2 to 5 times better than 0.77, and 0.77 lies inside every 95% range.
+- **No cut of ours:** in the 2022 set-up 0.77 is favoured over 1.4 Suns by 74 to 1, and still by 12 to 1 after the pn response is repaired (carbatm). The step to 1.3 or 1.4 also needs the camera errors and the 1 to 5 keV range.
+- **The 2014 pn data** no longer lower the mass once the response is repaired: 1.43 from 1.5 keV, 1.46 from 1 keV.
+- **Made-up data:** in 50 fake data sets the 68% range held the true mass 35 times (distance free) and 34 times (2.5 kpc), the 95% range 48 times. None of the 25 fakes of a 0.77-Sun star gave a ratio as large as the real star.
+- **Range of light, dust stars, random start** changed one at a time move the main number between 1.21 and 1.28.

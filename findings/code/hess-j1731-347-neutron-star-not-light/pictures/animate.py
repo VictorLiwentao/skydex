@@ -60,9 +60,9 @@ def draw(s, title, sub, dens, mass, left='glow', cut=0.0, poster=False):
 F = []
 def add(ms, *a, **k): F.append((draw(*a, **k), ms))
 dens = lambda s: np.array([np.interp(s, sm, dm[:, j]) for j in range(len(grid))])
-last, cut = dens(1.0), np.array(fin['density']); T0, T1, T2, T3 = 'Why the lightest neutron star looked so light', '1. Put the dust where the glow allows it', '2. Leave out the soft light only one camera sees', 'Both corrected: an ordinary mass'
+last, cut = dens(1.0), np.array(fin['density']); T0, T1, T2, T3 = 'Why the lightest neutron star looked so light', '1. Put the dust where the glow allows it', '2. Leave out the soft light only one camera sees', 'Both corrected: about 1.4 Suns at this distance'
 S0, S1, S2 = 'It would make a brighter glow than the telescopes see, and a very light star', 'Same X-ray data, same distance: 2.5 kiloparsecs, 8,000 light-years', "Below 1.2 keV XMM-Newton's pn camera sees more than its MOS cameras, Chandra and Suzaku"
-b0 = N['masses']['second']; S3 = f'Second analysis, method fixed beforehand: {b0[0]:.2f} Suns, 68% range {b0[1]:.2f} to {b0[2]:.2f}'; S4 = f'Same X-ray data, 2.5 kiloparsecs away. Second analysis: {b0[0]:.2f} ({b0[1]:.2f} to {b0[2]:.2f})'
+b0 = N['masses']['all_free']; S3 = f'With camera errors and the distance free as well: {b0[0]:.2f} Suns, 68% range {b0[1]:.2f} to {b0[2]:.2f}'; S4 = f'Same X-ray data, 2.5 kiloparsecs away. With everything free: {b0[0]:.2f} ({b0[1]:.2f} to {b0[2]:.2f})'
 add(2400, 1.0, T0, S4, cut, fin['m'], poster=True)
 add(2200, 0.0, 'In 2022: all the dust in one sheet near the star', S0, dm[0], mm[0])
 for s in sm[1:]: add(150, float(s), T1, S1, dens(s), float(np.interp(s, sm, mm)))

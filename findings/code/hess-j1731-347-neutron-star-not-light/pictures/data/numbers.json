@@ -1,6 +1,6 @@
 {
  "masses": {
-  "comment": "median, 68% low, 68% high, in Suns, from the full chains (tables/masses.csv); photon noise only except \"published\" and \"second\" (camera errors included)",
+  "comment": "median, 68% low, 68% high, in Suns; \"published\", \"same_distance\" and \"all_free\" hold camera errors too, the others photon noise only (tables/masses.csv, tables/masses_free.csv)",
   "published": [
    0.77,
    0.6,
@@ -26,10 +26,15 @@
    1.25,
    1.51
   ],
-  "second": [
-   1.42,
-   1.14,
-   1.6
+  "same_distance": [
+   1.38,
+   1.13,
+   1.53
+  ],
+  "all_free": [
+   1.26,
+   1.01,
+   1.5
   ]
  },
  "reference": {
@@ -196,23 +201,7 @@
   ]
  },
  "mass_radius": {
-  "comment": "other distances, second analysis: distance (kpc), mass, 68% low, high (Suns), radius (km)",
-  "other_distances": [
-   [
-    1.8,
-    1.07,
-    0.87,
-    1.21,
-    7.9
-   ],
-   [
-    3.2,
-    1.74,
-    1.45,
-    1.94,
-    12.5
-   ]
-  ],
+  "comment": "an ordinary neutron star: mass (Suns), radius (km)",
   "ordinary": [
    1.4,
    12.0
