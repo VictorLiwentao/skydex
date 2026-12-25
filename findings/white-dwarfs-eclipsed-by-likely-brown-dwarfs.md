@@ -2,7 +2,7 @@
 id: white-dwarfs-eclipsed-by-likely-brown-dwarfs
 name: "WDJ201349.30-300035 and two others"
 short_description: "Three white dwarfs that vanish every 2 to 3 hours behind something the size of Jupiter, probably brown dwarfs"
-claim: "Three white dwarfs are totally eclipsed by dark companions about the size of Jupiter: Gaia DR4 6749397344519292672 (every 3.3556 h), 6708812072537951232 (2.9066 h) and 5621623354466444800 (1.8109 h). In the first, infrared light rules out any companion earlier than about type L4, so it should be a brown dwarf. The other two are later than about M8: brown dwarfs, or stars at the bottom limit. Old sky images show the first and third white dwarfs missing at the times the orbit predicts. There are no spectra or measured masses."
+claim: "Three white dwarfs are totally eclipsed by dark companions about the size of Jupiter: Gaia DR4 6749397344519292672 (every 3.3556 h), 6708812072537951232 (2.9066 h) and 5621623354466444800 (1.8109 h). In the first, infrared light rules out any companion earlier than about type L4, so it should be a brown dwarf. The other two are heated on one side; their dark sides are later than about L0 and L3, which allows brown dwarfs or, for the second, a star at the bottom limit. Old sky images show the first and third white dwarfs missing at the times the orbit predicts. Gaia's 5-second light shows all three white dwarfs fading within a minute. There are no measured masses."
 claim_type: new discovery
 status: candidate
 kind: eclipsing-white-dwarf-brown-dwarf-candidates
@@ -44,27 +44,30 @@ images:
   blink_surveys: []
   scale_label: "25 arcsec wide; the dark streak is a gap in the detector"
   figure: "findings/assets/white-dwarfs-eclipsed-by-likely-brown-dwarfs/figure.svg"
-  figure_caption: "Animated. Top: real sky images. Middle: the three pairs, all drawn to one scale (the glow and the colours of the hidden bodies are artistic). Bottom: measured light and the fitted eclipse. Time runs slower near each eclipse. TESS points are smeared by its 158-second exposures."
+  figure_caption: "Animated. Top: real sky images. Middle: the three pairs, all drawn to one scale (the glow and the colours of the hidden bodies are artistic). Bottom: measured light and the fitted eclipse. Time runs slower near each eclipse. TESS points are smeared by its 200-second exposures."
 
 summary_rows:
   - label: period
     value: "3.355584 h, 2.906609 h, 1.810906 h"
     dim: "6749..., 6708..., 5621...; uncertainties below 0.001 s"
   - label: width of the hidden body
-    value: "0.8 to 1.6, 0.8 to 1.1, 0.7 to 1.1 Jupiter radii"
+    value: "0.76 to 1.18, 0.86 to 1.23, 0.73 to 0.88 Jupiter radii"
     dim: "95% ranges from the eclipse shape"
   - label: type of the hidden body
-    value: "later than L4, M9 to L5, later than M8"
-    dim: "from its missing or faint light at 0.6 to 2.2 microns"
+    value: "later than L4, later than about L0, later than about L3"
+    dim: "from its missing or faint light at 0.6 to 2.2 microns; the last two at 2 sigma, for the dark side"
   - label: white dwarf
-    value: "about 17,500 K, 24,000 to 31,500 K, 26,500 K"
-    dim: "from colours and distance; no spectra"
+    value: "about 15,900 K, 33,000 K, 25,000 K"
+    dim: "from Gaia DR4 low-resolution spectra, ± 900, 3,000 and 4,000 K"
   - label: distance
     value: "255, 380, 580 parsecs"
     dim: "Gaia DR4 parallaxes 3.92, 2.62, 1.71 mas"
   - label: brightness
     value: "G = 18.3, 17.5, 18.5"
     dim: "Gaia DR4"
+  - label: change of the clock
+    value: "none: below 9, 6 and 4 parts in 100 billion"
+    dim: "95% limits on the rate, from Gaia, TESS and dated images; back to 2011 for 6749..."
   - label: light left in eclipse
     value: "-2.0 ± 1.2 % (SkyMapper g), 0.6 ± 2.2 % (Pan-STARRS1 r)"
     dim: "for 6749..."
@@ -81,15 +84,17 @@ reproduce:
     - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/tess_folded.csv
       label: "TESS light around the eclipse, folded"
     - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/companion_light.csv
-      label: "Fit quality for each companion type from M6 to T8"
+      label: "Fit quality for each companion type from M6 to T8 (first and third star)"
     - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/other_eclipsing_white_dwarfs.csv
-      label: "18 further eclipsing white dwarfs, mostly with red dwarf companions"
+      label: "18 further eclipsing white dwarfs, with earlier reports of six of them"
     - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/full_fit_unfolded_light_curves.py
-      label: "The full fit, for reading (needs the raw light curves)"
+      label: "The first full fit, for reading (needs the raw light curves)"
+    - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/fit_with_5s_light.py
+      label: "The present fit with Gaia's 5-second light, for reading"
     - path: findings/code/white-dwarfs-eclipsed-by-likely-brown-dwarfs/companion_light.py
       label: "White dwarf plus companion against the photometry, for reading (needs the model tables)"
   repo: null
-  data_inputs: "Gaia DR4 epoch photometry (bulk files); TESS 200 s full-frame images through TESScut; Pan-STARRS1 single-exposure warps; SkyMapper DR4 images; DECaPS2; VISTA VHS; Montreal white dwarf models; Best et al. 2018 ultracool dwarf photometry (VizieR J/ApJS/234/1)"
+  data_inputs: "Gaia DR4 epoch photometry (bulk files), per-detector photometry and mean BP/RP spectra; TESS 200 s full-frame images through TESScut; Pan-STARRS1 single-exposure warps; SkyMapper DR4 images; DECaPS2; VISTA VHS; Montreal white dwarf models; Best et al. 2018 ultracool dwarf photometry (VizieR J/ApJS/234/1)"
 
 credit:
   observed_by: "ESA Gaia (DPAC); NASA TESS; the Pan-STARRS1, SkyMapper, DECaPS and VISTA Hemisphere Survey teams"
@@ -125,19 +130,23 @@ About a dozen brown dwarfs are known to circle white dwarfs in a few hours, and 
 We searched the Gaia DR4 light curves of 656,074 white dwarf candidates for sudden dips, and looked for dips that repeat on one clock in TESS images of 864 southern stars. Single Gaia dips prove nothing: 60,586 ordinary stars show them just as often (0.18% against 0.17%). For the three best cases we fitted the eclipse shape, compared the total light with a white dwarf plus each companion type, and looked up old sky images taken during predicted eclipses.
 
 ## Results
-| Gaia DR4 | Period (h) | Mid-eclipse (barycentric MJD, UTC) | Companion width (Jupiters) | Companion type |
+| Gaia DR4 | Period (h) | Mid-eclipse (barycentric MJD, UTC) | Companion width (Jupiters, 95%) | Companion type |
 |---|---|---|---|---|
-| 6749397344519292672 | 3.355584 | 60126.17490 | 0.8 to 1.6 | later than L4 |
-| 6708812072537951232 | 2.906609 | 60097.22516 | 0.8 to 1.1 | M9 to L5 |
-| 5621623354466444800 | 1.810906 | 60700.02469 | 0.7 to 1.1 | later than M8 |
+| 6749397344519292672 | 3.355584 | 60126.17487 | 0.76 to 1.18 | later than L4 |
+| 6708812072537951232 | 2.906609 | 60097.22524 | 0.86 to 1.23 | later than about L0 |
+| 5621623354466444800 | 1.810906 | 60700.02469 | 0.73 to 0.88 | later than about L3 |
 
 The first star is the strongest case. A clock set only by TESS and Gaia placed a Pan-STARRS1 image from 2011 inside an eclipse. The star is missing there, and present 14 minutes earlier. A SkyMapper image from 2018 also lands in eclipse, and the star is missing again. Its infrared light leaves no room for an L0 dwarf (chi-square worse by 50) or any warmer star.
 
-SkyMapper caught the third star missing on 23 January 2018, and DECam did on 15 March 2016. For the second star no image falls at mid-eclipse, but one from 15 June 2020 catches it at 69% of its light as an eclipse begins, and this image sets much of the size limit. It also brightens by 3.5% when the heated side of its companion faces us.
+SkyMapper caught the third star missing on 23 January 2018, and DECam did on 15 March 2016. For the second star no image falls at mid-eclipse, but one from 15 June 2020 catches it at 69% of its light as an eclipse begins. Its light rises and falls by 3.6% as the side of the companion heated to about 3,700 K comes into view.
 
-The same search gave 18 further eclipsing white dwarfs with periods of 1.7 to 8.2 hours, mostly with ordinary red dwarfs. Gaia's classifier labels 11 of them as eclipsing, without a usable period. They are in the attached table.
+Gaia crossed the first star while it was going out: 74% of its light was left at the start and 6% at the end, 44 seconds later. The second fell from 88% to 3% in 49 seconds. Eclipses keep to one clock over all data, 15 years for the first star.
+
+The same search gave 18 further eclipsing white dwarfs with periods of 1.7 to 8.2 hours, mostly with ordinary red dwarfs. Gaia's classifier labels 11 of them as eclipsing, without a usable period. We have since found earlier reports of six: one has a published period and eclipses (Gaia DR4 6551297720362574720, arXiv 2505.15895), two are in catalogues of eclipsing or variable stars, and three were listed as white dwarf plus red dwarf pairs. They are in the attached table.
 
 ## Discussion
-Size cannot separate a brown dwarf from the smallest stars, as both are about as wide as Jupiter. The case rests on the missing light, which depends on model colours of white dwarfs and on typical brown dwarfs of each type. The second companion is heated by its star, and the third star has a red neighbour 1 arcsecond away, so for these two a star at the bottom limit remains possible. One more candidate pair was dropped because it was at full brightness in an image that should have shown its eclipse.
+Size cannot separate a brown dwarf from the smallest stars, as both are about as wide as Jupiter. The case rests on the missing light, which depends on model colours of white dwarfs and on typical brown dwarfs of each type. The second and third companions are heated by their stars, and the third has a red neighbour 1 arcsecond away. For the second a star at the bottom limit remains possible. One more candidate pair was dropped because it was at full brightness in an image that should have shown its eclipse.
 
 Spectra on an 8 m telescope over one orbit would give the masses and settle all three.
+
+Corrections of 2026-12-25: the first version gave the second companion as M9 to L5, but its infrared images were taken while the hot side faced us, so only the early limit holds. It also blurred the TESS model by 158 instead of 200 seconds, which made the size ranges wrong, and called all 18 further stars new.

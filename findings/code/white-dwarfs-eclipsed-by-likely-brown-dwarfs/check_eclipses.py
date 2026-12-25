@@ -19,9 +19,9 @@ OBS = pd.read_csv(os.path.join(HERE, "measurements.csv"))
 TESS = pd.read_csv(os.path.join(HERE, "tess_folded.csv"))
 LIGHT = pd.read_csv(os.path.join(HERE, "companion_light.csv"))
 # white dwarf mass and radius with errors, from its colours, distance and the Montreal cooling models
-PRIOR = {"6749397344519292672": ((0.64, 0.04), (0.0128, 0.0008)),
-         "6708812072537951232": ((0.49, 0.05), (0.0178, 0.0016)),
-         "5621623354466444800": ((0.40, 0.05), (0.0195, 0.0025))}
+PRIOR = {"6749397344519292672": ((0.55, 0.06), (0.0140, 0.0009)),
+         "6708812072537951232": ((0.56, 0.05), (0.0154, 0.0010)),
+         "5621623354466444800": ((0.41, 0.04), (0.0195, 0.0008))}
 
 
 def visible(z, p):
@@ -72,7 +72,7 @@ for sid, s in SYS.items():
         sep = ((m1 + 0.05) * (P / 365.25) ** 2) ** (1 / 3) * 215.032
         ferr = np.hypot(n.err.values, 0.03)
         a = np.minimum(((n.flux.values - model(n.minutes.values - shift, n.exptime_s.values, P, r1, r2, sep, abs(cosi))) / ferr) ** 2, 25).sum()
-        b = (((t.flux.values - scale * model(t.minutes.values - shift, np.full(len(t), 168.0), P, r1, r2, sep, abs(cosi)) - (1 - scale)) / t.err.values) ** 2).sum()
+        b = (((t.flux.values - scale * model(t.minutes.values - shift, np.full(len(t), 210.0), P, r1, r2, sep, abs(cosi)) - (1 - scale)) / t.err.values) ** 2).sum()
         return a + b + ((r1 - r0) / er) ** 2 + ((m1 - m0) / em) ** 2
 
     rows = []
@@ -85,5 +85,6 @@ for sid, s in SYS.items():
     print(f"Companion radius against the light curve ({len(n)} single exposures + {len(t)} TESS bins):")
     print(r.round(1).to_string(index=False))
     c = LIGHT[LIGHT.gaia_dr4.astype(str) == sid]
-    base = c.chi2.min()
-    print("Companion light, chi2 above the best type:", ", ".join(f"{a} {b - base:.1f}" for a, b in zip(c.companion_type, c.chi2) if a in ("none", "M6", "M8", "M9", "L0", "L2", "L4", "L6", "T0", "T8")))
+    if len(c):
+        base = c.chi2.min()
+        print("Companion light, chi2 above the best type:", ", ".join(f"{a} {b - base:.1f}" for a, b in zip(c.companion_type, c.chi2) if a in ("none", "M6", "M8", "M9", "L0", "L2", "L4", "L6", "T0", "T8")))

@@ -1,3 +1,4 @@
+# first version of the fit (TESS exposure corrected from 158 to 200 s on 2026-12-25); the published sizes now come from fit_with_5s_light.py
 # joint TESS + Gaia (G, BP, RP) eclipse fit with white dwarf mass and radius priors, for the other two dark-companion systems
 import sys;sys.path.insert(0,'code')
 import numpy as np,pandas as pd,joint,nbls,json,emcee
@@ -29,7 +30,7 @@ class S:
     def a(q,M1,M2=.05):return ((M1+M2)*(q.P0/365.25)**2)**(1/3)*215.032
     def chi(q,th,full=False):
         p,c0,M1,R1,R2,ci,refl,dg=th;P=q.P0+p*q.st;t0=q.E0+c0*q.hw*P;a=q.a(M1);r1=R1/a;x=R2/a;ph=((q.t-t0)/P+.5)%1-.5;nr=abs(ph)<x/6.28*1.3+3/1440/P;m=np.ones(len(ph))
-        if nr.any():m[nr]=ecl(q.t[nr],P,t0,r1,x/r1,ci/r1,158/86400.)
+        if nr.any():m[nr]=ecl(q.t[nr],P,t0,r1,x/r1,ci/r1,200/86400.)
         C=0;A=[]
         for i,(sw,sy,syy) in zip(q.idx,q.S0):
             X=m[i]-1;wx=q.w[i]*X;sx=wx.sum();sxx=(wx*X).sum();sxy=(wx*q.Y[i]).sum();v=max(sxx-sx*sx/sw,1e-9);Am=max(0,(sxy-sx*sy/sw)/v);C+=syy-sy*sy/sw-2*Am*(sxy-sx*sy/sw)+Am*Am*v;A.append(Am)
