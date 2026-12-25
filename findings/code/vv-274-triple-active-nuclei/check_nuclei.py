@@ -9,6 +9,8 @@ sharing one velocity and width, plus broad Balmer lines where nuclei.csv says so
 (4) repeat on 100 noisy copies for the errors, (5) compare the line ratios with the
 maximum-starburst curves of Kewley et al. 2001, 2006.
 "margin" is the height above such a curve in dex; above zero, young stars alone cannot do it.
+"dist" is the shortest distance to the curve in the diagram, with the same sign. It is the fairer number, because the
+nitrogen curve falls away steeply at its end and the height above it can then be huge (corrected 2026-12-25).
 "floor" is the [N II] margin if Hbeta is replaced by its largest possible value, Halpha/2.86.
 Usage: python3 check_nuclei.py [output.csv] [--templates emiles|fsps|galaxev] [--mdegree 8]
 The last two options change the starlight model; the entry quotes the range over all three
@@ -72,6 +74,16 @@ def margins(p):
                 margin_OI=o3 - ko, floor=lg(a["O3"] / (a["Ha"] / 2.86)) - kn(n2))
 
 
+def distances(p):
+    """Signed shortest distance (dex) from the measured point to the nitrogen and sulfur curves."""
+    m, out = margins(p), {}
+    for name, x0, curve, end in (("NII", m["NII_Ha"], lambda x: 0.61 / (x - 0.47) + 1.19, 0.47), ("SII", m["SII_Ha"], lambda x: 0.72 / (x - 0.32) + 1.30, 0.32)):
+        x = np.linspace(-2.5, end - 0.05, 4000)
+        d = np.hypot(x - x0, curve(x) - m["OIII_Hb"]).min()
+        out["dist_" + name] = d if m["margin_" + name] > 0 else -d
+    return out
+
+
 def measure(r, tpl, mdeg=8):
     w, f, iv = read(r); w = w / (1 + r.z); broad = bool(r.broad)
     k = (w > 3750) & (w < 7000); w, f, iv = w[k], f[k], iv[k]
@@ -99,12 +111,14 @@ def measure(r, tpl, mdeg=8):
     s = solve(d0, x0); chi = np.sum(s.fun ** 2) / (win.sum() - len(x0)); rng = np.random.default_rng(1); best = model(s.x, w, broad)
     P = np.array([solve(np.where(ok, best + rng.normal(size=len(w)) * e * np.sqrt(max(chi, 1)), 0), s.x).x for _ in range(100)])
     out = dict(system=r.system, nucleus=r.nucleus, spectrum=r.spectrum, z=r.z, stars_km_s=pp.sol[1], gas_km_s=s.x[1],
-               chi2=chi, EW_Ha=s.x[5] / np.interp(LINES["Ha"], w, star))
+               chi2=chi, EW_Ha=s.x[5] / np.median(star[((w > 6500) & (w < 6530)) | ((w > 6600) & (w < 6630))]),   # starlight beside the line
+               EW_O3=s.x[3] / np.median(star[(w > 5020) & (w < 5060)]))
     for j, q in enumerate(KEYS):
         out[q] = s.x[2 + j]; out["err_" + q] = P[:, 2 + j].std()
     if broad:
         out["broad_Ha"] = s.x[12]; out["err_broad_Ha"] = P[:, 12].std(); out["broad_FWHM_km_s"] = 2.3548 * s.x[10]
-    M = margins(s.x); E = pd.DataFrame([margins(np.r_[p[:2], np.maximum(p[2:9], 1e-3), p[9:]]) for p in P])
+    both = lambda q: {**margins(q), **distances(q)}
+    M = both(s.x); E = pd.DataFrame([both(np.r_[p[:2], np.maximum(p[2:9], 1e-3), p[9:]]) for p in P])
     for q in M:
         out[q] = M[q]; out["err_" + q] = 0.7413 * (E[q].quantile(0.75) - E[q].quantile(0.25))
     return out, (w, f, star, best)
@@ -137,7 +151,7 @@ def main():
         if os.environ.get("SAVE_ARRAYS"):
             np.savez(os.path.join(os.environ["SAVE_ARRAYS"], f"{o['spectrum']}.npz"), w=arr[0], f=arr[1], star=arr[2], lines=arr[3])
         print(f"{o['system']:11s} {o['nucleus']:7s} [NII] {o['margin_NII']:+.2f}±{o['err_margin_NII']:.2f}  [SII] {o['margin_SII']:+.2f}±{o['err_margin_SII']:.2f}"
-              f"  [OI] {min(o['margin_OI'],9.99):+.2f}  floor {o['floor']:+.2f}  EW(Ha) {o['EW_Ha']:.1f} A", flush=True)
+              f"  shortest distance {o['dist_NII']:+.2f}, {o['dist_SII']:+.2f}  [OI] {min(o['margin_OI'],9.99):+.2f}  floor {o['floor']:+.2f}  EW(Ha) {o['EW_Ha']:.1f} A  EW([OIII]) {o['EW_O3']:.1f} A", flush=True)
     pd.DataFrame(rows).round(4).to_csv(opt.output, index=False)
 
 
