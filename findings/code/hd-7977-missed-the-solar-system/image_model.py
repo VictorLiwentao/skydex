@@ -461,17 +461,26 @@ def companion_tables(w, start, trained, model, colour=COMPANION_COLOUR):
     w.date = np.digitize(w.year, trained.edges)
     lib, d, total = trained.lib, prepare(w, trained.lib), model.predict(w)
     on_grid = total @ splines(np.clip(lib.grid, -599, 599)).T
-    companion = lib.profiles(w, colour) + on_grid
+    # The learned correction (on_grid) belongs to the bright star only: it is known up to a change of brightness and
+    # blur, which the star's own fit absorbs but a companion cannot. Adding it here made the companion 15% too faint.
+    companion = lib.profiles(w, colour)
     n = len(start) - 1
     a, b, chi = np.empty((n, len(OFFSETS))), np.empty((n, len(OFFSETS))), np.empty(n)
     y = d.y - np.einsum("kja,ka->kj", d.basis, total)
+    # The bright star as it is in each window: with the brightness and blur that its own fit gives to the correction.
+    # The pull of the companion's light on Gaia's position depends on this shape.
+    star = lib.profiles(w)
+    scaled = d.nuisance / d.photon[:, :, None]
+    fitted = np.linalg.solve(np.einsum("kja,kjb->kab", scaled, scaled), np.einsum("kja,kj->ka", scaled, y / d.photon)[:, :, None])[:, :, 0]
+    blur = np.gradient(np.gradient(star, lib.step, axis=1), lib.step, axis=1) * 1e4
+    star = star * (1 + fitted[:, :1]) + on_grid + fitted[:, 2:3] * blur
     gain_tables(d.u, y, d.photon, d.nuisance, d.basis.astype(float), companion, lib.g0, lib.step, start,
                 np.linalg.inv(trained.window_cov), np.linalg.inv(trained.visit_cov), OFFSETS, a, b, chi)
     first = start[:-1]
     sin = np.array([np.sin(w.angle[s:e]).mean() for s, e in zip(start[:-1], start[1:])])
     cos = np.array([np.cos(w.angle[s:e]).mean() for s, e in zip(start[:-1], start[1:])])
     return SimpleNamespace(a=a, b=b, chi=chi, year=w.year[first], visit=w.visit[first], sin=sin, cos=cos, size=np.diff(start), d=d,
-                           companion=companion, star=lib.profiles(w) + on_grid)
+                           companion=companion, star=star)
 
 
 def at_offset(table, w):
@@ -509,7 +518,7 @@ def fit_companion(tab, start, weight=1.0):
     return start + z * scale, np.sqrt(np.diag(np.linalg.inv(h))) * scale
 
 
-def pull_table(w, start, tab, lib, grid, share=0.0125):
+def pull_table(w, start, tab, lib, grid, share=0.0146):
     """How far a companion drags the position that a single-star fit returns, per unit flux ratio (visit means)."""
     d, out = tab.d, np.empty((w.n, len(grid)))
     g0, step = lib.g0, lib.step
@@ -582,7 +591,7 @@ def analyse(folder, trained):
     print("tables written to", out)
 
 
-def plant(folder, trained, flux_ratio=0.0126):
+def plant(folder, trained, flux_ratio=0.0146):
     """Plant three companions like HD 7977's in every comparison star, analysed with a model that never saw that star."""
     rows = []
     for i, s in enumerate(trained.stars):

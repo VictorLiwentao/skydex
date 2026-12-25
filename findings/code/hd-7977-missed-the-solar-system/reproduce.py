@@ -29,17 +29,28 @@ AU_PER_PC = 206264.806
 RA, DEC = 20.131651824091296, 61.88252154515668
 
 IMAGE_ERROR_SCALE = 1.7    # bootstrap over transits gives errors 1.7 times the formal ones
-LISTED_FLUX_RATIO = 0.0125
-MASS_STAR = (1.06, 0.05)   # solar masses, prior from the star's colour, brightness and spectrum
-MASS_COMPANION = (0.44, 0.05)  # prior from the companion's brightness (M_G = 9.3, an M2 dwarf)
+LISTED_FLUX_RATIO = 0.0146
+MASS_STAR = (1.02, 0.05)   # solar masses, prior: published values from spectra and models run from 0.95 to 1.08
+MASS_COMPANION = (0.46, 0.05)  # prior from the companion's brightness (M_G = 9.1, an M2 dwarf)
 # Tycho-2 position (mean epochs 1991.52 in RA, 1991.63 in Dec) relative to the Gaia reference position
 TYCHO_YEAR = np.array([1991.52, 1991.63])
 TYCHO_POSITION = np.array([21.879, -31.555])
 TYCHO_ERROR = 10.0
 TYCHO_LIGHT_SHARE = 0.006  # the companion's share of the light in Tycho's bluer band
 
-VELOCITY_GAIA = (26.76, 0.40)     # km/s, Gaia DR3 (scatter enlarged: DR3 finds the velocity unsteady)
-VELOCITY_ERRMANN = (29.93, 0.40)  # km/s, Errmann et al. (2020)
+# Velocity of the star along the line of sight on the scale of Gaia DR3: first year, last year, km/s, error
+STAR_VELOCITIES = (
+    (2014.6, 2017.1, 26.76, 0.25),   # Gaia DR3, a mean over these years
+    (2018.9, 2018.9, 26.97, 0.41),   # Errmann et al. (2020), arXiv version. The journal table has 29.93, most likely a misprint
+    (2022.69, 2022.69, 27.37, 0.15)) # SDSS-V APOGEE DR19: 27.49, minus 0.33 (its offset from Gaia DR3 for similar
+                                     # stars), plus 0.21 (the companion's lines pull the measured velocity)
+COMPANION_VELOCITY = (2022.69, -6.1, 0.7)  # companion minus star, from the companion's own light in the APOGEE spectrum (companion_spectrum.py)
+VELOCITY_SCALE_ERROR = 0.3           # km/s, common to all velocities of the star
+VELOCITY_GAIA_ONLY = (26.76, 0.40)   # km/s, for the test without the other velocities
+# Place of the star on Harvard plates (plates.py), relative to the straight line of Gaia DR3
+PLATE_YEAR = np.array([1925.8, 1925.5])
+PLATE_OFFSET, PLATE_ERROR = np.array([253., 13.]), np.array([47., 56.])
+GAIA_DR3 = (2016.0, 0.144, 0.010)    # epoch and motion of that line, mas/yr; it starts at the reference position
 
 
 # ---------------------------------------------------------------- tables
@@ -406,14 +417,42 @@ def closest_pass(parallax, pm_east, pm_north, velocity, potential=None, ra=RA, d
     return 1e3 * np.sqrt((near**2).sum(0)), ts[i] + dt, np.sqrt((speed**2).sum(0)) / KPC_PER_MYR
 
 
-def pass_of_samples(theta, linear, potential, velocity=VELOCITY_GAIA, n=4000, seed=4):
-    """Closest pass for n samples of the orbit, with the errors of velocity and parallax."""
+def add_velocities(theta, linear, chi2=None, star=True, companion=True, seed=7):
+    """Weigh the orbits by the measured velocities. This also decides which half of the orbit is nearer to us.
+
+    Returns the resampled orbits and the velocity of the pair's centre of mass for each (km/s)."""
+    share = theta[:, 7] / (theta[:, 6] + theta[:, 7])
+    line, var, total = [], [], np.zeros(len(theta))
+    for first, last, value, error in STAR_VELOCITIES:
+        years = np.linspace(first, last, 6 if last > first else 1)
+        _, vz = propagate(to_state(theta), theta[:, 6] + theta[:, 7], years - T0)
+        line.append(value + share * vz.mean(1) * KMS)      # the centre of mass, seen from the star at that time
+        var.append(error**2)
+    line, weight = np.array(line), 1 / np.array(var)
+    centre = (weight[:, None] * line).sum(0) / weight.sum()
+    if star:
+        total += (weight[:, None] * (line - centre)**2).sum(0)
+    if companion:
+        _, vz = propagate(to_state(theta), theta[:, 6] + theta[:, 7], np.array([COMPANION_VELOCITY[0] - T0]))
+        total += ((vz[:, 0] * KMS - COMPANION_VELOCITY[1]) / COMPANION_VELOCITY[2])**2
+    rng = np.random.default_rng(seed)
+    probability = np.exp(-.5 * (total - total.min()))
+    pick = rng.choice(len(theta), len(theta), p=probability / probability.sum())
+    centre = rng.normal(centre[pick], np.hypot(1 / np.sqrt(weight.sum()), VELOCITY_SCALE_ERROR))
+    return theta[pick], linear[pick], centre, (None if chi2 is None else chi2[pick])
+
+
+def pass_of_samples(theta, linear, potential, centre=None, n=4000, seed=4):
+    """Closest pass for n samples of the orbit, with the errors of velocity and parallax.
+
+    centre: velocity of the centre of mass for each sample. If missing, only the velocity of Gaia DR3 is used."""
     rng = np.random.default_rng(seed)
     pick = rng.integers(0, len(theta), n)
     th, lin = theta[pick], linear[pick]
-    share = th[:, 7] / (th[:, 6] + th[:, 7])
-    # -0.3 km/s: gravitational redshift minus convective blueshift. Then from the star to the pair's centre of mass.
-    rv = rng.normal(velocity[0] - .3, np.hypot(velocity[1], .2), n) + share * th[:, 5] * KMS
+    if centre is None:
+        rv = rng.normal(*VELOCITY_GAIA_ONLY, n) + th[:, 7] / (th[:, 6] + th[:, 7]) * th[:, 5] * KMS
+    else:
+        rv = centre[pick]
     plx = lin[:, 2] + .03 + rng.normal(0, .02, n)           # parallax zero point of Gaia
     return closest_pass(plx, lin[:, 3], lin[:, 4], rv, potential) + (rv,)
 
@@ -488,7 +527,8 @@ def variant(label):
         m = (data.it < 0) if half == 0 else (data.it >= 0)
         data.it, data.isin, data.icos, data.a, data.b = data.it[m], data.isin[m], data.icos[m], data.a[m], data.b[m]
     theta, linear, *_ = sample(Model(data, **options), walkers=96, steps=2000, burn=600)
-    return label, pass_of_samples(theta, linear, Bovy(), n=2000)[0], theta[:, 7]
+    theta, linear, centre, _ = add_velocities(theta, linear)
+    return label, pass_of_samples(theta, linear, Bovy(), centre, n=2000)[0], theta[:, 7]
 
 
 def forced(job):
@@ -514,6 +554,11 @@ def main(write):
 
     print("Orbit fit: Gaia images + Gaia positions + Tycho-2 position of 1991")
     theta, linear, chi2, rate, rhat = sample(model)
+    # what the orbit says about the companion's velocity before any velocity is used
+    _, vz = propagate(to_state(theta), theta[:, 6] + theta[:, 7], np.array([COMPANION_VELOCITY[0] - T0]))
+    out["companion minus star in 2022.69, km/s, expected from the orbit (or the reverse)"] = middle(-np.abs(vz[:, 0]) * KMS, 1)
+    raw = theta, linear
+    theta, linear, centre, chi2 = add_velocities(theta, linear, chi2)
     state, mass = to_state(theta), theta[:, 6] + theta[:, 7]
     a, ecc, period, inc = elements(state, mass)
     print(f"  {len(theta)} samples, acceptance {rate:.2f}, largest Gelman-Rubin statistic {rhat[[0, 1, 3, 4, 6, 7, 8]].max():.3f}")
@@ -524,13 +569,14 @@ def main(write):
             ("semi-major axis", a, 2, "au"), ("eccentricity", ecc, 3, ""), ("period", period, 1, "yr"),
             ("true motion of the pair, east", linear[:, 3], 2, "mas/yr"), ("true motion of the pair, north", linear[:, 4], 2, "mas/yr"),
             ("parallax", linear[:, 2], 3, "mas"), ("extra noise per transit", np.exp(theta[:, 8]), 3, "mas"),
+            ("inclination", inc, 1, "deg"), ("velocity of the pair along the line of sight", centre, 2, "km/s"),
             ("chi2 of the positions, 114 transits", chi2, 0, "")]
     for label, values, digits, unit in rows:
         out[label] = middle(values, digits)
         show(label, out[label], unit)
 
     print("Closest pass by the Sun")
-    d, t, v, rv = pass_of_samples(theta, linear, Bovy())
+    d, t, v, rv = pass_of_samples(theta, linear, Bovy(), centre)
     out["closest pass, pc"] = middle(d)
     out["closest pass, 95% range, pc"] = [round(float(q), 2) for q in np.percentile(d, [2.5, 97.5])]
     out["closest pass, 99.9% above, pc"] = round(float(np.percentile(d, .1)), 2)
@@ -544,10 +590,23 @@ def main(write):
           f"share within 1 pc {out['share of samples within 1 pc']}")
     for potential in (Irrgang(), GarciaSanchez(), None):
         name = potential.name if potential else "straight lines"
-        out["closest pass, " + name] = middle(pass_of_samples(theta, linear, potential, n=1500)[0])
+        out["closest pass, " + name] = middle(pass_of_samples(theta, linear, potential, centre, n=1500)[0])
         show("same in " + name, out["closest pass, " + name], "pc")
-    out["closest pass, with the velocity of Errmann et al."] = middle(pass_of_samples(theta, linear, Bovy(), VELOCITY_ERRMANN)[0])
-    show("same with 29.93 km/s (Errmann et al. 2020)", out["closest pass, with the velocity of Errmann et al."], "pc")
+    for label, options in (("without the companion's own velocity", dict(companion=False)), ("without the star's velocities", dict(star=False))):
+        th, lin, cen, _ = add_velocities(*raw, **options)
+        out["closest pass, " + label] = middle(pass_of_samples(th, lin, Bovy(), cen, n=2000)[0])
+        show(label, out["closest pass, " + label], "pc")
+    old_way = pass_of_samples(*raw, Bovy())[0]     # as in the first version of this entry: either half of the orbit may be nearer
+    out["closest pass, with only the velocity of Gaia DR3"] = middle(old_way) + [round(float(q), 2) for q in np.percentile(old_way, [2.5, 97.5])]
+    show("with only the velocity of Gaia DR3", middle(old_way), "pc")
+
+    print("Harvard plates, not used in the fit: offset from the straight line of Gaia DR3, mas")
+    relative, _ = propagate(state, mass, PLATE_YEAR - T0)
+    for j, side in enumerate(("east", "north")):
+        place = linear[:, j] + linear[:, 3 + j] * (PLATE_YEAR[j] - T0) - (theta[:, 7] / mass - TYCHO_LIGHT_SHARE) * relative[:, j, j] * PARALLAX
+        expected = middle(place - GAIA_DR3[1 + j] * (PLATE_YEAR[j] - GAIA_DR3[0]), 0)
+        out[f"plates around {PLATE_YEAR[j]:.0f}, offset {side} expected from the orbit, mas"] = expected
+        print(f"  {side}, {PLATE_YEAR[j]:.1f}: measured {PLATE_OFFSET[j]:.0f} +- {PLATE_ERROR[j]:.0f}, expected {expected}")
 
     print("Check of the tracer on the motion of the light alone")
     old = closest_pass(13.2118, .144, .010, 29.93, Irrgang(), 20.13165220666, 61.88252164550)
