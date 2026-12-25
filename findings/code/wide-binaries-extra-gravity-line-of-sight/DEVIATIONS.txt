@@ -1,0 +1,21 @@
+Before any pair velocity of the fresh sample was opened (2026-12-24):
+1. APOGEE catalogue errors: 6,078 nearby stars measured in both DR17 and DR19 differ by 2.67 times the quoted errors. The published
+   correction (Brown et al. 2020: sqrt((3.5 e^1.2)^2 + 0.072^2) per visit) brings this to 1.05, so it is used in the likelihood.
+   The sample cut stays on the quoted error (<0.1 km/s). Gaia DR4 errors need no change (pull 0.96 to 1.09).
+2. The sky velocity error gets a floor of 0.03 circular velocities so that the orbit integral converges.
+3. The fresh sample has too few low-acceleration pairs to separate A=0 from A=1 by 3 sigma. It can test Gamma=0.10. Stated in advance.
+4. The simulated-sky test used 42 Newton and 42 MOND skies: A = -0.06 +- 0.14 and 1.07 +- 0.12, scatter of one sky 0.84. Passed.
+5. The false-alarm test of the 36 pairs used 250 clean sets and 120 sets for each companion fraction (5, 10, 20 % of pairs), not 500 sets at 3, 5, 10 %.
+
+After the results were seen (none of these changes the planned verdicts, which are "undecided"):
+6. The test of the starlight shift in 253 APOGEE pairs, and the row of results that uses it, were not planned.
+7. Leaving out only pair 59 is also an after-the-fact choice. The planned rule drops five pairs (39, 50, 58, 59, 60).
+8. Errors quoted for the fresh pairs are the scatter of the simulated skies (0.037 in Gamma), larger than the fit errors (0.021).
+9. The first all-directions numbers of the 36 pairs used 1.2 million random orbits, which was too few: Gamma moved by up to 0.03 between
+   random sets. They were recomputed with 16 million (repeatable to 0.002). First and final values: published data 0.105, 0.096; planned main
+   result 0.068, 0.071; with both corrections 0.040 +- 0.022, 0.039 +- 0.026.
+10. The same check on the fresh pairs moved Gamma from -0.012 (60,000 orbits) to 0.001 (600,000, three sets within 0.004) and A from 0.20 to 0.25.
+    The simulated skies used the smaller number, so their scatter (0.037 and 0.84) includes that noise and is, if anything, too large.
+11. The simple check with mean square speeds drops fresh pairs far outside any bound orbit (10 of 134, 2 of 381).
+12. The direction test on all 75 published pairs is dominated by unclean pairs: line of sight and sky both show an excess there
+    (mean square speeds 0.36 and 0.41 against 0.2 for Newton). It neither supports nor weakens the result for the 36.
