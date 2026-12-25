@@ -125,6 +125,8 @@ We took the 4,398 default rows with a transit time from the NASA Exoplanet Archi
 | UTC likely, paper unclear | 2 | inferred |
 | Wrong for other reasons | 37 | light curves and the papers; 2 are likely, not shown |
 
+![Top: one dot per planet, blue and green on UTC, orange wrong for other reasons. Bottom: average delay of the real transits after the listed times. Grey band: the delay expected for UTC.](findings/assets/exoplanet-archive-default-transit-times-wrong-clock/one_in_five.webp)
+
 - **Kepler:** 665 of the 758 come from one paper, Rowe et al. (2014). On average the real transits come 66.2 ± 5.3 s after its times (573 planets), and 0.7 ± 1.2 s after those of Morton et al. (2016), made from repaired files. The mission's own candidate tables jump by 65.5 ± 0.6 s between the version built on its first 8 quarters of data (old files) and the one built on 12.
 - **Papers that say UTC:** 20 papers of the HATNet and HATSouth teams. Independent transits put their times 51 ± 15 s early; UTC predicts 67.5 s.
 - **Other slips:** 32 go back to the papers and 5 arose at the archive. Examples:
