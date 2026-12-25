@@ -18,7 +18,7 @@ uat:
   - Trans-Neptunian objects
   - Orbital resonances
 moving: false
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-25"
 viewer: figure
 images:
@@ -82,8 +82,8 @@ reproduce:
     Zenodo 25157200 (archive objects)
 credit:
   observed_by: "The observers reporting to the Minor Planet Center, among them the Rubin Observatory, the Dark Energy Survey, OSSOS and Pan-STARRS"
-  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic). The claim, the likelihood and the list of 46 objects are by Siraj, Chyba and Tremaine. Väätäinen first pointed out that the place of discovery matters."
+  measured_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic). The claim, the likelihood and the list of 46 objects are by Siraj, Chyba and Tremaine. Väätäinen first pointed out that the place of discovery matters."
 data:
   survey: JPL Small-Body Database, Minor Planet Center
   release: 24 and 25 December 2026
