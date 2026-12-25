@@ -11,7 +11,7 @@ uat:
   - Strong gravitational lensing
   - Gravitational microlensing
 moving: false
-discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad, Mithil Salunkhe"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-25"
 viewer: figure
 images:
