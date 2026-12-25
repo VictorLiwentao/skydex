@@ -1,0 +1,9 @@
+variant,periods,same_sign,correlation,median_change_s
+fast (above 0.3 arcsec/s),222,222,0.991,0.001
+slow,202,202,0.988,0.015
+Gaia catalogues only,149,148,0.941,-0.001
+older catalogues only,149,149,0.996,-0.012
+nearer than 0.02 au,210,210,0.981,0.027
+farther,226,226,0.995,-0.02
+nearly normal scatter,230,230,0.996,-0.002
+very long tails,230,230,0.999,0.003

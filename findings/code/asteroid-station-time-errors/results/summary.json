@@ -1,0 +1,22 @@
+{
+ "flybys": 19767,
+ "station_nights": 307134,
+ "radar_flybys": 567,
+ "very_close_flybys": 4,
+ "zero_error_s": 0.014920595517214726,
+ "split_units": [
+  "J69/01",
+  "T12/01"
+ ],
+ "positions": 1241956,
+ "stations": 1378,
+ "periods": 1014,
+ "units": 767,
+ "past_year_share_of_positions": {
+  "good": 0.321,
+  "measured": 0.329,
+  "off": 0.306,
+  "speed-dependent": 0.001,
+  "weak": 0.034
+ }
+}
