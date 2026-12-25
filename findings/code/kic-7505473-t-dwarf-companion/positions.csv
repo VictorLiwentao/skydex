@@ -1,0 +1,5 @@
+# offsets in arcsec from RA 283.415779 Dec +43.169813 (ICRS), after tying each image to Gaia DR4 stars moved to that date
+epoch,east,north,error,source
+2013.806,0.478,1.054,0.034,UKIRT Hemisphere Survey
+2026.771,0.009,-0.005,0.007,Roman F146 exposure 1
+2026.771,0.006,0.003,0.01,Roman F146 exposure 2
