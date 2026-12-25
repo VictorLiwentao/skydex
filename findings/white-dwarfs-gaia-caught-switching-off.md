@@ -13,7 +13,7 @@ uat:
   - Close binary stars
   - Cataclysmic variable stars
 moving: false
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-25"
 
 viewer: figure
@@ -105,8 +105,8 @@ reproduce:
 
 credit:
   observed_by: "ESA Gaia (DPAC); NASA TESS; the DECam observers behind the NOIRLab Source Catalog; DESI"
-  measured_by: "Eclipse fits and periods by Wentao Li, with Claude Opus 5.6 (Anthropic). The 45.56-minute star was identified as a helium-feeding (AM CVn) pair by Inight et al. (arXiv:2406.19459), and the 84.06-minute star as a cataclysmic variable from DESI spectra (2026ApJS..282...26H and arXiv:2607.22836)"
-  found_by: "Wentao Li (@VictorLiwentao), with Claude Opus 5.6 (Anthropic) running the search"
+  measured_by: "Eclipse fits and periods by Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic). The 45.56-minute star was identified as a helium-feeding (AM CVn) pair by Inight et al. (arXiv:2406.19459), and the 84.06-minute star as a cataclysmic variable from DESI spectra (2026ApJS..282...26H and arXiv:2607.22836)"
+  found_by: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3) and Mithil Salunkhe (@mithils3), with Claude Opus 5.6 (Anthropic) running the search"
 
 data:
   survey: "Gaia, TESS, DECam, DESI, VISTA VHS, SkyMapper, Pan-STARRS1, CatWISE2020"
