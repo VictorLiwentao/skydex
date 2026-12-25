@@ -2156,9 +2156,17 @@
       "at": "2026-12-10T10:20:17Z",
       "sha": "3cd46cb"
     },
+    "gaia-dr3-1542771017438944768-deep-irregular-dips": {
+      "at": "2026-12-25T07:49:55Z",
+      "sha": "76f2a6f"
+    },
     "gaia-dr3-1758112534400771200-warm-dust": {
       "at": "2026-12-23T16:17:32Z",
       "sha": "cfd75ff"
+    },
+    "gaia-dr3-1848805991537033728-strongly-variable-warm-dust": {
+      "at": "2026-12-25T07:50:35Z",
+      "sha": "68d884f"
     },
     "gaia-dr3-2505629258438186496": {
       "at": "2026-12-11T16:13:45Z",
@@ -2172,6 +2180,22 @@
       "at": "2026-12-14T18:46:44Z",
       "sha": "873efe3"
     },
+    "gaia-dr3-4498863485336982272-luminous-variable-dust": {
+      "at": "2026-12-25T07:50:00Z",
+      "sha": "57333f8"
+    },
+    "gaia-dr3-5998117099570465152-recurrent-infrared-outbursts": {
+      "at": "2026-12-25T07:50:41Z",
+      "sha": "a0ece2c"
+    },
+    "gaia-dr3-6009182309712770560-warm-dust-fast-star": {
+      "at": "2026-12-25T07:50:29Z",
+      "sha": "5ec47ee"
+    },
+    "gaia-dr3-605640416515087616-hot-dust-high-latitude": {
+      "at": "2026-12-25T07:50:24Z",
+      "sha": "f39e596"
+    },
     "gaia-dr3-6392332562602474368-infrared-outburst": {
       "at": "2026-12-23T19:15:18Z",
       "sha": "ea827ba"
@@ -2179,6 +2203,10 @@
     "gaia-dr3-6505057483979425024-dusty-red-dwarf": {
       "at": "2026-12-24T12:53:26Z",
       "sha": "907f2fb"
+    },
+    "gaia-dr3-6865315286324246400-hot-dust-quiet-star": {
+      "at": "2026-12-25T07:50:18Z",
+      "sha": "341205a"
     },
     "gaia-dr3-6900334216267177600-dimming-dusty-star": {
       "at": "2026-12-23T21:21:26Z",
@@ -2331,6 +2359,10 @@
     "gaia-dr4-2025509879656895616": {
       "at": "2026-12-10T19:40:59Z",
       "sha": "fcf019c"
+    },
+    "gaia-dr4-2038130658229961984-dark-companion": {
+      "at": "2026-12-25T07:06:13Z",
+      "sha": "79b5d6b"
     },
     "gaia-dr4-2061184560884198784": {
       "at": "2026-12-17T12:21:08Z",
@@ -4728,6 +4760,10 @@
       "at": "2026-12-14T07:13:15Z",
       "sha": "23b13cf"
     },
+    "kids-epoch-asteroid-positions": {
+      "at": "2026-12-25T07:31:32Z",
+      "sha": "5ada622"
+    },
     "kmtnet-short-lenses-crossing-giants": {
       "at": "2026-12-24T08:59:26Z",
       "sha": "5f7d235"
@@ -4956,6 +4992,10 @@
       "at": "2026-12-21T12:23:28Z",
       "sha": "d2191c9"
     },
+    "m33-foreground-movers-hubble-webb": {
+      "at": "2026-12-25T07:10:49Z",
+      "sha": "6e608dc"
+    },
     "m33-hubble-webb-changed-stars": {
       "at": "2026-12-25T04:23:21Z",
       "sha": "35ef926"
@@ -5180,9 +5220,17 @@
       "at": "2026-12-24T22:02:09Z",
       "sha": "4bb9935"
     },
+    "neowise-v2-epoch-association-forensics-and-gaia-dr4-asteroid-thermal-contrast": {
+      "at": "2026-12-25T07:38:41Z",
+      "sha": "da7e4a1"
+    },
     "neptune-decam-moon-recovery": {
       "at": "2026-12-12T02:39:01Z",
       "sha": "a399807"
+    },
+    "ngc-1851e-atnf-position": {
+      "at": "2026-12-25T07:31:21Z",
+      "sha": "2b76e7e"
     },
     "ngc-253-hsc-73317313-fade": {
       "at": "2026-12-25T00:27:12Z",
@@ -7935,6 +7983,10 @@
     "tess-ztf-p9c0002": {
       "at": "2026-12-10T22:44:34Z",
       "sha": "caa4985"
+    },
+    "tgv-secondary-eclipse-phase": {
+      "at": "2026-12-25T07:31:27Z",
+      "sha": "49e7948"
     },
     "the-long-arc-rdc0001": {
       "at": "2026-12-24T21:32:09Z",
@@ -11929,6 +11981,14 @@
     "macs0416-system6/two-phase-class-fit": {
       "at": "2026-12-23T22:28:20Z",
       "sha": "297378b"
+    },
+    "majipoor-tic165413845-tyc1979-dr4-eccentric-eb/ztf-clock-and-metal-poor-star": {
+      "at": "2026-12-25T07:55:58Z",
+      "sha": "ca74487"
+    },
+    "majipoor-tic7907570-dr4-eclipsing-brown-dwarf/second-eclipse-is-tidal-wave": {
+      "at": "2026-12-25T07:25:09Z",
+      "sha": "7c7a9ae"
     },
     "mct-0413-4029/sudden-drops-slow-recoveries": {
       "at": "2026-12-24T02:55:47Z",
@@ -17715,7 +17775,30 @@
     "3638": "/peyton-survey-3-radio-sky",
     "3639": "/v345-lac-tess-eclipsing-binary-candidates",
     "3640": "/four-archival-asteroid-precoveries",
-    "3641": "/sadie-bd01-254#followup-gaia-velocities-confirm-binary"
+    "3641": "/sadie-bd01-254#followup-gaia-velocities-confirm-binary",
+    "3642": "/gaia-dr4-2038130658229961984-dark-companion",
+    "3643": "/peyton-survey-3-radio-sky",
+    "3644": "/m33-foreground-movers-hubble-webb",
+    "3645": "/m33-foreground-movers-hubble-webb",
+    "3646": "/majipoor-tic7907570-dr4-eclipsing-brown-dwarf#followup-second-eclipse-is-tidal-wave",
+    "3647": "/kids-epoch-asteroid-positions",
+    "3648": "/tgv-secondary-eclipse-phase",
+    "3649": "/ngc-1851e-atnf-position",
+    "3650": "/neowise-v2-epoch-association-forensics-and-gaia-dr4-asteroid-thermal-contrast",
+    "3651": "/marion-survey-small-planets",
+    "3652": "/gaia-dr3-4498863485336982272-luminous-variable-dust",
+    "3653": "/gaia-dr3-5998117099570465152-recurrent-infrared-outbursts",
+    "3654": "/gaia-dr3-1542771017438944768-deep-irregular-dips",
+    "3655": "/gaia-dr3-1848805991537033728-strongly-variable-warm-dust",
+    "3656": "/gaia-dr3-6009182309712770560-warm-dust-fast-star",
+    "3657": "/gaia-dr3-605640416515087616-hot-dust-high-latitude",
+    "3658": "/gaia-dr3-6865315286324246400-hot-dust-quiet-star",
+    "3659": "/tyc-901-644-1-dark-companion-uv",
+    "3660": "/tess-archive-distant-object-candidates",
+    "3661": "/majipoor-tic165413845-tyc1979-dr4-eccentric-eb#followup-ztf-clock-and-metal-poor-star",
+    "3662": "/v345-lac-tess-eclipsing-binary-candidates",
+    "3663": "/tic-311464712-01",
+    "3664": "/v345-lac-tess-eclipsing-binary-candidates"
   },
   "verifications": {
     "jws059": [
