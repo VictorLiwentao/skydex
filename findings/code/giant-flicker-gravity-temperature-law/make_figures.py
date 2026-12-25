@@ -133,32 +133,53 @@ def figure_law():
 
 
 def figure_rivals():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.9), constrained_layout=True, width_ratios=[1, 1.02])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 5.6), constrained_layout=True, width_ratios=[1.06, 1])
     style(a, "Typical error compared with the law")
-    rows = [
-        ("2nd-degree polynomial", "flexible polynomial (10)"),
-        ("Corsaro+2017 form  numax, M, [Fe/H]", "numax, mass, metals (4)"),
-        ("Corsaro+2017 form  numax, [Fe/H]", "numax, metals (3)"),
-        ("numax, free power", "numax, free power (2)"),
-        ("Kallinger+2014  numax^-0.609", "Kallinger 2014: numax (1)"),
-        ("g^-1/2", "gravity only (1)"),
-        ("Kallinger+2014  (g^2 M)^-1/4", "Kallinger 2014: gravity, mass (1)"),
-        ("temperature only", "temperature only (2)"),
+    groups = [
+        (
+            "gravity and temperature",
+            [
+                ("Corsaro+2013  numax^-0.524 T^-3.68", "Corsaro 2013, dwarfs + giants (1)"),
+                ("Corsaro+2013 giants  numax^-0.548 T^-7.75", "Corsaro 2013, giants alone (1)"),
+                ("Tayar+2019  g^-0.271 T^-5.056 [M/H]", "Tayar 2019, with metals (1)"),
+                ("2nd-degree polynomial", "flexible polynomial (10)"),
+            ],
+        ),
+        (
+            "little or no temperature",
+            [
+                ("Corsaro+2017 form  numax, M, [Fe/H]", "numax, mass, metals (4)"),
+                ("Corsaro+2017 form  numax, [Fe/H]", "numax, metals (3)"),
+                ("numax, free power", "numax, free power (2)"),
+                ("Kallinger+2014  numax^-0.609", "Kallinger 2014: numax (1)"),
+                ("Kallinger+2014  g^-0.556 M^-0.24 T^-0.75", "Kallinger 2014: gravity, mass (1)"),
+                ("g^-1/2", "gravity only (1)"),
+            ],
+        ),
+        ("no gravity", [("temperature only", "temperature only (2)")]),
     ]
-    for i, (key, label) in enumerate(rows):
-        for j, (name, marker) in enumerate(zip(SETS, "sDo")):
-            m = R["scores"][name]["models"].get(key)
-            if m:
-                y = i + (j - 1) * 0.22
-                a.errorbar(m["rel"], y, xerr=m["rel_err"], color=COLOR[name], lw=1.5, zorder=2)
-                a.scatter(m["rel"], y, s=46, marker=marker, color=COLOR[name], edgecolor="white", linewidth=1, zorder=3)
+    y0, ticks, labels = 0, [], []
+    for n, (title, rows) in enumerate(groups):
+        a.axhspan(y0 - 0.95, y0 + len(rows) - 0.45, color="#eaf2fc" if n == 0 else "#f6f6f6", zorder=0, lw=0)
+        a.text(1.705, y0 - 0.62, title, ha="right", va="center", color="#1b5fae" if n == 0 else MUTED, fontweight="bold", fontsize=9.5)
+        for i, (key, label) in enumerate(rows):
+            for j, (name, marker) in enumerate(zip(SETS, "sDo")):
+                m = R["scores"][name]["models"].get(key)
+                if m:
+                    y = y0 + i + (j - 1) * 0.22
+                    a.errorbar(m["rel"], y, xerr=m["rel_err"], color=COLOR[name], lw=1.5, zorder=2)
+                    a.scatter(m["rel"], y, s=42, marker=marker, color=COLOR[name], edgecolor="white", linewidth=1, zorder=3)
+            ticks.append(y0 + i)
+            labels.append(label)
+        y0 += len(rows) + 0.6
     a.axvline(1, color=INK, lw=1.5)
-    a.set_yticks(range(len(rows)), [r[1] for r in rows], color=INK)
-    a.invert_yaxis()
+    a.set_yticks(ticks, labels, color=INK)
+    a.set_ylim(y0 - 1.0, -1.0)
+    a.set_xlim(0.95, 1.72)
     a.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "same" if abs(v - 1) < 1e-6 else f"{100 * (v - 1):+.0f}%"))
     a.set_xlabel("error on test stars relative to the law")
     handles = [plt.Line2D([], [], ls="", marker=m, color=COLOR[n], markeredgecolor="white", markersize=8, label=SHORT[n]) for n, m in zip(SETS, "sDo")]
-    a.legend(handles=handles, loc="upper right", bbox_to_anchor=(1, 0.93), handletextpad=0.2)
+    a.legend(handles=handles, loc="center right", bbox_to_anchor=(1, 0.36), handletextpad=0.2)
     style(b, "Where it stops: the largest giants")
     b.axvspan(np.log10(0.2), 0, color="#f4f4f4", zorder=0)
     b.axhline(0, color=INK, lw=1.5)
@@ -187,14 +208,17 @@ def figure_trends():
         p.yaxis.set_major_locator(FixedLocator(np.log10(ratio)))
         p.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{10**v:.2g}×" if 10**v != 1.25 else "1.25×"))
         p.set_ylim(np.log10(0.7), np.log10(1.3))
-    style(a, "No mass needed")
+    style(a, "Mass still matters a little")
     t = np.array(R["trends"]["mass, Kepler"])
-    a.plot(np.log10(np.sqrt(t[:, 0] * t[:, 1])), t[:, 2], color=INK, lw=2, marker="o", ms=7, mec="white", label="Kepler")
+    a.plot(np.log10(np.sqrt(t[:, 0] * t[:, 1])), t[:, 2], color=INK, lw=2, marker="o", ms=7, mec="white", label=f"all {R['n_train']:,} Kepler giants")
+    d = KEPLER[KEPLER.mass_err / KEPLER.mass < 0.1]
+    q = binned(np.log10(d.mass), d.y - d.law, np.log10([0.5, 0.9, 1.1, 1.3, 1.6, 2.1, 5]))
+    a.plot(q.x, q.y, color="#257de0", lw=2, marker="s", ms=6.5, mec="white", label=f"{len(d)} with masses good to 4%")
     log_axis(a.xaxis, [0.6, 1, 1.5, 2, 3, 4])
     a.set_xlabel("stellar mass (Suns)")
     a.set_ylabel("measured flicker / law")
     a.legend(loc="lower left")
-    style(b, "Metals matter below 1/30 solar")
+    style(b, "Metals: worst below 1/30 solar")
     for name, key, marker in (("SDSS DR20, new stars", "[Fe/H], DR20", "D"), ("APOGEE DR17", "[Fe/H], DR17", "o")):
         t = np.array(R["trends"][key])
         b.plot((t[:, 0] + t[:, 1]) / 2, t[:, 2], color=COLOR[name], lw=2, marker=marker, ms=7, mec="white", label=SHORT[name])
@@ -205,7 +229,7 @@ def figure_trends():
     c.plot(f.complexity, f.loss, color="#257de0", lw=2, marker="o", ms=6, mec="white")
     q = f[f.complexity == 7].iloc[0]
     c.scatter([7], [q.loss], s=110, color="#f47230", edgecolor="white", linewidth=1.3, zorder=4)
-    c.annotate("numax and temperature;\nthe law rounds this one", (7, q.loss), xytext=(4, 48), textcoords="offset points", arrowprops={"arrowstyle": "-", "color": "#999999"})
+    c.annotate("numax$^{-0.47}$ T$^{-4.7}$; refitted\nand rounded, it became\nthe law", (7, q.loss), xytext=(4, 48), textcoords="offset points", arrowprops={"arrowstyle": "-", "color": "#999999"})
     c.set_yscale("log")
     c.yaxis.set_major_locator(FixedLocator([3, 5, 10, 20]))
     c.yaxis.set_minor_locator(NullLocator())

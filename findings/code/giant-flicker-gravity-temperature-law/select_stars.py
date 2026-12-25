@@ -9,6 +9,9 @@ for the columns in GAIA. Spectroscopy and seismology:
 Known DR4 carbon stars (long-period variable catalogue) are removed. DR17 stars in the Kepler field are left out
 (right ascension 278 to 303, declination 35 to 53 degrees).
 
+kepler.csv also lists the SDSS gravities of the same stars, matched within 1.5 arcsec and put on the seismic scale with SCALE
+(columns logg_dr17 and logg_dr20, S/N > 50), and the mass errors of APOKASC-3.
+
 select(table, survey) expects one row per star with the GAIA columns plus logg, teff, feh (and numax for seismology)."""
 
 import json

@@ -16,11 +16,23 @@ def load(name, lo=1.0, hi=12.0):
     t["m"] = np.log10(t.mass) if "mass" in t else np.nan
     return t.reset_index(drop=True)
 
-MODELS = {  # name: (function, start, number of constants)
+MODELS = {  # name: (function, start); published powers are kept, the free constants p are refitted on the Kepler stars
  "LAW  g^-1/2 T^-4":                        (lambda p, d: p[0] - .5*d.x - 4*d.t, [.4]),
  "same, both powers free":                  (lambda p, d: p[0] - p[1]*d.x - p[2]*d.t, [.4, .5, 4]),
+ # two published relations with a temperature term, added 2026-12-25 after the test samples had been opened:
+ # Corsaro+2013 (arXiv:1212.1156) Eq. 7, all 1,640 stars: numax^-s T^(3.5 s - r), s = 0.524, r = 5.51, for oscillation amplitudes
+ "Corsaro+2013  numax^-0.524 T^-3.68":      (lambda p, d: p[0] - .524*d.n + (3.5*.524 - 5.51)*d.t, [.9]),
+ # the same relation fitted by Corsaro et al. to their 1,111 giants alone (Table 4): s = 0.548, r = 9.67
+ "Corsaro+2013 giants  numax^-0.548 T^-7.75": (lambda p, d: p[0] - .548*d.n + (3.5*.548 - 9.67)*d.t, [.9]),
+ # Tayar+2019 (arXiv:1812.04010) Eq. 2, Table 3, giants: e^(-0.624 log g) T^-5.056 e^(-0.132 [M/H]), for 8-hour flicker
+ "Tayar+2019  g^-0.271 T^-5.056 [M/H]":     (lambda p, d: p[0] - .624*np.log10(np.e)*d.x - 5.056*d.t - .132*np.log10(np.e)*d.feh, [.4]),
+ "Tayar+2019 form, powers refitted":        (lambda p, d: p[0] - p[1]*d.x - p[2]*d.t + p[3]*d.feh, [.4, .5, 4, 0]),
  "g^-1/2":                                  (lambda p, d: p[0] - .5*d.x, [.4]),
  "Kallinger+2014  (g^2 M)^-1/4":            (lambda p, d: p[0] - .5*d.x - .25*d.m, [.4]),
+ # Kallinger+2014 (arXiv:1408.0817) give this amplitude for light of all wavelengths, (Teff/5934)^0.8 times the one in the Kepler band.
+ # The first version used the line above as if it held in one band. The next two are in the Kepler band, added 2026-12-25; Table 2 has T^0.05 for all light:
+ "Kallinger+2014  g^-0.556 M^-0.24 T^-0.75": (lambda p, d: p[0] - .556*d.x - .24*d.m + (.05 - .8)*d.t, [.4]),
+ "Kallinger+2014  (g^2 M)^-1/4 T^-0.8":    (lambda p, d: p[0] - .5*d.x - .25*d.m - .8*d.t, [.4]),
  "Kallinger+2014  numax^-0.613 M^-0.26":   (lambda p, d: p[0] - .613*d.n - .26*d.m, [.9]),
  "Kallinger+2014  numax^-0.609":            (lambda p, d: p[0] - .609*d.n, [.9]),
  "Corsaro+2017 form  numax, [Fe/H]":        (lambda p, d: p[0] - p[1]*d.n + p[2]*d.feh, [.9, .7, .1]),
@@ -31,7 +43,9 @@ MODELS = {  # name: (function, start, number of constants)
 def weights(d):
     b = np.digitize(d.n, np.arange(0, 1.2, .2)); w = 1/np.bincount(b)[b]; return np.minimum(w/w.mean(), 4)
 def fit(f, p0, d, w): return least_squares(lambda p: np.sqrt(w)*(f(p, d) - d.y).values, p0, loss="soft_l1", f_scale=.12).x
-def rms(r): return float(np.sqrt(np.mean(np.clip(r, -.4, .4)**2)))
+def rms(r): return float(np.sqrt(np.mean(np.clip(r, -.4, .4)**2)))     # single departures capped at 0.4 dex
+def uncapped(r): return float(np.sqrt(np.mean(np.asarray(r)**2)))
+def robust(r): return float(1.4826*np.median(np.abs(r - np.median(r))))   # typical scatter, blind to the tails
 
 K = load(f"{HERE}/kepler.csv"); K = K[K.m.notna()].reset_index(drop=True); w = weights(K); P = {}
 print(f"training: {len(K)} Kepler giants"); 
@@ -50,14 +64,15 @@ sets = {"Kepler (training)": K, "K2": load(f"{HERE}/k2.csv"),
 for name, d in sets.items():
     R = {}
     if d.m.notna().any(): d = d[d.m.notna()].reset_index(drop=True)      # rivals that need a mass are scored on the same stars
-    print(f"\n{name}: {len(d)} giants     median   rms (dex)   rms relative to the law")
+    print(f"\n{name}: {len(d)} giants     median  rms capped at 0.4   relative to the law   rms uncapped  robust scatter  beyond 0.4")
     L = np.clip(d.y - MODELS["LAW  g^-1/2 T^-4"][0](P["LAW  g^-1/2 T^-4"], d), -.4, .4)**2
     idx = rng.integers(0, len(d), (400, len(d))) if len(d) < 60000 else None
     for k, (f, p0) in MODELS.items():
         r = d.y - f(P[k], d)
         if r.isna().all(): continue
         q = np.clip(r, -.4, .4)**2; ratio = np.sqrt(q.values[idx].mean(1)/L.values[idx].mean(1))
-        R[k] = dict(k=len(p0), median=float(r.median()), rms=rms(r), rel=float(np.sqrt(q.mean()/L.mean())), rel_err=float(ratio.std())); print(f"  {k:40s} {r.median():+.3f}   {rms(r):.4f}   {R[k]['rel']:.3f} +- {R[k]['rel_err']:.3f}")
+        R[k] = dict(k=len(p0), median=float(r.median()), rms=rms(r), rel=float(np.sqrt(q.mean()/L.mean())), rel_err=float(ratio.std()), rms_uncapped=uncapped(r), robust=robust(r), beyond=float((r.abs() > .4).mean()))
+        print(f"  {k:40s} {r.median():+.3f}   {rms(r):.4f}   {R[k]['rel']:.3f} +- {R[k]['rel_err']:.3f}   {R[k]['rms_uncapped']:.4f}   {R[k]['robust']:.4f}   {100*R[k]['beyond']:.1f}%")
     res["scores"][name] = dict(n=len(d), models=R)
 print("\nControls (SDSS DR20)"); d = sets["SDSS DR20, new stars"]; law = MODELS["LAW  g^-1/2 T^-4"][0]; ctl = {}
 def rep(n, v): ctl[n] = v; print(f"  {n:46s} {v:.4f}")

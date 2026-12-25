@@ -2,7 +2,8 @@
 
 flicker(...)  measured flicker of a star (mmag) from three Gaia columns
 predict(...)  flicker expected from gravity and temperature
-gravity(...)  log g from flicker and temperature (typical error about 0.2 dex)
+gravity(...)  the law turned round. Not a gravity meter: 68% of the giants fall within 0.16 to 0.22 dex, and only if a star is
+              already known to be in the range below; temperature with metal content does better (recheck.py, part 4)
 Range: log g about 0.9 to 1.95 (numax 1 to 12 uHz), 3500 to 5000 K, [Fe/H] above -1.5."""
 
 import json
