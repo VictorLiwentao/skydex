@@ -96,7 +96,13 @@ def _window(ux,uy,uz,zs,wt,ax,o,s,dep,scale):
             a+=c*(np.exp(-.5*d*d)+np.exp(-.5*((oy+y)*sy)**2))*(np.exp(-.5*((ox-x)*sx)**2-.5*((oz-z)*sz)**2)+np.exp(-.5*((ox+x)*sx)**2-.5*((oz+z)*sz)**2))
         out[i,g]=a*sx*sy*sz/15.75/(4*N)
     return out
-def draw(n,seed):
-    u=orbits(n,np.random.default_rng(seed)); i=np.argsort(np.abs(u[0])); u=[q[i] for q in u]; return u+[np.abs(u[0])]
+def draw(n,seed,slope=0.0):
+    u=orbits(n,np.random.default_rng(seed),slope=slope); i=np.argsort(np.abs(u[0])); u=[q[i] for q in u]; return u+[np.abs(u[0])]
 def fineL(U,o,e,gam,floor=.03,dep=True):
     e=e.copy(); e[:,:2]=np.hypot(e[:,:2],floor); return _window(*U,o,e,dep,10.0**gam)
+def skyL(U,o,e,gam,floor=.02):
+    e=np.maximum(e,floor); return _fast(U[0],U[1],U[2],U[4],U[5],o,e,1,10.0**gam)
+def losL(U,o,e,gam,db=.005):
+    """line of sight only: the orbits enter through the distribution of |uz| alone"""
+    ed=np.arange(0,2.2+db/2,db); h=np.histogram(np.abs(U[2]),ed,weights=U[4])[0]; h=h/h.sum()/2; c=(ed[1:]+ed[:-1])/2; z,s=o[:,2:3],e[:,2:3]
+    return np.stack([((np.exp(-.5*((z-k*c)/s)**2)+np.exp(-.5*((z+k*c)/s)**2))@h)/s[:,0]/2.5066 for k in 10.0**gam],1)

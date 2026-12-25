@@ -29,7 +29,7 @@ def em(L,it=60):
     for _ in range(it):
         r=L*f; r/=r.sum(1)[:,None]+1e-300; f=r.sum(0)+pr; f/=f.sum()
     return np.log((L*f).sum(1)+1e-300).sum()+(pr*np.log(f)).sum(),f
-FG=np.arange(-.2,.3001,.01)
+FG=np.arange(-.38,.5401,.01)
 def fine(T): 
     a=np.log(np.maximum(T,1e-300)); return np.exp(PchipInterpolator(GG,a,axis=2)(FG))
 def const(T):

@@ -1,4 +1,4 @@
-"""Build the fresh sample. Prints counts and calibration numbers only."""
+"""Build the fresh sample. Prints counts and calibration numbers only. The velocities along the line of sight are made in make_velocities.py."""
 import numpy as np,pandas as pd,csv
 from scipy.spatial import cKDTree
 P=pd.read_pickle('raw/pairs0.pkl'); D=pd.read_pickle('raw/near.pkl')
@@ -48,6 +48,7 @@ for s in('AP17','AP19','GALAH'):
 sys_=(P.radial_velocity_A/P.radial_velocity_error_A**2+P.radial_velocity_B/P.radial_velocity_error_B**2)/(1/P.radial_velocity_error_A**2+1/P.radial_velocity_error_B**2)
 P['dv_G']=P.radial_velocity_B-P.radial_velocity_A; P['e_G']=P.s_rv; P['sysrv']=sys_
 bx,by,bz=rel(sys_.values,sys_.values); P['vx'],P['vy'],P['pz']=bx,by,bz    # pz: perspective part of the line of sight
+# pz has to be ADDED: relative velocity = (RV_B - RV_A) + pz. Until 2026-12-25 it was subtracted when vz was made (see make_velocities.py and DEVIATIONS.txt, point 13).
 P['ex']=f*np.sqrt((P.pmra_error_A**2+P.pmra_error_B**2+P.pmdec_error_A**2+P.pmdec_error_B**2)/2); P['ey']=P.ex
 P['zs']=-P.dz/P.s; P['ezs']=P.ez/P.s   # toward observer: -(dB-dA) sign fixed below
 P['zs']=P.dz/P.s                       # dz=dA-dB, so + means B is nearer, matching z towards us
