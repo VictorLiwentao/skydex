@@ -31,3 +31,28 @@
 **Published table.** flares.csv names each flare by its row in Data S2 of the paper and does not repeat star numbers, times or energies. With your own copy of Data S1 and S2, analyze.py joins them and rebuilds every group; without it, it works from the stored histograms.
 
 **Code.** analyze.py runs on the tables in this folder. storm_figure.py needs days.csv only. The other scripts show how the tables were made; they need the Kepler files and intermediate tables, which are too large to attach. position_step_copy.py follows LOSE v1.0.2 by the authors of the paper (Zenodo 10.5281/zenodo.13951309, CC BY 4.0).
+
+# Second round (26 December 2026)
+
+**Kepler search.** New code, no lines shared with the first search. A flare template (Davenport et al. 2014) of 12 lengths from 2 to 140 minutes is fitted at every reading of 681,247 PDCSAP light curves of 46,187 stars at 5500 to 6000 K: the stars of the published sample and those it leaves out. The rules are in flare_rules.py; counts ask for a signal-to-noise ratio above 12. They were set on planted flares, upside-down light curves and light curves run backwards, after 30% of the files. Energies use a 9000 K black body and are 0.95 to 0.97 of the published ones.
+
+**False events.** Of all quiet stars, 243 events of 1e34 to 1e35 erg pass right way up and 14 upside down; 13 of the 14 are on four stars with known transits or eclipses. The last one is on a star of the main group, so about one of its 16 flares may be false. None of the 17 events that pass only backwards in time survives the pixel test.
+
+**Missed flares.** Planted flares give the share found: 0.14 for 1e34 to 1e35 erg and 0.36 for 3e34 to 1e35 erg at a slope of 2, times 114/130 for the pixel test. The slope is fitted to the flares of each group with a weak prior of 1.9 ± 0.5. A factor of 0.89 to 1.29 allows for the mix of flare lengths. Flares were planted in light curves, not in raw pixels before the cosmic-ray cleaner.
+
+**Quiet.** Variability range below 0.3% in Kepler. TESS removes slow changes, so its limit is 0.15%, which keeps 76% of the star-time of unmarked stars against 88% in Kepler.
+
+**Companion mark.** Any entry in the Gaia DR4 tables of non-single stars, RUWE above 1.4, missing RUWE or parallax (DR4 leaves them out when the single-star solution failed), or two peaks in at least 5% of the passages. The last sign was chosen after the first TESS flares had been seen; without it the TESS rate of unmarked stars would be about twice as high. This is a wider definition than the binary tables of the first round.
+
+**Fast.** A period under 20 days in McQuillan et al. 2014 (both tables), Santos et al. 2021, Reinhold et al. 2023 or Table S1 of the paper. Table S1 lists stars removed because they had several flares, so it cleans only stars that flared. period_search.py therefore looks for signals of 0.25 to 10 days in the same way in all quiet flaring stars and in 2,000 ordinary ones; 29 of 1,500 ordinary unmarked stars show one, and the star-time is reduced by that share. It finds about half of the ordinary quiet stars with known periods under 8 days, all 14 of the flaring ones, and few signals between 8 and 20 days.
+
+**Range of the main number.** second_round_rates.py gives 0.6 to 3.3 for the rules as used and 0.4 to 3.1 when 12 choices of pixel rule, signal-to-noise cut and period limit are pooled. A separate recalculation with its own code and its own mix of flare lengths gives 0.4 to 3.6, which we quote.
+
+**TESS.** All public 2-minute light curves of dwarfs at 5500 to 6000 K brighter than G_RP 10.5, and 76,000 TESS-SPOC light curves at 200 seconds chosen by brightness only: 144,170 light curves, 8,486 star-years. 73% of planted flares of 1e34 to 1e35 erg pass.
+
+**What did not go as planned.**
+- The plan would have counted TESS against a low rate if it showed the published one. The first TESS count was far higher than both, because the sample held active stars, fast rotators and unmarked binaries. The comparison quoted here, with the same labels on both sides, was made after that.
+- Two predictions were written down before looking at 77,000 fresh TESS light curves. Double peaks in Gaia were expected for at least 15% of the quiet flaring stars: found 5 of 35 (14%), against 2.5% of the others (p = 0.002). A second light in the raw Gaia images was expected for at least 25%: found 3 of 33, against 4 of 130 (p = 0.15).
+- Earlier versions of the main rate were 0.8 (missing Gaia matches read as companions), 2.5 and 3.8 (fast rotators still inside). The reviews found these mistakes.
+
+**Tables.** second_round.json holds counts per star without star numbers or times.
