@@ -1,7 +1,7 @@
 ---
 id: makemake-mk2-orbit
-name: Hubble shows Makemake’s moon moving out of alignment
-short_description: Four recent Hubble visits favor an orbit that keeps the moon clear of Makemake’s disk.
+name: Hubble measurements favor an 18.04-day orbital period for Makemake’s moon MK2
+short_description: The best circular orbit makes a crossing of Makemake’s disk unlikely as seen from Earth in 2023–27.
 claim: Eleven Hubble recoveries of the known moon MK2 favor a candidate 18.04318 ± 0.00025 day orbit. Its minimum projected separation exceeds 3,000 km at sampled Earth viewpoints in 2023–27 under a fixed circular model.
 claim_type: recovery
 kind: natural-satellite-orbit
@@ -170,3 +170,7 @@ The preferred early orbit missed the four measurements by 4.7–10.0 milliarcsec
 ## Discussion
 
 The formal uncertainties assume independent errors and a fixed orbit. Allowing rapid orbital tilt changes weakens the choice of pole while still disfavoring disk crossings in the best fits. Saturated pixels affect 47 of the 48 recent images near Makemake, though emphasizing the outer light shifts the positions by at most 3.3 milliarcseconds. The fit also predicts the April 27, 2015 discovery position to 10.6 milliarcseconds, while glare prevents a reliable April 29 recovery and seven Webb cubes remain inconclusive. A new resolved position near conjunction could test for orbital precession. This calculation addresses disk crossings seen from Earth, leaving solar shadows and fainter moons open.
+
+## Corrections
+
+2026-12-26 — Distinguished the fitted orbital period from the interval tested for possible disk crossings.

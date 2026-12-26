@@ -1,11 +1,11 @@
 ---
 parent: gct-archive-407-tnos
 id: gct0065-panstarrs
-title: Pan-STARRS images show faint light on the predicted path of GCT0065 from 2010 to 2014
+title: Stacked Pan-STARRS images test the 2010–2014 path of trans-Neptunian candidate GCT0065
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
-summary: A path fitted to DECam and Rubin predicts a signal on 21 of 24 usable Pan-STARRS nights before the first listed DECam position. Removing bright backgrounds leaves both time intervals ahead of all eligible shifted paths. The early images do not provide individual positions.
+summary: In 21 of 24 earlier Pan-STARRS nights, the signal is positive at the position predicted from DECam and Rubin. After masking bright backgrounds, no shifted path scores as highly in either interval. Individual positions remain unconfirmed.
 evidence:
   - label: Earlier images
     value: 46 usable Pan-STARRS exposures from 10 February 2010 to 13 March 2014
@@ -121,3 +121,5 @@ Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra 
 ## Corrections
 
 **26 December 2026.** The animation now uses a tighter crop of the same DECam pair with the exposure times overlaid. The measurements and conclusions are unchanged.
+
+**26 December 2026.** Distinguished the stacked signal from individual astrometric measurements.

@@ -1,7 +1,7 @@
 ---
 id: farout-faint-images
-name: Two faint signals on Farout’s path test the limits of an orbit recovery
-short_description: Two scoring rules give very different answers for the same pair of telescope images.
+name: Two faint signals fall short of a secure recovery of Farout (2018 VG18)
+short_description: Neither DECam image passes the original detection tests for this trans-Neptunian object.
 claim: Of 12,394 shifted paths, two match the signals at both predicted positions of 2018 VG18, but 321 match their mean. Neither frame passes the original image tests. This exploratory audit supplies no new astrometry.
 claim_type: catalog audit
 kind: trans-neptunian imaging audit
@@ -165,3 +165,7 @@ The 2024 prediction moves 0.49″ when we exclude the older DECam data. In that 
 ## Discussion
 
 We compared these rules after inspecting the images. The paths overlap, so the counts cannot establish a discovery probability. The initial criteria also rejected four images already represented in the orbit record. Earlier Pan-STARRS images show no clear bright source at either prediction but cannot rule out faint background objects. Deeper imaging on an independent night is needed before using a 2024 position.
+
+## Corrections
+
+2026-12-26 — Added the designation and made the inconclusive recovery explicit.

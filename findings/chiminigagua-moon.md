@@ -1,7 +1,7 @@
 ---
 id: chiminigagua-moon
-name: Hubble traces a roughly 15-day orbit for Chiminigagua’s moon
-short_description: Six Hubble positions put the known moon close to its primary during a possible dip in brightness.
+name: Six Hubble positions favor a 15-day orbital period for Chiminigagua’s moon
+short_description: The system appeared 3.15% fainter near a predicted alignment. The cause of the dip remains uncertain.
 claim: Six measurements of the known moon of 2013 FY27 favor circular orbit solutions near 15 days. The system appeared 3.15% fainter on December 10, 2025 in a nine-pixel aperture. A disk crossing remains uncertain.
 claim_type: recovery
 kind: natural-satellite-orbit
@@ -176,3 +176,7 @@ At a radius of nine pixels, four of five exposures were dimmer than their refere
 The precise period, mass and orientation remain uncertain. One position depends on a single exposure. Nine of 255 shuffles matched or beat the first stage of the period search. The repetitions use an axis chosen from the real images, so that count cannot establish a discovery probability.
 
 The images do not resolve the start or end of a crossing. Rotation consistent with earlier brightness limits, detector effects or contamination could explain the dip. A continuous brightness record through another close alignment, with comparison stars and measurements of the rotation on neighboring nights, could distinguish these explanations.
+
+## Corrections
+
+2026-12-26 — Distinguished the estimated orbital period from the tentative interpretation of the brightness dip.

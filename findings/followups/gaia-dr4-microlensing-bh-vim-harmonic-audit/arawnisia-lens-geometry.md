@@ -1,7 +1,7 @@
 ---
 parent: gaia-dr4-microlensing-bh-vim-harmonic-audit
 id: arawnisia-lens-geometry
-title: "A bright lens can explain Arawnisia’s changing Gaia image"
+title: "A luminous lens could explain the changing Gaia image of microlensing event Arawnisia"
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao)"
 date: '2026-12-25'
@@ -119,3 +119,7 @@ The 50% bright-lens and 13% moving-star examples predict an extra star northeast
 The Gaia team and [Kaczmarek et al.](https://arxiv.org/abs/2612.06217) identified the candidate and discussed blending. [Mathur](https://doi.org/10.5281/zenodo.25104126) reported the low-source-light mode. This extends Farouk Elghamry’s static-blend audit and the earlier Skydex image tests. Literature checks and limits are in the README. No priority claim.
 
 Data from ESA Gaia/DPAC, ZTF and NEOWISE via NASA/IPAC IRSA, SDSS and CDS. Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified Arawnisia as a microlensing event and the luminous lens as a possible explanation.

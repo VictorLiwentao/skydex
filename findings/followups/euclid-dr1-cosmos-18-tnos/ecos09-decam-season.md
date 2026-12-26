@@ -1,11 +1,11 @@
 ---
 parent: euclid-dr1-cosmos-18-tnos
 id: ecos09-decam-season
-title: A possible third season for ECOS09 survives two independent image checks
+title: DECam images suggest a possible third observing season for trans-Neptunian candidate ECOS09
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
-summary: A path selected with 73 DECam exposures also shows a signal in 119 images set aside for testing. In the combined checks, none of 308 shifted paths scored as highly. The proposed link to Subaru remains provisional.
+summary: A path selected using 73 DECam images also shows a signal in 119 images set aside for testing. None of 308 shifted paths scored as highly in the combined test. The link to the 2016 Subaru track remains provisional.
 evidence:
 - label: DECam evidence
   value: 192 exposures on 56 nights across two observing seasons
@@ -174,3 +174,7 @@ A fresh observation could also distinguish the paths. At 06:00 UTC on December 2
 Credit goes to [David Jiménez Alba](https://doi.org/10.5281/zenodo.25100526) for ECOS09, the original H364715 reporters, the Subaru and DECam observers, and the survey teams listed in the README.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified the instrument, the candidate and the images used to test the proposed path.

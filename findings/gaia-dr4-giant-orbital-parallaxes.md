@@ -1,7 +1,7 @@
 ---
 id: gaia-dr4-giant-orbital-parallaxes
-name: "How fast are the fastest Gaia binaries? A distance check with 8,101 red giants"
-short_description: "Two distance estimates bring eleven apparently fast binaries below 500 km/s"
+name: "Testing Gaia DR4 distances with the orbits of 8,101 red giant binaries"
+short_description: "In a separate sample of 11 apparently fast binaries, revised distances bring all inferred speeds below 500 km/s."
 claim: "In 8,101 held-out giant binaries the Gaia DR4 tentative parallax correction reduces median absolute disagreement with orbital parallaxes from 53.5 to 17.8 µas. All eleven selected joint orbits above 500 km/s fall below that threshold using either corrected or orbital distances."
 claim_type: audit
 kind: binary-distance-audit
@@ -107,3 +107,7 @@ In a separate selection of 158 giants, 554 APOGEE visits tested Gaia's velocity 
 ## Discussion
 
 The eleven corrected speeds range from 334 to 436 km/s. The 500 km/s selection does not establish escape, and reducing corrected parallaxes by three formal errors brings one system back above it. Gaia supplies the orbital geometry and trigonometric parallax together, and companion light can shrink the apparent orbit. The residual difference therefore cannot isolate a calibration error.
+
+## Corrections
+
+2026-12-26 — Separated the 8,101-binary distance test from the eleven high-speed candidates.

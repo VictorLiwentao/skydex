@@ -1,7 +1,7 @@
 ---
 parent: euclid-dr1-cosmos-18-tnos
 id: ecos09-infrared
-title: Euclid’s infrared camera detects ECOS09 along its predicted path
+title: Euclid finds infrared light along the path of trans-Neptunian candidate ECOS09
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
@@ -132,3 +132,7 @@ A separate check with DECam in Chile gave a weak positive result in 71 images fr
 Credit for the original discovery belongs to [David Jiménez Alba](https://doi.org/10.5281/zenodo.25100526). The analysis uses ESA/Euclid/Euclid Consortium/NASA data via IRSA and CTIO DECam images via NSF NOIRLab. Full acknowledgments and data checks are in the README.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Specified the object class and the signal measured at the predicted positions.

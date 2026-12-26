@@ -1,11 +1,11 @@
 ---
 parent: six-bright-dwarf-and-extreme-tnos-decam-cfht
 id: lk15-decam-2018
-title: Seven earlier nights extend the observed arc of 2025 LK15 to 7.96 years
+title: Seven earlier nights could extend the observation arc of 2025 LK15 to 7.96 years
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-24'
-summary: Twelve candidate DECam measurements from 2018 to 2021 extend the four-year arc in the original finding. Each omitted night is reproduced within 0.221 arcseconds.
+summary: Twelve candidate DECam positions from 2018–2021 could extend this trans-Neptunian object’s original 4.02-year arc. When each earlier night is omitted in turn, the largest prediction error is 0.221″.
 evidence:
 - label: Time span
   value: 4.02 years with the published 2022 positions and 7.96 years including the earlier images.
@@ -93,3 +93,7 @@ Twelve images from July 2018, May 2019 and April 2021 passed the centroid, width
 The combined 27 positions give a semimajor axis of 43.710 au and a perihelion distance of 38.727 au. The largest miss when fitting without each new night in turn was 0.221″. The formal perihelion uncertainty fell from 0.00369 to 0.00125 au under the same weighting assumptions. That comparison depends on the assumed per-coordinate errors. The earlier arc provides no direct diameter measurement or determination of dwarf planet status.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Made the proposed extension conditional and specified the observation spans.

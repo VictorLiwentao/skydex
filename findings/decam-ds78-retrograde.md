@@ -1,7 +1,7 @@
 ---
 id: decam-ds78-retrograde
-name: A backward orbit beyond Neptune traced to a possible sighting in 2018
-short_description: Old images could extend the record of 2026 DS78 from 84 days to nearly eight years.
+name: A possible 2018 precovery of 2026 DS78, a retrograde trans-Neptunian object
+short_description: Eighteen proposed DECam positions could extend the observation arc from 84 days to 7.92 years.
 claim: We propose 18 DECam positions for 2026 DS78 over 7.92 years. Fitting only those positions predicts the 742 published Rubin measurements to 0.224″ radial RMS. Just one position in each of 2018, 2019 and 2020 passes the cuts.
 claim_type: precovery
 kind: trans-neptunian-precovery
@@ -149,3 +149,5 @@ The Rubin measurements guided our search. The shifted paths share pixels and the
 ## Corrections
 
 **26 December 2026.** The animation now compares one 2018 field with the earlier reference. The second panel shows all three early years and one later exposure. The measurements and conclusions are unchanged.
+
+**26 December 2026.** Named the object and its retrograde motion and specified the proposed observation arc.

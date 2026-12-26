@@ -1,7 +1,7 @@
 ---
 id: rubin-itf-paired-photometry
-name: Two brightness reports for the same Rubin positions
-short_description: At 1,566 identical times and positions, the reported brightness differs.
+name: Different magnitudes for identical Rubin times, positions and filters in the MPC archive
+short_description: Of 1,668 matched pairs of minor planet observations, 1,566 report different brightnesses.
 claim: In the 24 December 2026 MPC Isolated Tracklet File, 1,668 pairs of Rubin X05 rows agree exactly in printed time, sky position and filter. In 97 of 255 matched groups the two sets of photometry differ in sampled brightness range by at least 0.10 mag.
 claim_type: catalog-audit
 kind: small-body-photometry-audit
@@ -83,3 +83,7 @@ Across 38 dates, 1,668 pairs share a position, time and filter, but 1,566 differ
 ## Discussion
 
 Counting each position once protects against giving the same measurement extra weight, while dropping the 261 overlapping RL labels would also remove 4,313 other positions. Forty-six RL labels appear in [Brandon Schlichter’s candidate links](https://skydex.org/sky-hunt-itf-links-2026-12) without their JH counterparts, so that list gives no evidence of double counting. The sampled ranges cannot establish a rotation amplitude or tell us which brightness to use. That requires the original measurement histories and calibration information.
+
+## Corrections
+
+2026-12-26 — Specified the matching criteria and the number of pairs compared.

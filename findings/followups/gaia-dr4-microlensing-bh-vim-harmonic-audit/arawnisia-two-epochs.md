@@ -1,7 +1,7 @@
 ---
 parent: gaia-dr4-microlensing-bh-vim-harmonic-audit
 id: arawnisia-two-epochs
-title: "SDSS and UKIRT images challenge a fast-moving neighbour near Arawnisia"
+title: "SDSS and UKIRT images constrain a fast-moving neighbour near microlensing event Arawnisia"
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao)"
 date: '2026-12-25'
@@ -123,3 +123,7 @@ The neighbour could be a different colour. I added images of **75 distinct field
 The Gaia microlensing team and [Kaczmarek et al.](https://arxiv.org/abs/2612.06217) identified the candidate. The latter cite further work by Wicker et al. in preparation. This extends Farouk Elghamry’s static-blend audit and our Gaia image tests. The 25 December 2026 checks covered Skydex, OpenAlex, arXiv, Zenodo and SIMBAD. SIMBAD identifies the event as AT 2019lje, Gaia 19dae and ZTF19aavnrqt. Crossref and further alias searches were incomplete. No priority claim.
 
 Data from SDSS, UKIRT/WFCAM and UKIDSS via NASA SkyView, ESA Gaia/DPAC and ZTF via NASA/IPAC IRSA. Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified the microlensing event and the scope of the imaging test.

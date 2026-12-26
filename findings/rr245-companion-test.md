@@ -1,7 +1,7 @@
 ---
 id: rr245-companion-test
-name: Hubble challenges the proposed companion of 2015 RR245
-short_description: A bright moon on a nearly circular two-month orbit should have stood out.
+name: Hubble constrains bright moons around the dwarf planet candidate 2015 RR245
+short_description: Two visits disfavor a bright moon with a nearly circular orbit and a period of 55–85 days under the tested assumptions.
 claim: Neither Hubble visit shows a companion consistently in both filters around 2015 RR245. This disfavors a bright companion on a 55–85 day orbit for eccentricity ≤0.15 and total mass 0.6–3 × 10²⁰ kg, conditional on the tested contrasts and image sensitivity.
 claim_type: null-result
 kind: natural-satellite-search
@@ -184,3 +184,5 @@ This challenges one interpretation of the ground observations, which we could no
 ## Corrections
 
 **26 December 2026.** The animation now fills the frame with the Hubble fields and identifies the known moon in the comparison field. The measurements and conclusions are unchanged.
+
+**26 December 2026.** Specified the brightness and orbital conditions of the companion test.

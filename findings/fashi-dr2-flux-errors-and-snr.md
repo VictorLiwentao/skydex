@@ -1,7 +1,7 @@
 ---
 id: fashi-dr2-flux-errors-and-snr
-name: Flux errors and signal to noise in FASHI DR2
-short_description: Two ways to select strong hydrogen signals disagree on 29,082 sources
+name: FASHI DR2 flux errors and signal-to-noise ratios differ from the published formulas
+short_description: At a signal-to-noise threshold of 10, the catalog and paper disagree on 29,082 neutral hydrogen sources.
 claim: In FASHI DR2, 116,851 of 156,411 flux errors fall below the manuscript’s one-channel bound after rounding. Its signal-to-noise prescription fits no DR2 row, while a capped half-width rule fits every row.
 claim_type: catalog audit
 kind: catalog audit
@@ -125,3 +125,7 @@ For **FASHI 20260100594**, the catalog gives 9.16 and Eq. 2 gives 12.97. A user 
 ## Discussion
 
 Use the tabulated S/N to reproduce selections made on that column. At fixed redshift, propagating the tabulated flux and distance uncertainties accommodates every reported log mass uncertainty, whereas multiplying the flux uncertainty by 6.4 would put 143,289 predictions above the reported range under the joint rounding constraints. This sensitivity test leaves central masses unchanged. The overlapping releases cannot calibrate true errors, so line masks, noise covariance and a survey pipeline check are needed before adopting a correction or revising the H I mass function.
+
+## Corrections
+
+2026-12-26 — Specified the selection threshold and the two prescriptions being compared.

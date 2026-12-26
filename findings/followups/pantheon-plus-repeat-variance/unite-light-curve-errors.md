@@ -1,12 +1,11 @@
 ---
 parent: pantheon-plus-repeat-variance
 id: unite-light-curve-errors
-title: How Unite recovers positive distance errors for 33 problematic light-curve fits
+title: A software safeguard helps explain distance uncertainties in 33 Unite supernova fits
 kind: follow-up
 author: Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)
 date: '2026-12-25'
-summary: 33 Unite light-curve covariance matrices have a negative direction. A known SNANA safeguard brings every one closer to the released raw error. Omitting the
-  rows changes fitted Ωm by 0.00056.
+summary: Thirty-three light-curve covariance matrices have a negative eigenvalue. A SNANA safeguard brings all 33 reconstructed variances closer to the released values. Omitting these rows shifts the fitted matter density parameter Ωm by 0.00056.
 images:
   cutout: findings/followups/pantheon-plus-repeat-variance/assets/unite-light-curve-errors/sky.webp
   cutout_label: SN 1995ak site · Legacy Surveys DR10 grz
@@ -87,3 +86,7 @@ For every flagged Unite row the safeguard improves agreement with the square of 
 The published distance precision matrix passes a separate positive-definiteness check. Omitting the 33 rows from a flat ΛCDM fit moves the matter density parameter from 0.31029 to 0.31085, about 0.05 of its statistical error in this fit. The two releases overlap. The reconstruction cannot establish the production software version or explain why the table entries disagree. It shows why reusing these columns requires a covariance check.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Specified the covariance problem and the scope of the software test.
