@@ -40,48 +40,38 @@ def tile(q):
     x = gaussian_filter(q, 0.68)
     x -= np.nanmedian(x)
     x /= 1.4826 * np.nanmedian(abs(x))
-    return Image.fromarray(palette(x, [-3, -1, 0, 2, 5, 9, 18])).resize(
-        (936, 584), Image.Resampling.BICUBIC
-    )
+    # Symmetric 97 by 73 crop of a fixed sky field, retaining its original center.
+    pixels = palette(x, [-3, -1, 0, 2, 5, 9, 18])[:, 10:-10]
+    return Image.fromarray(pixels).resize((1552, 1168), Image.Resampling.BICUBIC)
 
 
 d = pd.read_csv("photometry.csv")
 pair = pd.read_csv("pair.csv").set_index("file")
 frames = []
 for j, r in enumerate(d.itertuples()):
-    b = Image.new("RGB", (984, 750), night)
+    b = tile(pair.loc[r.file].to_numpy().reshape(73, 117))
     p = ImageDraw.Draw(b)
-    p.text((23, 17), "GCT0065", font=font(35), fill=light)
-    p.text(
-        (960, 22), ["01:41 UTC", "04:40 UTC"][j], anchor="ra", fill=gold, font=font(28)
-    )
-    p.text(
-        (25, 67),
-        "DECam     /     6 June 2021     /     VR filter",
-        font=font(19, False),
-        fill=dim,
-    )
-    p.text(
-        (959, 67),
-        "Exposure  " + str(int(r.exp)) + " s",
-        font=font(19, False),
-        fill=dim,
-        anchor="ra",
-    )
-    b.paste(tile(pair.loc[r.file].to_numpy().reshape(73, 117)), (24, 102))
-    cx = 491.5 - 8 * (r.ra - d.ra.mean()) * np.cos(np.deg2rad(r.dec)) * 3600 / 0.263
-    cy = 393.5 - 8 * (r.dec - d.dec.mean()) * 3600 / 0.263
+    cx = 775.5 - 16 * (r.ra - d.ra.mean()) * np.cos(np.deg2rad(r.dec)) * 3600 / 0.263
+    cy = 583.5 - 16 * (r.dec - d.dec.mean()) * 3600 / 0.263
     for a in range(0, 360, 90):
-        p.arc([cx - 39, cy - 39, cx + 39, cy + 39], a + 15, a + 75, fill=gold, width=3)
+        for radius, w, c in [(84, 12, night), (81, 6, gold)]:
+            p.arc(
+                [cx - radius, cy - radius, cx + radius, cy + radius],
+                a + 17,
+                a + 73,
+                fill=c,
+                width=w,
+            )
     p.text(
-        (24, 705),
-        "Fixed field     /     North up, east left",
-        fill=dim,
-        font=font(21, False),
+        (776, 1060),
+        ["01:41 UTC", "04:40 UTC"][j],
+        font=font(48),
+        anchor="mm",
+        fill=light,
+        stroke_width=5,
+        stroke_fill=night,
     )
-    p.line((748, 718, 900, 718), fill=light, width=3)
-    p.text((916, 702), "5″", fill=light, font=font(23))
-    frames.append(b)
+    frames.append(b.resize((776, 584), Image.Resampling.LANCZOS))
 for q in [82, 74, 65, 56, 45, 36]:
     fn = assets / "moving.webp"
     frames[0].save(

@@ -17,7 +17,7 @@ evidence:
     value: 18 of 21 nights positive, with the combined peak centered on the forecast
 images:
   cutout: findings/followups/gct-archive-407-tnos/assets/gct0065-panstarrs/moving.webp
-  cutout_label: Two published DECam exposures from 6 June 2021 show GCT0065 moving against fixed stars over three hours. Gold arcs mark the prediction. This later pair illustrates the motion. The earlier Pan-STARRS measurements appear in the second panel.
+  cutout_label: DECam on 6 June 2021. Gold arcs track the prediction over three hours in a fixed 25.5″ × 19.2″ field. These published exposures illustrate the motion. The second panel tests the earlier Pan-STARRS images.
   crosshair: false
   figure: findings/followups/gct-archive-407-tnos/assets/gct0065-panstarrs/checks.webp
   figure_caption: Pan-STARRS images aligned on the forecast and combined by night after a background cut. Ticks mark the predicted location in each 10.25″ square. North is up and east is left. The bars show all nights in date order at equal spacing. Gold marks dates removed from the stacks.
@@ -117,3 +117,7 @@ I excluded bright optical backgrounds using Legacy Surveys images at each path p
 The y band alone is inconclusive. Faint stars could still affect the stacks. This supports earlier visibility across multiple seasons but does not establish a first detection date, a revised official orbit or a new object.
 
 Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+**26 December 2026.** The animation now uses a tighter crop of the same DECam pair with the exposure times overlaid. The measurements and conclusions are unchanged.

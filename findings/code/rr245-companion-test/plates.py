@@ -8,7 +8,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Circle
 from PIL import Image
 import numpy as np, pandas as pd
-from detection import ROOT, get, LIMIT
+from detection import ROOT, get
 from control import compare, REF
 import argparse
 from pathlib import Path
@@ -70,40 +70,14 @@ def view(varda, z, sub):
     return np.arcsinh(np.maximum(0, a) / 0.013)
 
 
-def first(k, sub, images, control, score):
-    f = canvas()
-    label(f, 0.05, 0.943, "HUBBLE    /    OUTER SOLAR SYSTEM", 12, CYAN, True)
-    label(f, 0.95, 0.943, "WFC3     UVIS", 12, MUTED, True, "right")
-    label(f, 0.05, 0.861, "Would Hubble see a moon?", 25.6, FG, True)
-    label(
-        f,
-        0.05,
-        0.795,
-        (
-            "After subtracting the opposite side of each source"
-            if sub
-            else "Combined visible and far-red exposures"
-        ),
-        15,
-        CYAN if sub else FG,
-    )
-    for j, z in enumerate((images[k * 6 : k * 6 + 6], control)):
-        x = 0.05 + 0.46 * j
-        c = GOLD if j else FG
-        label(f, x, 0.736, ["2015 RR245", "Varda & Ilmarë"][j], 16, c, True)
-        label(
-            f,
-            x,
-            0.696,
-            "1 SEPT 2010" if j else ["27 OCT 2020", "10 NOV 2020"][k],
-            11,
-            MUTED,
-        )
-        a = f.add_axes([x, 0.225, 0.44, 0.44])
+def first(k, sub, images, control):
+    """Keep a real binary next to each visit, using identical angular and color scales."""
+    f = plt.figure(figsize=(8, 6), dpi=120, facecolor=BG)
+    for j, z in enumerate((images[6 * k : 6 * k + 6], control)):
+        a = f.add_axes([j * 0.5 + 0.001, 0, 0.498, 1])
         a.axis("off")
-        u = view(j, z, sub)
         a.imshow(
-            u,
+            view(j, z, sub),
             origin="lower",
             extent=[-1.105, 1.105, -1.105, 1.105],
             interpolation="bilinear",
@@ -111,40 +85,25 @@ def first(k, sub, images, control, score):
             vmin=0,
             vmax=3.25 if sub else 5.0,
         )
-        a.set_xlim(0.40, -0.40)
-        a.set_ylim(-0.40, 0.40)
+        a.set_xlim(0.4, -0.4)
+        a.set_ylim(-0.6, 0.6)
         if j:
-            a.add_patch(Circle(REF, 0.086, ec=GOLD, lw=1.25, fill=False))
-            a.text(-0.36, -0.345, "E ←     N ↑", color=FG, fontsize=12, ha="right")
-        else:
-            a.plot([0.35, 0.15], [-0.343, -0.343], color=FG, lw=2)
-            a.text(0.25, -0.309, "0.2″", color=FG, fontsize=12, ha="center")
-        label(f, x, 0.177, "Joint peak", 12, MUTED)
+            a.add_patch(Circle(REF, 0.086, ec=GOLD, lw=1.6, fill=False))
         label(
             f,
-            x + 0.439,
-            0.177,
-            f"{100*score[j]:.1f}%",
-            16,
-            GOLD if j else CYAN,
+            0.275 + 0.45 * j,
+            0.91,
+            ["RR245", "Varda + Ilmarë"][j],
+            15,
+            GOLD if j else FG,
             True,
-            "right",
+            "center",
         )
-        p = f.add_axes([x, 0.121, 0.44, 0.032])
-        p.set_xlim(0, 0.20)
-        p.set_ylim(-0.60, 0.60)
-        p.axis("off")
-        p.barh(0, 0.20, 0.55, color=GRID)
-        p.barh(0, score[j], 0.55, color=GOLD if j else CYAN)
-        p.axvline(LIMIT, color=FG, lw=1.9)
-    label(
-        f,
-        0.05,
-        0.062,
-        "White ticks mark the 8% threshold. The circle marks the known moon Ilmarë.",
-        11.4,
-        MUTED,
-    )
+    title = ["27 Oct 2020", "10 Nov 2020"][k]
+    label(f, 0.275, 0.092, title, 12, MUTED, True, "center")
+    label(f, 0.725, 0.092, "1 Sep 2010", 12, MUTED, True, "center")
+    if sub:
+        label(f, 0.5, 0.805, "Residuals", 13, CYAN, True, "center")
     return snap(f)
 
 
@@ -220,13 +179,12 @@ def second():
 
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
-    stats, imgs, _ = get()
-    val, control = compare()
+    _, imgs, _ = get()
+    _, control = compare()
     frames = []
-    peaks = stats[(stats["filter"] == "both") & (stats.outer == 1.05)].peak.to_numpy()
     for k in range(2):
         for sub in [False, True]:
-            frames.append(first(k, sub, imgs, control, [peaks[k], val.score.iloc[0]]))
+            frames.append(first(k, sub, imgs, control))
     for name, seq in [("hubble", frames), ("geometry", [second()])]:
         p = out / (name + ".webp")
         for quality in [91, 88, 84, 80, 75, 70, 64, 58, 52]:
@@ -234,7 +192,7 @@ def main(out):
                 p,
                 save_all=True,
                 append_images=seq[1:],
-                duration=2400,
+                duration=[2100, 1500, 2100, 1500] if len(seq) == 4 else 2400,
                 loop=0,
                 method=6,
                 quality=quality,

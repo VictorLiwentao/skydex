@@ -36,7 +36,7 @@ summary_rows:
   dim: Simulated orbits with a companion 1.75 magnitudes fainter
 images:
   cutout: findings/assets/rr245-companion-test/hubble.webp
-  cutout_label: Hubble views of 2015 RR245 and a real comparison binary alternate with the residuals after subtracting the opposite side. The circle marks Ilmarë. Bars show the strongest signal shared by both filters as a fraction of the central peak. North is up and east is left.
+  cutout_label: Hubble shows RR245 at left and the comparison pair Varda and Ilmarë at right. The ring marks Varda’s known moon. Each visit alternates with residuals shared by both filters after opposite-side subtraction. Each field spans 0.8″ × 1.2″. North is up and east is left.
   fov_arcsec: 0.8
   crosshair: false
   figure: findings/assets/rr245-companion-test/geometry.webp
@@ -180,3 +180,7 @@ The strongest shared signals reached 3.1% and 2.7% of the central peak, below ou
 ## Discussion
 
 This challenges one interpretation of the ground observations, which we could not independently remeasure. The tests reuse the same images, and a much fainter or unusually coloured companion could escape detection. A 28.47-day circular orbit or a 60-day orbit with eccentricity near 0.43 could also hide a moon on both dates. Four weekly visits in October 2027 could test these two possibilities if the mass is 1–2 × 10²⁰ kg and the new images reach comparable sensitivity.
+
+## Corrections
+
+**26 December 2026.** The animation now fills the frame with the Hubble fields and identifies the known moon in the comparison field. The measurements and conclusions are unchanged.

@@ -27,10 +27,10 @@ viewer_data:
   orbits_file: findings/code/decam-ds78-retrograde/catalog.csv
 images:
   cutout: findings/assets/decam-ds78-retrograde/sequence.webp
-  cutout_label: The gold rings mark the fitted path in three different fields. DECam exposures alternate with earlier Pan-STARRS stacks of the same sky. Each 13.4″ field has north up and east left. The blue and gold colors show brightness. Filters and depths differ.
+  cutout_label: The ring marks the predicted position on 6 May 2018. The DECam g exposure alternates with an earlier Pan-STARRS1 reference of the same 13.4″ field. Filters and depths differ. North is up and east is left.
   crosshair: false
   figure: findings/assets/decam-ds78-retrograde/records.webp
-  figure_caption: The gold arc shows the proposed interval on a projection of the fitted orbit. Thin circles give approximate planetary distances. Each bar shows how far an orbit fitted without one DECam night missed that position. The four DECam fields below are centered on the search predictions.
+  figure_caption: The gold arc shows the proposed interval on a projection of the fitted orbit. Thin circles give approximate planetary distances. Each bar shows how far an orbit fitted without one DECam night missed that position. The four DECam fields show the first three years with possible detections and one later comparison, each centered on its search prediction.
 credit:
   observed_by: Víctor M. Blanco 4 m and DECam at Cerro Tololo, Vera C. Rubin Observatory and Pan-STARRS1
   measured_by: Wentao Li, Samir Mohammad and Mithil Salunkhe measured DECam images. The Rubin observers and MPC supplied the reported positions.
@@ -145,3 +145,7 @@ In the 11 additional images before 2025, the median nightly signal exceeded all 
 The three earliest accepted points each stand alone in their year. A fit starting in 2020 predicts the 2018 and 2019 points to 0.392″ RMS, while a fit starting in 2025 misses the three early points by 6.13″ RMS. The long record depends on linking them correctly.
 
 The Rubin measurements guided our search. The shifted paths share pixels and the initial peaks were selected after inspection. Without the three early points the proposed span is still 400 days. These measurements await independent review.
+
+## Corrections
+
+**26 December 2026.** The animation now compares one 2018 field with the earlier reference. The second panel shows all three early years and one later exposure. The measurements and conclusions are unchanged.

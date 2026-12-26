@@ -104,16 +104,27 @@ a.tick_params(length=0, pad=9)
 f.text(
     0.55, 0.315, "Each bar leaves one DECam night out of the fit.", color=dim, size=12
 )
-for j, i in enumerate([5, 6, 7, 8]):
-    a = f.add_axes([0.55 + j * 0.104, 0.099, 0.092, 0.155])
+for j, i in enumerate([0, 1, 2, 5]):
+    a = f.add_axes([0.55 + j * 0.104, 0.088, 0.092, 0.155])
     a.imshow(
         display(
             normalize(stamps.loc[r.file.iloc[i]].values.astype(float).reshape(51, 51))
         )
     )
     a.axis("off")
-    a.set_title("Apr " + r.file.iloc[i][8:10], size=12, pad=4, color=b)
-f.text(0.55, 0.045, "DECam   /   April 2025   /   13.4″ fields", size=12, color=dim)
+    a.set_title(
+        pd.to_datetime(r.file.iloc[i][4:10], format="%y%m%d").strftime("%b %Y"),
+        size=11.5,
+        pad=4,
+        color=g if i < 3 else b,
+    )
+f.text(
+    0.55,
+    0.038,
+    "DECam   /   13.4″ fields centered on the predictions",
+    size=11.5,
+    color=dim,
+)
 buf = BytesIO()
 f.savefig(buf, format="png", dpi=115)
 Image.open(buf).convert("RGB").save(assets / "records.webp", quality=86, method=6)

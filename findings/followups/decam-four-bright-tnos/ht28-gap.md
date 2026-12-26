@@ -15,7 +15,7 @@ evidence:
     value: Adding the three nights cuts the prediction error from 0.539″ to 0.103″ RMS
 images:
   cutout: findings/followups/decam-four-bright-tnos/assets/ht28-gap/june.webp
-  cutout_label: The point switches fields between two DECam g exposures six days apart. Each square shows the same 13.75″ patch on both dates. The gold ring marks the predicted position for that date. Most of the intervening sky is omitted. North is up and east is left. The images are smoothed and shown in false color.
+  cutout_label: The gold ring switches between the predicted positions in two DECam g exposures six days apart. The two fixed fields each span 9.2″ × 13.75″, with 229.4″ between centers. The gap is omitted. North is up and east is left. The colors show smoothed brightness.
   crosshair: false
   figure: findings/followups/decam-four-bright-tnos/assets/ht28-gap/test.webp
   figure_caption: Only the teal dates enter this fit. Gold circles show predicted minus measured positions in 2014 and 2026. East is right and north is up. Dates and residuals close together overlap.
@@ -157,3 +157,7 @@ Eight Pan-STARRS exposures from 10 and 14 June 2012 show weaker signals along th
 I left all Pan-STARRS measurements out of the orbit. The earliest date I would retain as a candidate is still **20 April 2014**. The [JPL catalog](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20HT28) and [Minor Planet Center](https://minorplanetcenter.net/) still showed the 18 published observations over 75 days on 26 December 2026. This is a proposed extension for a known object.
 
 Based on the original Skydex study by Wentao Li, Samir Mohammad and Mithil Salunkhe, and public DECam, Pan-STARRS1, Gaia and Rubin observations. Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+**26 December 2026.** The animation now enlarges the two fixed sky patches and marks the prediction for each date. The measurements and conclusions are unchanged.

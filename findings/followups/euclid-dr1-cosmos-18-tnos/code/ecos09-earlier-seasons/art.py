@@ -32,22 +32,14 @@ def marker(x,y,inner,outer,c):
   line(x+sign*inner,y,x+sign*outer,y,c,1.8)
   line(x,y+sign*inner,x,y+sign*outer,c,1.8)
 def blink():
- g=pd.read_csv('checks.csv')
- g=g[(g.path=='candidate')&(g['mode']=='base')].set_index('group')
  images=[]
- for j,(key,group,title) in enumerate([('past','archive','2015–2022'),('winter','winter','Jan–Feb 2024'),('combined','early','All earlier images')]):
+ for key,title in [('past','2015–2022'),('winter','Jan–Feb 2024'),('combined','Combined')]:
   new()
-  label(20,23,'ECOS09     /     DECam',14,T)
-  label(492,23,'12″ field',14,D,anchor='rm')
-  label(20,55,title,24)
-  label(492,56,str(g.loc[group,'images'])+' exposures',16,G,anchor='rm')
-  panel(key,56,79,400)
-  marker(256,279,33,49,G)
-  line(70,461,136,461,W,2.3);label(103,446,'2″',13,W,anchor='mm')
-  for k in range(3):line(22+24*k,497,40+24*k,497,T if j==k else B,3)
-  label(490,496,'Fixed at the predicted position',13,D,False,'rm')
+  panel(key,0,0,512)
+  marker(256,256,39,60,G)
+  p.text((256*S,422*S),title,font=ImageFont.truetype('DejaVuSans-Bold.ttf',19*S),fill=W,anchor='mm',stroke_width=2*S,stroke_fill=K)
   images.append(end())
- images[0].save(out/'moving.webp',save_all=True,append_images=images[1:],quality=91,duration=[1800,1800,2900],loop=0)
+ images[0].save(out/'moving.webp',save_all=True,append_images=images[1:],quality=90,duration=[1600,1600,2200],loop=0)
 def chart():
  new();label(22,25,'ECOS09    /    JAN–FEB 2024',14,T);label(490,25,'45 exposures',14,D,anchor='rm')
  label(22,62,'What stays fixed in the sky?',25)

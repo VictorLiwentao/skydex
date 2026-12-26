@@ -67,40 +67,45 @@ p = pd.read_csv(base / "predictions.csv")
 
 
 def blink(k):
-    im = Image.new("RGB", (W * S, W * S), bg)
+    # Show the same two fixed fields on both dates. The central divider marks a gap.
+    im = Image.new("RGB", (768 * S, 576 * S), bg)
     d = ImageDraw.Draw(im)
-    text(d, 32, 51, "2026 HT₂₈", 47)
-    text(d, 752, 52, "DECam   /   g band", 25, gray, "", "rm")
-    seg(d, [(32, 103), (752, 103)])
-    text(d, 392, 158, ["3 June 2019", "9 June 2019"][k], 42, gold, "Bold", "mm")
-    labels = ["East field", "West field"]
-    for i, x in enumerate([24, 400]):
+    for i, x in enumerate([0, 384]):
         a = data[["f000", "f002", "f001", "f003"][i + 2 * k]].to_numpy()
-        im.paste(stamp(a, 360), (S * x, S * 220))
-        color = gold if i == k else gray
-        u, v = x + 180, 400
-        for ang in [0, 90, 180, 270]:
-            for width, c in [(7, bg), (4, color)]:
-                r = 39 + width * 0.5
-                d.arc(
-                    ((u - r) * S, (v - r) * S, (u + r) * S, (v + r) * S),
-                    ang + 20,
-                    ang + 70,
-                    c,
-                    width * S,
-                )
-        seg(d, [(x, 578), (x + 360, 578)], gold if i == k else line, 5)
-        text(d, u, 618, labels[i], 26, color, "Bold", "mm")
-    seg(d, [(40, 680), (744, 680)])
-    b = p[p.test == "intermediate_tests"].iloc[:2]
-    de = np.diff(b.ra)[0] * 3600 * np.cos(np.radians(b.dec.mean()))
-    dn = np.diff(b.dec)[0] * 3600
-    text(d, 34, 727, f"{np.hypot(de,dn):.1f}″ apart", 30)
-    x = 632
-    side = round(2 * 360 / (55 * 0.25))
-    seg(d, [(x, 715), (x, 731), (x + side, 731), (x + side, 715)], white, 3)
-    text(d, 702, 725, "2″", 25)
-    return im.resize((W, W), Image.Resampling.LANCZOS)
+        patch = stamp(a, 576).crop((96 * S, 0, 480 * S, 576 * S))
+        im.paste(patch, (x * S, 0))
+        u, v = x + 192, 288
+        if i == k:
+            for ang in range(0, 360, 90):
+                for width, c in [(7, bg), (4, gold)]:
+                    r = 59 + width * 0.5
+                    d.arc(
+                        ((u - r) * S, (v - r) * S, (u + r) * S, (v + r) * S),
+                        ang + 17,
+                        ang + 73,
+                        c,
+                        width * S,
+                    )
+        d.text(
+            (u * S, 50 * S),
+            ["East", "West"][i],
+            anchor="mm",
+            font=ImageFont.truetype("DejaVuSans-Bold.ttf", 23 * S),
+            fill=white,
+            stroke_width=S * 2,
+            stroke_fill=bg,
+        )
+    seg(d, [(384, 0), (384, 576)], bg, 4)
+    d.text(
+        (384 * S, 522 * S),
+        ["3 Jun 2019", "9 Jun 2019"][k],
+        anchor="mm",
+        font=ImageFont.truetype("DejaVuSans-Bold.ttf", 26 * S),
+        fill=gold,
+        stroke_width=S * 2,
+        stroke_fill=bg,
+    )
+    return im.resize((768, 576), Image.Resampling.LANCZOS)
 
 
 def forecast():
@@ -147,7 +152,7 @@ a.save(
     append_images=[b],
     duration=[1350, 1350],
     loop=0,
-    quality=96,
+    quality=90,
     method=6,
 )
 forecast().save(out / "test.webp", quality=97, method=6)

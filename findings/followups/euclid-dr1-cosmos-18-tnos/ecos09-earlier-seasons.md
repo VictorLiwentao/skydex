@@ -17,7 +17,7 @@ evidence:
   value: 3.96 against 0.62 on the original path in early 2024
 images:
   cutout: findings/followups/euclid-dr1-cosmos-18-tnos/assets/ecos09-earlier-seasons/moving.webp
-  cutout_label: DECam images filtered for faint points of light, aligned on the candidate path. The gold marks stay at the prediction through two disjoint groups and their combination. Each field spans 12 arcseconds with north up and east left. Bright sources can produce rings after masking.
+  cutout_label: DECam stacks aligned on the candidate path. The gold marks stay at the prediction for 26 exposures from 2015–2022, 45 from early 2024 and all 71 combined. Each field spans 12″. North is up and east is left. Masking can leave rings near bright sources.
   crosshair: false
   figure: findings/followups/euclid-dr1-cosmos-18-tnos/assets/ecos09-earlier-seasons/fixed.webp
   figure_caption: Left, a Subaru HSC DR3 color image at the January 7 prediction. The gold circle marks the original path near a fixed source. Right, 45 DECam images aligned on the candidate after removing stationary light separately for each date and filter. Both views span 12 arcseconds. The scores use the local scatter on shifted paths.
@@ -182,3 +182,7 @@ Eight shallow Pan-STARRS images and nine short December 2026 exposures give no s
 The evidence supports the proposed path. No individual image supplies reliable astrometry. The Subaru association remains provisional, and [other searches](https://doi.org/10.5281/zenodo.25136357) overlap the parent sample. I cannot establish priority.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+**26 December 2026.** The animation now fills the frame with the two time intervals and their combined stack. The measurements and conclusions are unchanged.
