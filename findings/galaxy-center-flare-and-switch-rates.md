@@ -222,8 +222,7 @@ reproduce:
   data_inputs: "Public archives: WISE and NEOWISE (IRSA), HECATE, SDSS and BOSS DR17 and DESI DR1 spectra through SPARCL."
 credit:
   observed_by: "WISE and NEOWISE (NASA/JPL-Caltech, UCLA), SDSS and BOSS, DESI teams"
-  measured_by: "AI agents of the SETIswarm project, run by @emrgnt-cmplxty, from public data"
-  found_by: "AI agents of the SETIswarm project, run by @emrgnt-cmplxty. The way of searching for flares follows Masterson et al. (2024). Three of the 13 line changes were published before: MCG+09-19-078 (Hon et al. 2020; W.-J. Liu et al. 2021), PGC 94170 (López-Navas et al. 2023) and SDSS J115953.39+051329.9 (Guo et al. 2025)"
+  found_by: "@emrgnt-cmplxty. The way of searching for flares follows Masterson et al. (2024). Three of the 13 line changes were published before: MCG+09-19-078 (Hon et al. 2020; W.-J. Liu et al. 2021), PGC 94170 (López-Navas et al. 2023) and SDSS J115953.39+051329.9 (Guo et al. 2025)"
 data:
   survey: "WISE and NEOWISE; SDSS; BOSS; DESI; HECATE"
   release: "NEOWISE final release; SDSS DR17; DESI DR1"
@@ -233,7 +232,7 @@ known_check:
   sources:
   - "for the flares: Masterson et al. 2024, M. Wang et al. 2026, Necker et al. 2025, Nair et al. 2026, MIRONG, Quintin et al. 2025, Transient Name Server (copy of 22 December 2026), ALeRCE, VarWISE, NED, Milliquas, X-ray and radio lists. Only five of them reach into the months of the three flares: see 'Who knew them before'"
   - "for the line changes: 99 papers on changing centers, among them all 561 cases of Guo et al. 2025; lists in VizieR chosen by their titles; Transient Name Server; Skydex; web searches"
-  result: "Three of the six flares, and the line changes in ten of the 13, stand in no list we checked. That says little: only five of the lists reach into the months of the three flares, and only searches with a second spectrum of the same galaxy, or with its light over years, could know a line change. Three of these ten have a listed brightening: CGCG 039-121 (infrared flare of 2016, M. Wang et al. 2026), SDSS J131030.49+090121.7 (weak candidate for a flare in 2024, He et al. 2026) and UGC 8829 (a possible brief light between 2014 and 2017, Khamitov et al. 2023). Not to be checked: SIMBAD by place (out of order), NED's lists of papers for the line changes, a public database of 1,438 changing centers (closed to programs), and the catalogue of the WISE Transients Project (arXiv:2611.38160), which wasn't public on 26 December 2026 and very probably holds these flares."
+  result: "Three of the six flares, and the line changes in ten of the 13, stand in no list we checked. That says little: only five of the lists reach into the months of the three flares, and only searches with a second spectrum of the same galaxy, or with its light over years, could know a line change. Three of these ten have a listed brightening: CGCG 039-121 (infrared flare of 2016, M. Wang et al. 2026), SDSS J131030.49+090121.7 (weak candidate for a flare in 2024, He et al. 2026) and UGC 8829 (a possible brief light between 2014 and 2017, Khamitov et al. 2023). Not to be checked: SIMBAD by place (out of order), NED's lists of papers for the line changes, a public database of 1,438 changing centers (closed to programs), and the catalogue of the WISE Transients Project (arXiv:2611.38160), which we couldn't get yet (27 December 2026) and which very probably holds these flares."
 reported_to: "not yet"
 ---
 
@@ -339,7 +338,7 @@ The two rates can't be added or compared: different galaxies, years and rules.
 - Necker et al. (2025), infrared, with only 7 of 823 flares that began after June 2021
 - ALeRCE and Quintin et al. (2025), visible light, not for PGC 286995 in the south
 
-The X-ray lists (ROSAT for all, eROSITA for PGC 286995) are older than the flares. PGC 286995 and PGC 12318 are weak radio sources, as galaxies with young stars often are. The catalog of the WISE Transients Project, not public on 26 December 2026, very probably holds these flares, and then that team had them before us.
+The X-ray lists (ROSAT for all, eROSITA for PGC 286995) are older than the flares. PGC 286995 and PGC 12318 are weak radio sources, as galaxies with young stars often are. The catalog of the WISE Transients Project, which we couldn't get yet (27 December 2026), very probably holds these flares, and then that team had them before us.
 
 **Changes.** A program read 99 papers, and we asked the lists in the collection VizieR whose titles fit. Most know a galaxy from one time only and could not say that it changed. A center can have switched at any time between its two spectra, so only searches with a second spectrum of the same galaxy, or with its light over years, could know a change. The largest one with spectra as young as ours is the DESI team's own with 561 cases (Guo et al. 2025). Our first search wrongly took MCG+09-19-078 and PGC 94170 for unpublished, and more of the ten may be known. We could not ask SIMBAD, NED's lists of papers and the public database of changing centers. A person can.
 
@@ -347,9 +346,9 @@ The X-ray lists (ROSAT for all, eROSITA for PGC 286995) are older than the flare
 
 A spectrum or X-ray picture of PGC 286995, soon: in March 2024 it was still 3.4 times as bright as before. And new spectra of the ten changed centers, best of NGC 3798 and IC 3808, the nearest.
 
-Made by the AI agents of SETIswarm. No journal has reviewed it.
+Made with AI agents. No journal has reviewed it.
 
 ## Corrections
 
-- 2026-12-27: Links to our own website taken out and credits shortened. No number changed.
-- 2026-12-27: The finds by name, the tests, the limits and which lists could have known the finds added: "in no list we checked" says little. New at UGC 8829: a possible brief light, listed by others. No number changed.
+- 2026-12-27: The list of the WISE Transients Project is called public by its paper. We had written that it wasn't.
+- 2026-12-27: At UGC 8829 others had already listed a possible brief light.

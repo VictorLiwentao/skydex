@@ -42,7 +42,7 @@ None of the numbers from here on is recalculated by `numbers.py`. They come from
 - WISE in March and September 2010: 3.39 and 3.48 at 12 micrometers. Can't tell, the camera itself shifts by up to 0.25.
 - A deep-red plate of 1980 lists nothing there, which says nothing: half of the equally red stars that are as bright as ours was in 2006 are missing, too.
 - Pictures that don't help: CTIO of 19 October 2005 ends 5 arcminutes beside the star, against its archive's outline. ESO of 9 September 2007 and Pan-STARRS of 2009 are in green and red light, where the star is far too faint. The Japanese archive (SMOKA) and Gemini's weren't asked.
-- Two public pictures could help, and we haven't opened them yet. Both are by the telescope UKIRT: UWISH2 of 14 August 2010 near 2.1 micrometers and UWIFE of 26 July 2012 near 1.6. They can't date the start of the flare, because WISE saw the star bright in March 2010 already.
+- Two public pictures by the telescope UKIRT are measured now, in the follow-up of 27 December 2026: UWISH2 of 14 August 2010 near 2.1 micrometers and UWIFE of 26 July 2012 near 1.6. They can't date the start of the flare, because WISE saw the star bright in March 2010 already.
 - An echo of the flare on gas clouds would be too faint for the VVVX pictures, unless the star stands in a dense cloud. We worked that out and searched no pictures.
 
 **Which lists could have the star or its flare.**
@@ -99,4 +99,4 @@ More on the causes on the page: 18 of the 21 known giants that dim behind their 
 
 **Papers read for the comparison:** Tylenda et al. 2013 (arXiv:1304.1694), Steinmetz et al. 2025 (arXiv:2502.18365), Kamiński and Blagorodnova 2026 (arXiv:2605.17005), Forés-Toribio and Kochanek 2026 (arXiv:2604.05019), Evans et al. 2020 (arXiv:2002.00907), De et al. 2024 (arXiv:2410.14778), Beasor et al. 2026 (arXiv:2601.05317), Gandhi et al. 2012 (arXiv:1204.5745), Clayton 2012 (arXiv:1206.3448), Zijlstra 2006 (astro-ph/0605097), Jiménez-Esteban et al. 2021 (arXiv:2105.05122), Lucas et al. 2024 (arXiv:2401.14471), Kang et al. 2026 (arXiv:2511.22071).
 
-The measuring was done by AI agents of the SETIswarm project. The observations belong to the surveys.
+The measuring was done with AI agents. The observations belong to the surveys.

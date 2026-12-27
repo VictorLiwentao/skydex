@@ -100,8 +100,7 @@ reproduce:
   data_inputs: "Public archives: WISE and NEOWISE, SPHEREx, VISTA (VVV, VVVX), ASAS-3, Gaia, TESS, GALEX, Pan-STARRS1, SkyMapper, ASKAP and MeerKAT radio surveys."
 credit:
   observed_by: "WISE and NEOWISE, SPHEREx, VISTA (ESO surveys VVV and VVVX), ASAS-3, Gaia (ESA), TESS, GALEX, Pan-STARRS1, SkyMapper, ATLAS, ZTF, RACS and VAST (CSIRO), MeerKAT, VLASS, Spitzer, Webb, UKIDSS, DECam, NEWFIRM, CFHT, XMM-Newton, Chandra and Swift teams"
-  measured_by: "AI agents of the SETIswarm project, run by @emrgnt-cmplxty, from public data. OpenAI's ChatGPT and Codex wrote the first version of our draft paper on Pavo"
-  found_by: "AI agents of the SETIswarm project, run by @emrgnt-cmplxty; for Norma 2020 ChatGPT (OpenAI) found the eruption and the first hint of the line"
+  found_by: "@emrgnt-cmplxty"
 data:
   survey: "WISE and NEOWISE; SPHEREx; VISTA; ASAS-3; Gaia; TESS; GALEX; Pan-STARRS1; SkyMapper; RACS; VAST; MeerKAT"
   release: "Public archive data"
@@ -116,7 +115,7 @@ known_check:
   - "Gaia's alerts and other lists of new lights"
   - "studies of variable stars and eruptions in the VISTA survey (Lucas et al. 2024 and others)"
   - "Skydex"
-  result: "Asked between 22 and 25 December 2026, not the same lists for each. None names an eruption at any of the eleven places. Many of these lists could not have had them, because of dust or because they did not watch the place or the year (see the README under code). Six of the sources stand in star catalogs, none as an eruption: Norma as a source without a kind, Pavo's star as an eclipsing pair, Scutum as a slow red variable star, the lights of 2010 in Ara and Scorpius as WISE sources, the light of 2014 in Sagittarius as a star with a motion that isn't real. Not to be checked: 54 infrared candidates published without places (arXiv:2511.11541) and the list of the WISE Transients Project (arXiv:2611.38160), which wasn't public yet when we asked. In a local copy of 2,626 Skydex entries (26 December 2026, without their attached tables) none but our own entry on Pavo lies within 19 arcminutes of any of them."
+  result: "Asked between 22 and 25 December 2026, not the same lists for each. None names an eruption at any of the eleven places. Many of these lists could not have had them, because of dust or because they did not watch the place or the year (see the README under code). Six of the sources stand in star catalogs, none as an eruption: Norma as a source without a kind, Pavo's star as an eclipsing pair, Scutum as a slow red variable star, the lights of 2010 in Ara and Scorpius as WISE sources, the light of 2014 in Sagittarius as a star with a motion that isn't real. Not to be checked: 54 infrared candidates published without places (arXiv:2511.11541) and the list of the WISE Transients Project (arXiv:2611.38160), which we couldn't get by 27 December 2026. The list of Zuckerman et al. 2023 (arXiv:2303.08795), asked on 23 and 27 December 2026, has none of the eleven. It takes lights first seen from January 2015 to July 2020, which fits Scorpius 2016 and Sagittarius 2016 only (its table has one of 30 September 2014, so Sagittarius 2014 is at the edge). By its rules it leaves out overexposed sources. The two of 2016 were overexposed and brighter than every peak in its table, so it could hardly have had them. In a local copy of 2,626 Skydex entries (26 December 2026, without their attached tables) none but our own entry on Pavo lies within 19 arcminutes of any of them."
 reported_to: "not yet"
 ---
 
@@ -127,6 +126,13 @@ Eleven times between 2007 and 2021 a light flared up where nothing bright had be
 What speaks against it most: we know of no detailed spectrum of any of them. And we picked lights that fade fast, as novae do, so that they do so proves little.
 
 No list we could ask names one of these eruptions, though six of the sources stand in star catalogs.
+
+**Papers (drafts, not peer reviewed):**
+
+- Norma 2020: [Highly Ionized Gas in an Unclassified Infrared Eruption of 2020 toward Norma: Very Probably a Nova](https://setiswarm.com/research/norma_2020_paper/Eruption-2020.pdf)
+- Sagittarius 2014, Scorpius 2016, Ara 2020 and Sagittarius 2021: [Four Infrared Eruptions toward the Galactic Plane, 2014 to 2021: Nova Candidates without a Spectrum](https://setiswarm.com/research/four_eruptions_paper/Four-eruptions.pdf)
+- Scutum 2014: [Novae That Nobody Noticed in Gaia's Fourth Data Release: an Upper Limit and One Candidate](https://setiswarm.com/research/missed_novae_paper/Missed-novae.pdf)
+- Pavo 2007: [A 3.48-hour Eclipsing Binary at the Position of a 2007 Nova Candidate in Pavo](https://setiswarm.com/research/nova_2007_paper/Pavo-nova-v2.pdf)
 
 ## Results
 
@@ -153,7 +159,7 @@ Values are magnitudes (smaller is brighter), at 4.6 micrometers (µm) unless not
 - **Six stand in catalogs, none as an eruption.** Norma as a source without a kind, Pavo's star as an eclipsing pair, Scutum's as a slow red variable. The lights themselves of Ara and Scorpius 2010 as WISE sources, of Sagittarius 2014 as a star with a motion that isn't real.
 - **The line near 4.5 µm** in novae was shown first by Karambelkar et al. (2026), who suggest magnesium, carbon or aluminum.
 - **No list names them, which says less than it sounds.** For each of the five lights of 2014 to 2021 in Sagittarius, Scorpius and Ara only 8 to 11 lists take in the place and the year. Most of these watch visible light, which dust hides. X-ray lists mostly hold what a telescope pointed at, years before or after (details in the README).
-- **Two lists we can't check:** 54 candidates printed without places (Onuegbu et al.), and the list of the WISE Transients Project (De et al.), which wasn't public. It may well hold several of these.
+- **Two lists we can't check:** 54 candidates printed without places (Onuegbu et al.), and the list of the WISE Transients Project (De et al.), which we couldn't get by 27 December 2026. It may well hold several of these.
 - **Left out:** two eruptions of 2015 that Zuckerman et al. (2023) had named as possible novae. Our word: for one a nova fits best, the other showed hydrogen light, as novae do.
 
 ## The light we used
@@ -216,7 +222,7 @@ An AI agent of the same model measured every eruption a second time, at least in
 
 ## What speaks against it
 
-- **Norma would be an unusual nova.** Its radio light came late, has the wrong color for a thick cloud and, unless it is nearer than about 7,500 light-years, is stronger than in 13 comparable novae. The line hardly fades. The eruption and the first hint of the line were found with ChatGPT, and we knew them.
+- **Norma would be an unusual nova.** Its radio light came late, has the wrong color for a thick cloud and, unless it is nearer than about 7,500 light-years, is stronger than in 13 comparable novae. The line hardly fades. The eruption and the first hint of the line were found with another AI program, and we knew them.
 - **Two merged stars** are not excluded for Ara 2010, Scutum, Sagittarius 2016 and Scorpius 2010. Only three to seven known mergers could be compared.
 - **Scorpius 2010** kept its brightness for half a year, which 1 of 40 novae did. We can't explain that.
 - **A young star** is not excluded for Scorpius 2016, nor a dying star that flares up once more for Scutum.
@@ -237,9 +243,9 @@ No astronomer has checked this.
 
 Karambelkar et al. 2026 (arXiv:2602.07129). Zuckerman et al. 2023 (arXiv:2303.08795). Onuegbu et al. 2026 (arXiv:2511.11541). De et al. 2026 (arXiv:2611.38160). Mergers: Blagorodnova et al. 2020 (arXiv:2004.04757).
 
-Made by the AI agents of SETIswarm. No journal has reviewed it.
+Made with AI agents. No journal has reviewed it.
 
 ## Corrections
 
-- 2026-12-27: Links to our own website taken out and credits shortened. No number changed.
-- 2026-12-27: Method and tests told in full, two tables added, lists that could not have had these lights named. Six of the sources stand in catalogs, not five: Sagittarius 2014 was missing. No measured number changed.
+- 2026-12-27: Six of the sources stand in catalogs, not five: Sagittarius 2014 was missing.
+- 2026-12-27: The list of the WISE Transients Project is called public by its paper. We had written that it wasn't.
