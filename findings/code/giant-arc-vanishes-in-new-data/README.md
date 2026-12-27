@@ -23,6 +23,8 @@ Everything else starts from public catalogues: `ARC_DATA=... ARC_WORK=... bash r
 | `other_groups.py` | the same recipe in five slices of the sky, and skies of random clouds |
 | `older_giants.py` | Huge Large Quasar Group (Huge-LQG), U1.28, U1.11, Hercules-Corona Borealis circle, Sloan Great Wall |
 | `giant_ring.py` | the Giant Ring in DESI's galaxies |
+| `fresh.py`, `fresh_purity.py`, `leftout.py`, `rings.py`, `ring_frames.py` | third round: clouds that no older list holds or that the rings' authors cut away, their purity, both rings in them, pictures |
+| `control.py`, `scale350.py` | third round: known dense regions as a control; the one high reading at 350 Mpc |
 | `sdss_galaxies.py` | SDSS (eBOSS) galaxies in the arc, the Big Ring and the Giant Ring |
 | `weigh.py` | all giants weighed with Planck's lensing map; galaxies of the DESI Legacy imaging surveys in the arc and the rings |
 | `lensing_checks.py` | is the matter that gravity shows really in the giants? What lies in front and behind, temperature against polarisation, rings of other sizes |
@@ -102,6 +104,24 @@ One fit instead of a count (`own_statistics.py fit`; strength of a structure of 
 Loose ends: the strongest linked group in the new light lies elsewhere, 50 clouds at RA 200, Dec +36, 5.0 sigma, no cloud of it in the hull; in 30% of random skies the strongest group is as significant. And at 350 Mpc the power spectrum of the new light reads 5.2 sigma as the authors reckon. Random clouds on the same quasars reach that in 0.9% of trials, simulated universes in 1.7%; it is one of three scales. An arc of 1.3 would read 8.5 to 8.8. The nominal sigmas of this test mean little on real quasars: random clouds read 1.5 on average, and 16 where DESI's coverage is patchy.
 
 To repeat this round after `run_all.sh`: `for k in 0 1 2 3; do python fetch_desi.py $k 4 100000 & done; wait`, the same for `finder.py $k 4`, then `own_gas.py gather`, `design`, `iron`, `test hull 500 arc` (and `tube 300`, `nearer`, `farther`), `discovery_quasars`; `own_statistics.py universes|linking|nearest|power|fit old|new|own`; `universes.py skies MOCK 13 0.55 4` and `skies MOCK 13 0 4` for mocks 0 to 24, then `compare`.
+
+## Third round (27 December 2026, `plan_6.md`)
+Frozen at 09:42 UTC (SHA-256 `6f440d49...bb6fb6`), before any volume was counted. It takes up the loose ends of the first two rounds.
+
+| question | answer |
+|---|---|
+| Is the Giant Ring there in clouds its authors never used? `fresh.py`, `leftout.py`, `rings.py` | No. Main outline 74 found, 83.0 expected, 106.6 if real: 3.2 scatters below the claim. Seen by eye 3.8, best fit 3.1, without the arc's volume 3.2. Ruled out by the plan's rule. A real ring holds more clouds and therefore scatters more; with that wider scatter the four margins are 2.8, 3.3, 2.6 and 2.9, and 0.01 to 0.32% of real rings would show so few. "About 3 sigma" is the fair wording |
+| One matter density for all tracers? `rings.py joint` | +0.05 +- 0.03, the claim is ruled out. The galaxies decide this alone, on the assumption that they gather 2.1 +- 0.2 times as strongly as matter. Without them: +0.10 +- 0.14, not ruled out |
+| Is the gravity excess at the Giant Ring chance? `rings.py eight`, `turned` | One of eight readings reaches 2.8 scatters in 14 of 400 turned skies, 3.5 +- 0.9%. The plan asked for 5% to call it chance: unexplained. With the exact reading (2.79) it is 17 skies, 4.3% |
+| Does the method see real giants? `control.py` | Part 1 passed: dense balls chosen by half of DESI's galaxies, dealt to ten patchworks that each expect as many clouds as the arc's hull, hold 1,237 clouds for 662 expected (22 scatters; single ones 4.8 to 11.2). The other half of the galaxies gives +162% there. Eight simulated maps give 5,299 for 5,302. This shows that an excess of the arc's claimed size is seen, not one of 40%. Part 2 failed: four of the five richest CMASS systems should have reached 5 scatters in the tube, one did (5.7, 3.1, 3.0, 2.3, 1.8). The BOSS Great Wall itself is only a fifth covered by DESI |
+| The 350 Mpc reading? `scale350.py` | With the pattern of the sightlines subtracted before squaring it falls from 5.2 (nominal) to 1.4, reached by 9% of random skies. Clouds never published before: 0.1. Neighbouring slices: -0.7 and -0.3. At 200 other places the share is as small in 15%. The galaxies' own power there is ordinary (6 of 25 simulated universes have more). Clouds and galaxies run in step (0.46; 0.6% of random skies, 18% of simulated ones). The plan counted being in step against chance, which was badly thought out, as ordinary matter does that too; by its letter the verdict is undecided |
+| The Big Ring? | 0 DESI sightlines pass through it. In the clouds its authors cut away: 28 found, 22.8 expected, 36.4 if real. Undecided |
+
+Changes and mistakes in this round:
+- **The "left out" clouds of the Giant Ring were not all unused.** The plan says that both rings were drawn with the same cuts. That is true for the Big Ring. The Giant Ring was drawn from clouds found both by Anand et al. and by its authors' own finder, also below those cuts. A referee (a separate run of the same AI model) saw this after the look. 563 of our left-out clouds are among the 1,688 that the paper plots, 23 of them in the main ring. `rings.py repaired` takes them out, scales the expected number by the share that is not plotted (measured by spectrum quality in the same field outside the ring) and lowers their purity from 0.80 to 0.72. The first count was 97 found for 106.7, 3.6 scatters below the claim (`tables/rings_fresh.csv`).
+- The verdict depends on purity: with 0.6 for both samples no version of the first count is ruled out, with 1.0 all are at 4 or more.
+- DESI's part alone reads low in the ring (24 for 34.1; as few at 5% of random places). In the field around the rings DESI's list holds 7% fewer clouds than expected, within 18 degrees of the ring 1% fewer.
+- The random places are not independent of each other: the northern sky holds about 26 separate rings.
 
 ## Can new sightlines see real matter in volumes this large?
 Yes. Our critic asked for this control. The arc's volume was put on 2,184 random places that DESI has seen, in five redshift slices, and gas was compared with DESI's red galaxies. The gas excess is 0.49 +- 0.08 times the galaxy excess (0.5 to 0.7 expected from how strongly the two are known to gather). In the quarter of places with the most galaxies (+10%) there is +7.5 +- 0.9% more gas, in the quarter with the fewest (-9%) -1.3 +- 1.2%. Planted arcs give the other half of the answer: at the claimed strength every one is found.
