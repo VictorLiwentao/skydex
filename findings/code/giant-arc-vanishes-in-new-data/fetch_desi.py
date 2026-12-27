@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-OUT = pathlib.Path(os.environ["ARC_WORK"]) / "spectra"
+OUT = pathlib.Path(os.environ["ARC_WORK"]) / os.environ.get("SPECTRA", "spectra")
 OUT.mkdir(exist_ok=True)
 BASE = "https://desidata.s3.us-west-2.amazonaws.com/dr1/spectro/redux/iron/healpix/main/dark"
 P0, P1 = 1000, 2626  # pixels of the blue arm: 3600 + 0.8 i Angstrom, so 4400 to 5700
@@ -88,7 +88,7 @@ def pixel(pix, tid):
 if __name__ == "__main__":
     part, nparts, sec = map(int, sys.argv[1:])
     P = pd.read_pickle(pathlib.Path(os.environ["ARC_WORK"]) / "desi_quasars.pkl")
-    k = (P.TARGET_RA > 90) & (P.TARGET_RA < 300) & (P.ZMED > 0.882) & (P.ZMED < 2.9) & ~P.ZM
+    k = (P.TARGET_RA > 90) & (P.TARGET_RA < 300) & (P.ZMED > 0.882) & (P.ZMED < 2.9) & (P.ZM == ("SPECTRA" in os.environ))  # third round: SPECTRA=spectra_zm for the quasars that Zhu & Menard had searched
     P = P[k]
     pix = hp.ang2pix(64, P.TARGET_RA.values, P.TARGET_DEC.values, nest=True, lonlat=True)
     G = P.TARGETID.groupby(pix).apply(lambda x: x.values)

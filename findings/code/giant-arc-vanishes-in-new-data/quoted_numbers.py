@@ -308,3 +308,35 @@ for r in read("universes_how_often.csv"):
 
 line("\nTHE DISCOVERERS' OWN STATISTICS (own_statistics.py)")
 line((T / "discoverers_tests.txt").read_text())
+
+# ---------------------------------------------------------------- third round (plan 6)
+line("\nTHIRD ROUND: THE GIANT RING AND THE BIG RING IN CLOUDS THEIR AUTHORS NEVER USED")
+for r in read("rings_repaired.csv"):
+    line(f"  {r['volume']}: {r['found']} found, {r['expected']} expected, {r['if_real']} if real; excess {float(r['excess']):+.2f} +- {float(r['scatter']):.2f}, claimed {r['claimed']}, {float(r['below_claim']):.1f} scatters below ({float(r['below_claim_if_real']):.1f} with the wider scatter of a real ring); {100 * float(r['share_of_real_rings_as_low']):.2f}% of real rings would show so few: {r['verdict']}")
+for r in read("rings_fresh.csv"):
+    word = r["verdict"] if r["volume"] == "Big Ring" else "with clouds that the authors had used after all, superseded"
+    line(f"  as first counted, {r['volume']}: {r['found']} found, {r['expected']} expected, {r['if_real']} if real, excess {float(r['excess']):+.2f} +- {float(r['scatter']):.2f}: {word}")
+for r in read("rings_joint.csv"):
+    line(f"  one matter density, {r['set']}: {float(r['matter_excess']):+.2f} +- {float(r['error']):.2f}, 95% limit {float(r['limit_95']):+.2f}, the claim {r['claim']} lies {r['claim_below_by']} errors above it: {r['verdict']}; gravity reads {r['gravity_above_by']} errors higher")
+for r in read("rings_turned_skies.csv"):
+    line(f"  gravity: the highest of {'six' if r['only'] else 'eight'} readings reaches {r['highest_at_least']} scatters in {100 * float(r['share']):.1f}% of {r['skies']} turned skies")
+
+line("\nTHE CONTROL")
+P = read("control_patchworks.csv")
+for m in dict.fromkeys(r["map"] for r in P):
+    p = [r for r in P if r["map"] == m]
+    n, e, s = col(p, "clouds"), col(p, "expected"), float(p[0]["scatter"])
+    x = n.sum() / e.sum() - 1
+    line(f"  dense balls chosen in {'the real sky' if m == 'real' else 'simulated map ' + m}: {n.sum():.0f} clouds, {e.sum():.0f} expected, {x:+.2f}, {x / s * np.sqrt(len(p)):+.1f} scatters; single patchworks {(n / e - 1).min() / s:+.1f} to {(n / e - 1).max() / s:+.1f}, median {np.median(n / e - 1) / s:+.1f}; galaxies {col(p, 'galaxies').sum() / col(p, 'galaxies_expected').sum() - 1:+.2f}")
+p = [r for r in P if r["map"] != "real"]
+line(f"  all simulated maps: {col(p, 'clouds').sum():.0f} clouds, {col(p, 'expected').sum():.0f} expected")
+for r in read("control_superclusters.csv"):
+    line(f"  system {r['system']} at RA {r['ra']}, Dec {r['dec']}, z {r['z']}, {r['length_mpc']} Mpc long, {r['volume']}: {r['found']} DESI galaxies, {r['expected']} expected, {float(r['excess']):+.2f} +- {float(r['scatter']):.2f}, {r['sigmas']} scatters")
+
+line("\nTHE 350 MPC READING, BLIND TO PATCHY COVERAGE")
+for r in read("scale350_clouds.csv"):
+    line(f"  {r['sample']}: {r['clouds']} clouds, {r['at_350']} at 350 Mpc, as high in {100 * float(r['share_350']):.0f}% of random skies; best of three scales {100 * float(r['best_of_three']):.0f}%")
+F = read("scale350_fields.csv")
+line(f"  {len(F)} other places: share at 350 Mpc as small as at home in {100 * (col(F, 'share_350') <= 0.0912).mean():.0f}%, best of three as small in {100 * (col(F, 'best_of_three') <= 0.166).mean():.0f}%")
+g = read("scale350_galaxies.csv")
+line(f"  DESI's galaxies there: power {float(g[0]['power_350']):.2g}, higher in {sum(float(r['power_350']) > float(g[0]['power_350']) for r in g[1:])} of {len(g) - 1} simulated universes; in step with the clouds {float(g[0]['in_step']):.2f}, as much in {100 * float(g[0]['share_random_as_high']):.1f}% of random skies and {100 * float(g[0]['share_simulated_as_high']):.0f}% of simulated ones")

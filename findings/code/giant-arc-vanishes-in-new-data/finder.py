@@ -210,7 +210,7 @@ def main(part, nparts):
     WORK = pathlib.Path(os.environ["ARC_WORK"])
     out = WORK / os.environ.get("FOUND", "found")
     out.mkdir(exist_ok=True)
-    files = sorted((f for f in (WORK / "spectra").glob("[0-9]*.npz") if f.stem.isdigit()), key=lambda f: int(f.stem))
+    files = sorted((f for f in (WORK / os.environ.get("SPECTRA", "spectra")).glob("[0-9]*.npz") if f.stem.isdigit()), key=lambda f: int(f.stem))
     files = [f for f in files if int(f.stem) % nparts == part and not (out / f.name).exists()]
     t0, n = time.time(), 0
     for f in files:
