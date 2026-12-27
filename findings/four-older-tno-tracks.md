@@ -1,7 +1,7 @@
 ---
 id: four-older-tno-tracks
-name: Four Cerro Tololo positions could extend a distant object’s arc to 15 years
-short_description: Six earlier nights fit three candidates beyond Neptune. A fourth match recovers a known Skydex link.
+name: Four positions from 2004 could extend FMG1505’s observation arc to 15 years
+short_description: FMG1505 is one of three trans-Neptunian candidates with possible earlier observations at Cerro Tololo.
 claim: Nineteen positions on six earlier nights fit three of Giorgi’s candidate orbits. The remaining dates predict each withheld earlier night to within 0.332 arcsecond radial RMS. A fourth candidate provides a positive control.
 claim_type: precovery
 kind: trans-neptunian-precovery
@@ -199,3 +199,7 @@ FMG1505 has the longest extension but only two positions per earlier date. The r
 Usatyuk linked the three COIAS tracks of July 2015 with H489648 and other 2016 measurements. His [25-position orbit and covariance](https://github.com/macrogrants/skydex/blob/main/findings/code/hsc-coias-itf-0010/link_0010.json) predict the three detections in Giorgi’s Table S5 on 24 June and 19 July 2017 to 2.92″ RMS without refitting. Each falls 1.21 to 1.25 standard deviations from that prediction in the modeled error ellipse. These predictions share the same orbit error. Some 2016 exposures occur in both studies, so only 2017 tests a separate season.
 
 For FMG1540 I used the 12 detections in S5, consistent with S1. Table S3 lists 11. Dropping each in turn still reduced the formal semimajor-axis uncertainty at least 27-fold when adding the 2015 tracks to S5 under the shared-error model. That comparison uses S5 alone as its baseline. No new object, physical size or official orbit update is claimed.
+
+## Corrections
+
+2026-12-26 — Identified FMG1505 as the candidate with the proposed 15-year observation arc.

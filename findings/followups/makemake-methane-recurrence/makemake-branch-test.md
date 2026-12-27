@@ -1,11 +1,11 @@
 ---
 parent: makemake-methane-recurrence
 id: makemake-branch-test
-title: Four later Webb visits repeat a puzzle in Makemake’s methane spectrum
+title: Webb spectra of Makemake’s methane band differ from both atmosphere and outflow models
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao)"
 date: 2026-12-26
-summary: Four published atmosphere models give too little light on one side of Makemake’s methane band. An outflow model gives too little on the other. Both differences recur in the light close to Makemake on four dates in 2026.
+summary: In four 2026 visits, the short-wavelength side was stronger relative to the central peak than four atmosphere models predicted. The long-wavelength side was stronger relative to the short side than the outflow model predicted.
 images:
   cutout: findings/followups/makemake-methane-recurrence/assets/makemake-branch-test/worlds.webp
   cutout_label: Webb NIRSpec images and spectra of Makemake in 2023 and 2026 beside Chiron in 2024. The images show all light across 3.18–3.44 µm.
@@ -92,3 +92,7 @@ I tested mixtures of the five curves, allowing any positive or zero contribution
 The model samples are adapted from Figure 5 of Protopapa et al. (2025), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data from NASA, ESA and CSA’s JWST via STScI and MAST. No claim of discovery priority.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Specified the spectral ratios being compared with the two types of model.

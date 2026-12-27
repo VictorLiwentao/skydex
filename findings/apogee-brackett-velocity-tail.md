@@ -1,7 +1,7 @@
 ---
 id: apogee-brackett-velocity-tail
-name: Hydrogen emission in the extreme APOGEE velocity tail
-short_description: Hydrogen peaks disagree with 119 of 120 repeat stellar velocities by over 300 km/s
+name: Hydrogen emission challenges extreme radial velocities in APOGEE DR17
+short_description: For 119 of 120 stars with repeat emission, line velocities differ from APOGEE values by more than 300 km/s.
 claim: Among 352 extreme APOGEE DR17 sources with hot velocity templates, 219 show coherent Brackett emission offset by over 300 km/s. On a second date 120 of 136
   show emission again, with 119 offsets over 300 km/s.
 claim_type: catalog audit
@@ -142,3 +142,7 @@ Among 126 comparison stars selected at 250–400 km/s, 59 passed the absorption 
 The earlier [Be star catalog](https://doi.org/10.1088/0004-6256/149/1/7) and Campbell’s sample cover 207 of our 219 sources. For the 35 same-visit matches with Campbell’s good velocity flag, the median difference from their centers was 14 km/s for our peaks and 839 km/s for the pipeline.
 
 The survey flags broad lines in 205 of the 219 cases. Three quality cuts used by [Quispe-Huaynasi et al.](https://doi.org/10.3847/1538-3881/ac90bc) together remove all 352 extreme targets. Gas motion and split lines prevent converting these offsets into corrected stellar velocities.
+
+## Corrections
+
+2026-12-26 — Specified the measured velocity and the sample of repeat emission detections.

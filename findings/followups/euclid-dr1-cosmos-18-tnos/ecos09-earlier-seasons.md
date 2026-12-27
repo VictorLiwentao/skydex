@@ -1,11 +1,11 @@
 ---
 parent: euclid-dr1-cosmos-18-tnos
 id: ecos09-earlier-seasons
-title: Faint light follows the predicted path of ECOS09 in earlier images from Chile
+title: Faint light along the predicted path of ECOS09 in DECam images from 2015–2024
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
-summary: A trajectory chosen in 2025–26 images predicts light in 71 earlier DECam exposures. The January–February 2024 signal survives subtraction of the stationary sky. Individual sightings remain unconfirmed.
+summary: Of 71 earlier exposures, 69 contributed to the combined signal on a path chosen for this trans-Neptunian candidate using 2025–26 data. The January–February 2024 signal persists after subtraction of the stationary sky. Individual sightings remain unconfirmed.
 evidence:
 - label: New images
   value: 71 earlier exposures on 24 nights
@@ -186,3 +186,5 @@ Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
 ## Corrections
 
 **26 December 2026.** The animation now fills the frame with the two time intervals and their combined stack. The measurements and conclusions are unchanged.
+
+**26 December 2026.** Distinguished the number of images tested from the number contributing to the combined measurement.

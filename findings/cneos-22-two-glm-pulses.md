@@ -1,7 +1,7 @@
 ---
 id: cneos-22-two-glm-pulses
-name: A faint pulse changes the apparent motion of CNEOS-22
-short_description: Two satellites recorded the same fireball. How much weight to give the faintest light changes the answer.
+name: The apparent drift of light from fireball CNEOS-22 depends on how the data are weighted
+short_description: Both GOES cameras show a northward drift with equal weights and a southward drift when brighter pulses count more.
 claim: For CNEOS-22, equal weights give northward latitude trends in both GOES lightning mappers. Weighting by recorded energy reverses both trends. None of 18 comparison events shows this two-camera reversal.
 claim_type: catalog audit
 kind: catalog audit
@@ -127,3 +127,7 @@ Both cameras recorded separated groups near 01:36:08.423 UTC. A similar split oc
 Only the energy-weighted fits agree in direction with the southward latitude change expected from the JPL velocity vector. The detectors place light on an assumed lightning surface. A few detector rows, scattering, nearby lightning or instrument effects could explain the pattern.
 
 The animation maps measured pixel centers. It opens with the full event and then steps through 80 millisecond intervals. These data cannot establish a second body, a speed or an interstellar origin.
+
+## Corrections
+
+2026-12-26 — Specified which weighting choice reverses the apparent motion of the light.

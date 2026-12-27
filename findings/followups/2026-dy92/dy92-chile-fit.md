@@ -1,11 +1,11 @@
 ---
 parent: 2026-dy92
 id: dy92-chile-fit
-title: An orbit from Chilean images recovers 17 Subaru positions of 2026 DY92
+title: A DECam orbit fit predicts 17 Subaru positions of 2026 DY92
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
-summary: Five positions from Chilean images taken in 2014–2024 predict the 17 published Subaru measurements in 2026 to 0.092″ radial RMS. Subaru guided the original image search. The fit uses no Subaru positions.
+summary: Five DECam positions from 2014–2024 predict where Subaru saw this trans-Neptunian object in 2026 with a radial RMS error of 0.092″. Subaru data guided the image search. The orbit fit used only DECam positions.
 evidence:
   - label: Earlier Subaru checks
     value: 0.415″ RMS in 2016 and 0.205″ in 2019
@@ -226,3 +226,7 @@ Omitting one March 2014 night or one March 2022 exposure at a time gives 2026 er
 This supports a possible 12.14-year record. The [JPL listing](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20DY92) still spans 60 days. I have treated each combined signal as a single constraint. No official orbit change or discovery priority is claimed.
 
 DECam images from NOIRLab, Gaia DR3 via VizieR and Subaru observations via the Minor Planet Center. Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Specified which telescope supplied the fitted positions and which supplied the prediction test.

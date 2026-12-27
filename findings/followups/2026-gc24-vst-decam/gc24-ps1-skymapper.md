@@ -1,11 +1,11 @@
 ---
 parent: 2026-gc24-vst-decam
 id: gc24-ps1-skymapper
-title: Two more telescopes test the proposed seven-year path of 2026 GC24
+title: Pan-STARRS1 and SkyMapper test the proposed 7.28-year observation arc of 2026 GC24
 kind: follow-up
 author: Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)
 date: '2026-12-25'
-summary: Across 21 new test images, 326 of 65,535 shifted comparisons match or beat the light on the proposed path. A fit excluding the original DECam positions loses the signal. The arc remains provisional.
+summary: In 21 images, 326 of 65,535 shifted comparisons match or exceed the signal along this trans-Neptunian object’s predicted path. The signal disappears when the orbit fit excludes the original DECam positions. The link remains provisional.
 images:
   cutout: findings/followups/2026-gc24-vst-decam/assets/gc24-ps1-skymapper/sky.webp
   cutout_label: The same 21 exposures aligned on each of three paths. The ring marks the prediction.
@@ -97,3 +97,7 @@ We subtracted a broad estimate of the sky from a seeing-matched image and compar
 The orbit choice matters. On 49 previously examined Pan-STARRS1 griz frames, adding three tentative DECam positions from March 2014 improved the count from 425 to three. We tried that comparison after inspecting the stack. On the new images it worsened the joint count to 1,957. Replacing all DECam points with four 2019 VST positions gave 42,265 using rounded controls.
 
 The extra light favors the published candidate path within this test. Neighboring controls overlap, the earlier search involved many choices and the long extrapolation is sensitive to small orbital differences. The images do not yield secure individual positions. We retain the proposed 7.28-year arc as a candidate and add no earlier endpoint.
+
+## Corrections
+
+2026-12-26 — Named the test surveys and identified the time span as a proposed observation arc.

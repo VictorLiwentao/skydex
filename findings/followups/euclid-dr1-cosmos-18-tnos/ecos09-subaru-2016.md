@@ -1,11 +1,11 @@
 ---
 parent: euclid-dr1-cosmos-18-tnos
 id: ecos09-subaru-2016
-title: Nine Subaru positions could extend Euclid’s ECOS09 arc to 8.74 years
+title: A 2016 Subaru track could extend the observation arc of ECOS09 to 8.74 years
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-25'
-summary: A single orbit connects David Jiménez Alba’s ECOS09 to the 2016 Subaru track H364715. With each Subaru night left out in turn, every omitted position falls within 0.372 arcsec of its prediction.
+summary: One orbit fits 22 Euclid positions of David Jiménez Alba’s trans-Neptunian candidate ECOS09 and nine Subaru positions labeled H364715. With each Subaru night left out in turn, every omitted position falls within 0.372″ of its prediction.
 evidence:
   - label: Candidate arc
     value: 3,190.53 days, up from 5.13
@@ -119,3 +119,7 @@ I found no nominal match in the screened distant MPC and JPL orbits. Uncertain o
 ## Credit
 
 David Jiménez Alba (@Belzedar94) supplied the Euclid astrometry and observer vectors. Subaru Telescope observers and the original H364715 reporters supplied the 2016 measurements through the MPC. Craig Vander Galien’s earlier follow-up concerns ECOS01 and ECOS07. Analysis by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified the two sets of observations behind the proposed 8.74-year arc.

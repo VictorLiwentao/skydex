@@ -1,11 +1,11 @@
 ---
 parent: gaia-dr4-heavy-sb1-light-test
 id: light-from-both-sides
-title: "Four candidate triples passed the dark-companion screen. Later TESS eclipses test three of them."
+title: "Four candidate triple systems pass an orbital test for dark companions in Gaia data"
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)"
 date: 2026-12-25
-summary: "Four of the 117 unflagged Gaia systems appear in Boubée’s triple catalog. Later TESS eclipse timings match two orbital forecasts to within 23 seconds. The third result depends on the light-curve reduction."
+summary: "Four of the 117 unflagged Gaia systems appear in Boubée’s triple catalog. Later TESS eclipse timings agree with two orbital forecasts within 23 seconds. The third test depends on how the light curve is processed."
 images:
   cutout: findings/followups/gaia-dr4-heavy-sb1-light-test/assets/light-from-both-sides/sky.webp
   cutout_label: TIC 401855239 · DECaPS DR2
@@ -133,3 +133,7 @@ As a separate test, [Kounkel et al.](https://doi.org/10.3847/1538-3881/ac1798) r
 ![The high-mass-function systems and the lower-mass-function controls](findings/followups/gaia-dr4-heavy-sb1-light-test/assets/light-from-both-sides/controls.webp)
 
 The optical and infrared images from DECaPS DR2 and 2MASS show the field around the target. The components are unresolved. [Enlarge the TESS phase scan](findings/followups/gaia-dr4-heavy-sb1-light-test/assets/light-from-both-sides/story.webp).
+
+## Corrections
+
+2026-12-26 — Identified the orbital test and distinguished the four catalog matches from the three eclipse checks.

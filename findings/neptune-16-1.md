@@ -1,7 +1,7 @@
 ---
 id: neptune-16-1
-name: Following 2003 SS422 through two fields of stars
-short_description: Five DECam images trace the distant object nearly four years beyond the last observation in its catalog orbit.
+name: Five DECam images suggest a 2024 recovery of trans-Neptunian object 2003 SS422
+short_description: Three nights of candidate positions could extend the observation arc by 1,451 days.
 claim: Five candidate positions on three nights in 2024 have a radial RMS of 0.17 arcsec from the old predictions. Including them reduces the estimated uncertainty of the barycentric semimajor axis by 17% at 0.20 arcsec per axis per night.
 claim_type: recovery
 kind: trans-neptunian-dynamics
@@ -218,3 +218,5 @@ Before and after adding the three nights, 54 of 64 simulated orbits kept the ang
 ## Corrections
 
 **25 December 2026.** My original literature check missed [Volk and Malhotra (2022)](https://arxiv.org/abs/2208.02248) and [their 2024 chapter, Figure 7.7](https://arxiv.org/abs/2405.05185). They classified 91 of 100 orbits drawn from the same JPL solution as resonant using a different method. This revision credits that work and adds the DECam measurements and uncertainty test.
+
+**26 December 2026.** Specified the candidate recovery dates and the change in observation span.

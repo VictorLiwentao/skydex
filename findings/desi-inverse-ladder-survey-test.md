@@ -1,7 +1,7 @@
 ---
 id: desi-inverse-ladder-survey-test
-name: Testing the high Hubble rate from DES with 431 other supernovae
-short_description: Two earlier surveys favor the lower of two competing cosmic expansion rates
+name: 431 Type Ia supernovae test two estimates of the Hubble constant
+short_description: The lower expansion rate fits better, largely because of 75 supernovae below redshift 0.15.
 claim: With independent survey zero points, 431 SDSS and Pan-STARRS1 supernovae favor the DES + legacy quartic distance curve over DES alone by Δχ² = 16.25. Removing 75 events below redshift 0.15 reduces the difference to 1.04.
 claim_type: catalog audit
 kind: catalog audit
@@ -113,3 +113,7 @@ Assuming independent errors across releases, only 0.88% of DES-only predictions 
 The distinction rests largely on 75 supernovae below redshift 0.15. Removing them leaves Δχ² = 1.04. Lowering their distance moduli by 0.045 mag would equalize the fixed-curve fits. Allowing an extra 0.035 mag uncertainty shared by those 75 events raises the DES-only lower tail to about 5%. Neither test establishes a calibration error.
 
 Shared calibration and exploratory cuts limit the interpretation. A fifth-order fit to the test sample and DESI gives 62.32 ± 3.90, illustrating how the model affects extrapolation to the present. An independent survey spanning redshift 0.09 to 0.3 with a stable brightness scale could test this bend directly.
+
+## Corrections
+
+2026-12-26 — Identified the model comparison and its sensitivity to the low-redshift subsample.

@@ -1,7 +1,7 @@
 ---
 parent: gaia-dr4-microlensing-bh-vim-harmonic-audit
 id: arawnisia-moving-blend
-title: "Gaia images challenge a moving-star explanation for Arawnisia"
+title: "Can a moving neighbour mimic the astrometric shift in microlensing event Arawnisia?"
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao)"
 date: '2026-12-25'
@@ -97,3 +97,7 @@ The simplest single-neighbour model fails this image test. **The lens mass remai
 The Gaia microlensing team and Kaczmarek et al. identified the event. The latter discuss blending and cite further work by Wicker et al. in preparation. I checked Skydex, OpenAlex, arXiv, Zenodo and Crossref by event name on 2026 December 25. Separate catalogue-ID and SIMBAD queries were incomplete. This is a test of the predicted image signature with no priority claim.
 
 Data from ESA Gaia/DPAC and the Zwicky Transient Facility via NASA/IPAC IRSA. Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Specified the astrometric signal that the proposed moving neighbor could mimic.

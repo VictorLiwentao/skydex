@@ -1,7 +1,7 @@
 ---
 id: ff490-dx90-orbit
-name: One candidate orbit for 2015 FF490 and 2026 DX90
-short_description: Four telescopes trace a possible Kuiper belt link in Neptune’s 4:3 resonance.
+name: Could 2015 FF490 and 2026 DX90 be the same Kuiper belt object?
+short_description: The proposed joint orbit fits data from four telescopes and shows a possible 4:3 resonance with Neptune.
 claim: A single orbit fits both designations and predicts 15 archival positions within 0.335 arcseconds. The proposed orbit shows 4:3 libration in a 10 million year simulation.
 claim_type: link
 kind: trans-neptunian-linkage
@@ -222,3 +222,7 @@ All five DECam catalog positions were within 0.335″ and all ten CFHT positions
 The joint semimajor axis is 36.428 au with a conditional formal uncertainty of 0.001 au. The 4:3 angle oscillated between 131° and 230° over ten million simulated years. The ten perturbed joint solutions and the archive-only solution also librated. The shifted tests are local comparisons and the reverse fit reuses the selection. A new opposition would independently test the identification. The two catalog entries remain separate.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Clarified that both the identification and the resonance interpretation are provisional.

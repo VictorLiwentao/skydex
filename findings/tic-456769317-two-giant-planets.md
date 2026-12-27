@@ -6,6 +6,7 @@ claim: "TESS transits of TIC 456769317 come from two giant planet candidates at 
 claim_type: "new discovery"
 kind: "exoplanet candidate"
 uat: ["Exoplanets", "Transits", "Transit duration variation method", "Transit timing variation method"]
+withdrawn: true
 moving: false
 discoverer: "Naelis (@NaelisSegal)"
 discovered_date: "2026-12-24"
@@ -53,3 +54,7 @@ Nobody has weighed these planets directly yet, so they are still candidates. Our
 TRICERATOPS, a tool that estimates the chance that a signal is not a planet around this star, gives about 2–13% for the inner planet and 33–36% for the outer. It looks at each planet separately, so it can't use the way they affect each other, which is our main evidence.
 
 The next transits will test the model: 3 January 2027 at about 16:10 UT (inner) and 22 January at about 00:20 UT (outer), give or take half an hour. If the model is right, the inner planet's transits will keep shrinking, from 3.7 hours now to roughly 2 hours by 2032. Measuring the star's wobble would give the masses directly, though its spots will make that difficult.
+
+## Corrections
+
+- **2026-12-27: withdrawn, already known.** Planet Hunters TESS volunteers had this result first. On 7 December 2026 mkmyers45 posted both orbits (16.916 and 37.616 days), the changing transit lengths and masses near Jupiter's, with help from orionlee and exopt ([discussion 4190957](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/4190957)). I missed it when I checked for earlier reports. Credit for the discovery is theirs.
