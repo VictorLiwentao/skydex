@@ -752,6 +752,10 @@
       "at": "2026-12-18T22:34:50Z",
       "sha": "cfaa328"
     },
+    "cb54-herbig-haro-candidate-j070427-162137": {
+      "at": "2026-12-27T19:47:30Z",
+      "sha": "cf36eb0"
+    },
     "cd-34-111": {
       "at": "2026-12-09T19:16:16Z",
       "sha": "9dc6be1"
@@ -3351,6 +3355,10 @@
     "gaia-dr4-5415437921806122880-repeat-fade": {
       "at": "2026-12-13T16:30:38Z",
       "sha": "bd5f377"
+    },
+    "gaia-dr4-5459692474547170560-eclipsing-pair": {
+      "at": "2026-12-27T19:47:37Z",
+      "sha": "63d3dc2"
     },
     "gaia-dr4-548058859427458688": {
       "at": "2026-12-17T12:20:07Z",
@@ -10239,6 +10247,10 @@
     "tic-379195818-eclipsing-companion": {
       "at": "2026-12-12T00:19:07Z",
       "sha": "b87fa36"
+    },
+    "tic-380462981-complex-periodic-variable": {
+      "at": "2026-12-27T19:47:44Z",
+      "sha": "b5124de"
     },
     "tic-381603265-dynamical-timing": {
       "at": "2026-12-10T18:42:40Z",
@@ -21594,7 +21606,11 @@
     "4445": "/applause-plate-archive-wrong-times",
     "4446": "/tess-qlp-single-duo-transit-candidates-hendrik#followup-two-have-small-stars-one-stays-a-planet-candidate",
     "4447": "/likely-six-solar-mass-black-hole",
-    "4448": "/bright-stars-gone-since-1900"
+    "4448": "/bright-stars-gone-since-1900",
+    "4449": "/seven-plate-cameras-wrong-times",
+    "4450": "/tic-380462981-complex-periodic-variable",
+    "4451": "/gaia-dr4-5459692474547170560-eclipsing-pair",
+    "4452": "/cb54-herbig-haro-candidate-j070427-162137"
   },
   "verifications": {
     "jws059": [
