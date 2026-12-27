@@ -12,7 +12,7 @@ uat:
   - Proper motions
   - Solar neighborhood
 moving: false
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-25"
 
 viewer: data-plot
@@ -127,8 +127,8 @@ reproduce:
 
 credit:
   observed_by: "NASA WISE and NEOWISE teams; NASA SPHEREx team; the ESO VISTA telescope; the DECam Plane Survey (DECaPS2); ESA Gaia (DPAC)"
-  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic), from the unWISE images (Lang 2014; Meisner et al.), the SPHEREx images and the VISTA images; comparison dwarfs from the UltracoolSheet (Best et al.)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
+  measured_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic), from the unWISE images (Lang 2014; Meisner et al.), the SPHEREx images and the VISTA images; comparison dwarfs from the UltracoolSheet (Best et al.)"
+  found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
 
 data:
   survey: "WISE and NEOWISE, SPHEREx, VISTA, DECaPS2, Gaia"
