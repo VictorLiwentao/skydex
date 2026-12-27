@@ -73,6 +73,8 @@ reproduce:
     label: Where the model has iron and CH lines, and how deep
   - path: findings/code/desi-j1502-hydrogen-only-star-candidate/keck_profiles.csv
     label: Model shapes of the calcium, magnesium and iron lines
+  - path: findings/code/desi-j1502-hydrogen-only-star-candidate/keck_element_limits.csv
+    label: Limits for 17 elements in J1502+3505 and the shifts from realistic models
   - path: findings/code/desi-j1502-hydrogen-only-star-candidate/keck_models.jl
     label: How those models were computed
   - path: findings/code/desi-j1502-hydrogen-only-star-candidate/measure.py
@@ -136,7 +138,8 @@ Only eight stars are published with iron, or a limit on iron, below 1/100,000 of
 
 Limits in the table are 3 sigma. Errors are about 0.1, 0.2 for calcium in J1502+3505 and 0.3 for carbon, mostly from the temperature.
 
-- **J1502+3505.** The calcium K line stands out at 17 sigma and the carbon-hydrogen band at 12 sigma, and each night shows both. All iron lines together give 0.07 +/- 0.27 of the strength expected at 1/100,000 of the Sun, so the limit is -5.06 from noise alone and -5.0 with the temperature error. Silicon, aluminium, titanium, strontium and lithium are not seen either. Compared with iron, carbon is more than about 1,000 times as plentiful as in the Sun, as in most stars this poor in iron.
+- **J1502+3505.** The calcium K line stands out at 17 sigma and the carbon-hydrogen band at 12 sigma, and each night shows both. All iron lines together give 0.07 +/- 0.27 of the strength expected at 1/100,000 of the Sun, so the limit is -5.06 from noise alone and -5.0 with the temperature error. Fourteen more elements are not seen either; the tightest limits are [Al/H] and [Mg/H] < -4.5, [Sr/H] < -4.3 and [Cr/H] < -4.1. Lithium is below A(Li) = 2.0, less than the 2.2 that old warm stars normally show, as in other stars this poor in iron. Compared with iron, carbon is more than about 1,000 times as plentiful as in the Sun, as in most stars this poor in iron.
+- **What made J1502+3505.** Of 17,640 published models of exploding first stars (Heger and Woosley 2010) only one fits all these numbers, and 6 to 9 fit after the shifts for realistic models. Models in which a weak explosion swallows nearly all its iron fit more easily, mostly for stars of 55 to 75 Suns. This rests on two measured elements and 11 limits, so the mass is a preference, not a measurement.
 - **J1222+4525.** Three magnesium lines (26 sigma) but no secure iron, only a hint of 1 to 2.5 sigma depending on the method. Compared with iron, magnesium is at least 20 times as plentiful as in the Sun, far beyond ordinary supernova debris. One explanation is a first-generation star that exploded and then swallowed most of its own iron.
 - **J0838+7241 and J0443-0735** have measured iron, about 1/20,000 and 1/11,000 of the Sun's.
 
@@ -146,8 +149,9 @@ The other 15 candidates have DESI spectra only. The strongest are J0028-0151 ([F
 
 ## Discussion
 
-All values use one-dimensional models in equilibrium, the usual scale for such stars. More realistic models raise iron by about 0.6 for every star of this kind, which would put J1502+3505 below about -4.4. Carbon is the least certain: three-dimensional models lower it by 0.6 to 1.0, which would leave carbon some 50 times or more overabundant against iron, while lines of atomic carbon in J0815+4729 point 0.6 the other way (arXiv:2608.26731). Part of J1222+4525's calcium line comes from gas between the stars, so we give only a limit; the calcium lines near 8,542 A would settle it.
+All values use one-dimensional models in equilibrium, the usual scale for such stars. More realistic models (three-dimensional, out of equilibrium) raise iron by about 0.6 for every star of this kind, which would put J1502+3505 below about -4.4. They raise the magnesium limit by 0.2 to 0.3, leave lithium unchanged and lower calcium by 0.1 to 0.2. Carbon is the least certain: three-dimensional models lower it by 0.6 to 1.0, which would leave carbon some 50 times or more overabundant against iron, while lines of atomic carbon in J0815+4729 point 0.6 the other way (arXiv:2608.26731). Part of J1222+4525's calcium line comes from gas between the stars, so we give only a limit; the calcium lines near 8,542 A would settle it.
 
 ## Corrections
 
+- 2026-12-25, later: Limits for all elements, the shifts from realistic models and the comparison with explosion models were added. A fit of the full shape of the calcium K line gives [Ca/H] = -4.8 +/- 0.15, in line with -4.65 +/- 0.2 above.
 - 2026-12-25: The first version, a day earlier, rested on DESI spectra alone and gave J1502+3505 as a candidate with [Fe/H] < -4.4. Public Keck spectra now replace the DESI values for four stars. The temperature of J1502+3505 went from 6,270 to 6,400 K with Gaia DR4 and its speed from -279.8 to -287 km/s. Most of the calcium DESI saw in J1222+4525, and about a quarter of it in J0946-0340, is gas between the stars. J0443-0735 has slightly more carbon than our DESI limit allowed.

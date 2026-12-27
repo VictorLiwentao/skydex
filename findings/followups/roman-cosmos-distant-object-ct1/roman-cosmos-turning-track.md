@@ -1,11 +1,11 @@
 ---
 parent: roman-cosmos-distant-object-ct1
 id: roman-cosmos-turning-track
-title: Testing the second night of CT1 and a possible Rubin sighting
+title: Roman observations favor the proposed two-night track of distant object candidate CT1
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-25'
-summary: A search of 781 pairings recovers @pmcao’s CT1. A different December track matches the mean motion slightly better, but its two-date fit misses by 31 milliarcseconds per coordinate versus 7 for CT1.
+summary: Among 781 pairings, @pmcao’s CT1 gives a two-night fit with 7 milliarcseconds of scatter per coordinate versus 31 for a competing track. The possible Rubin alert was flagged as unreliable. A third observing date is still needed.
 evidence:
   - label: Competing pair
     value: 0.91 and 0.74 mag differences
@@ -214,3 +214,7 @@ At 06:40 UTC on 7 January 2027, the Roman-only model places CT1 in a strip about
 Both dates and both filters helped select CT1, so these are consistency checks on the original observations. I chose the pair comparison after inspecting the data. The last three December image requests failed, leaving those exposures with catalog measurements only. An unbound orbit fits comparably well. The conditional search windows assume a bound orbit. A third date is still needed.
 
 Data from the Nancy Grace Roman Space Telescope WFI, program 1049 (Jacob Jencson), via STScI. CT1 was first reported here by @pmcao. Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Distinguished the two sets of Roman detections from the unconfirmed Rubin alert.

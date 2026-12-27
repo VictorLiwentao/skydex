@@ -1,12 +1,11 @@
 ---
 parent: uranus-subaru-2008-2024
 id: uranus-period-pair
-title: Uranus candidate u24112b and S/2023 U 1 nearly match periods but drift apart in a simulation
+title: Similar orbital periods for Uranus’s moon S/2023 U 1 and candidate moon u24112b
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-25'
-summary: The candidate and the known moon take about 681 days to circle Uranus. In a model with negligible mutual gravity their average periods differ by just 2.57
-  hours. One gains a full turn on the other in about 11,800 years.
+summary: Both fitted orbits take about 681 days. In a simulation that neglects their mutual gravity, their mean periods differ by 2.57 hours. One gains a full turn on the other in about 11,800 years.
 images:
   cutout: findings/followups/uranus-subaru-2008-2024/assets/uranus-period-pair/phase.webp
   cutout_label: Subaru response maps from two different fields and dates, each with its own scale and contrast. The dial tracks the simulated change in relative mean
@@ -125,3 +124,7 @@ I chose the comparison after seeing the published periods. I have no population 
 The measurements and response maps are from James Mifflin’s two Skydex studies. Credit to the Subaru Telescope, NAOJ, SMOKA, STARS, CADC, CFHT, the Minor Planet Center, D. Jewitt, R. Stevenson, S. S. Sheppard and collaborators. The candidate response map from 2007 illustrates the signal and contributes no positions to this fit.
 
 Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified the candidate and known moon and distinguished the orbital periods from the simulated drift time.

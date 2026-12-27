@@ -1,11 +1,11 @@
 ---
 parent: pantheon-plus-repeat-variance
 id: unite-delensing-variance
-title: Why Unite’s lensing variance changes even when 206 distances stay fixed
+title: Lensing uncertainty in 206 Unite supernova distances with zero lensing correction
 kind: follow-up
 author: Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)
 date: '2026-12-25'
-summary: For 87 of 206 Unite distances with zero lensing correction above redshift 0.2, the total error is smaller than MUERR. The covariance matches removal of the nominal lensing variance. Restoring it shifts Ωm by just −0.00037.
+summary: Above redshift 0.2, 87 of these 206 distances have a total uncertainty smaller than the tabulated statistical error. The covariance is consistent with subtracting the nominal lensing variance. Restoring it shifts Ωm by −0.00037.
 images:
   cutout: findings/followups/pantheon-plus-repeat-variance/assets/unite-delensing-variance/goods-s.webp
   cutout_label: Primo and Aphrodite sites · JWST JADES GOODS-S
@@ -99,3 +99,7 @@ Adding the nominal variance to these 206 rows moves the flat ΛCDM matter densit
 A zero correction need not mean zero lensing. Other fitted scatter could absorb it. The released covariance is positive definite. The practical lesson is to use that matrix directly, as the [Unite likelihood](https://github.com/RyanCamo/Unite/blob/432f1dfd0338c714440b4dd3ee2d799de1e35988/3_DATA_AND_LIKELIHOOD/SN-Unite_likelihood.py) does.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Distinguished unchanged supernova distances from the lensing contribution to their uncertainties.

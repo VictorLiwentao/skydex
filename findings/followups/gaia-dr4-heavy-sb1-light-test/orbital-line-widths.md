@@ -1,11 +1,11 @@
 ---
 parent: gaia-dr4-heavy-sb1-light-test
 id: orbital-line-widths
-title: "Gaia line widths reveal orbital motion in 27 double-lined binaries, including four missed by the orbit-size test"
+title: "Gaia spectral line widths track orbital motion in 27 of 92 known double-lined binaries"
 kind: follow-up
 author: "Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI)"
 date: 2026-12-25
-summary: "Among 92 known double-lined binaries, Gaia spectra broaden most consistently with motion when the centre of light traces a small orbit. Four of 27 positive cases passed the original screen. None of 94 measurable high-mass-function systems passed the width test."
+summary: "The correlation is strongest where the center of light traces a small orbit. The original test based on orbital size missed four of the 27 systems. None of 94 measurable systems with high mass functions passed the line-width test."
 images:
   figure: findings/followups/gaia-dr4-heavy-sb1-light-test/assets/orbital-line-widths/widths.webp
   figure_caption: "Each point on the left is one binary. At right, both APOGEE peaks fall beyond the nominal Gaia velocity bound for 2M01440222+0106154."
@@ -84,3 +84,7 @@ In the two strongest exploratory reversals, I cross-correlated the DR17 visit sp
 ### Limits for dark-companion searches
 
 Among 94 measurable systems with mass functions of at least one solar mass, none met the individual threshold of 0.05/94. The population correlation was −0.118, matched or exceeded in the negative direction in 12.7% of phase trials. Their median period was 763 days versus 117 in the 92 controls. Temperatures and sampling also differ, 110 systems lack sufficient data, and Gaia derives velocities and widths from shared spectra. A null result cannot establish a dark companion or measure its prevalence.
+
+## Corrections
+
+2026-12-26 — Specified the sample size and clarified that the test measured line widths in known binaries.

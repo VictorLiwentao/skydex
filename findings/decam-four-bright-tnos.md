@@ -1,7 +1,7 @@
 ---
 id: decam-four-bright-tnos
-name: A moving point from 2014 could extend the record of 2026 HT28 to 12 years
-short_description: Old images from Chile fit four bright objects beyond Neptune first reported from Rubin.
+name: DECam images could extend the observation arc of 2026 HT28 from 75 days to 12.23 years
+short_description: Nine positions from April 2014 fit this trans-Neptunian object. We also tested three other Rubin objects.
 claim: Nine measurements on 20 April 2014 fall within 0.54″ radial RMS of the later prediction for 2026 HT28. A fit using only DECam dates predicts all 18 published Rubin positions to 0.092″ RMS. We also test earlier links for three other objects.
 claim_type: precovery
 kind: trans-neptunian-precovery
@@ -197,3 +197,7 @@ Eight of 160 artificial stationary sources showed as much apparent northward mot
 The 2014 evidence comes from one night. The exposures share background stars and different filters may shift a faint source. A second early night would provide a stronger test.
 
 For DC93, omitting 2015 and 2016 together leaves a 0.266″ prediction error on those two dates. We removed one MB349 position after spotting a likely blend in 2013 images. NY190 has the weakest forward prediction. These are proposed associations for review. The official orbits are unchanged by this analysis.
+
+## Corrections
+
+2026-12-26 — Specified the proposed observation arc for 2026 HT28 and distinguished it from the three other targets.

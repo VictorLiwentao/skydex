@@ -1,11 +1,11 @@
 ---
 parent: 2026-dy92
 id: dy92-decam-2014
-title: A second telescope supports a 2014 sighting of 2026 DY92
+title: Stacked DECam images support a possible 2014 precovery of trans-Neptunian object 2026 DY92
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-26'
-summary: Three DECam positions plus the 2026 observations predict both earlier Subaru tracks within 0.45″ RMS. A combined signal in 17 images from 2014 could extend the record to 12.14 years.
+summary: Three DECam positions plus the 2026 observations predict both earlier Subaru tracks within 0.45″ RMS. A combined signal in 17 images from 2014 could extend the observation arc to 12.14 years.
 evidence:
   - label: Withholding the old Subaru positions
     value: 0.44″ RMS in 2016 and 0.19″ in 2019
@@ -158,3 +158,7 @@ Of 1,894 displaced paths with complete coverage, none matched the median signal 
 The controls overlap. I chose some tests and the March 2024 comparison after inspecting the data. A streak also affects part of a 2017 comparison field. The 2014 signal would extend the evidence to 12.14 years, but I have kept it out of the orbit fit. The catalog still lists 60 days and already flags an earlier opposition. Priority remains uncertain.
 
 DECam programs 2014A-0608, 2017A-0367 and 2024A-463033 via NOIRLab, Gaia DR3 via VizieR, and Subaru positions via the Minor Planet Center. Follow-up by Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Identified the 2014 evidence as a combined signal and the 12.14 years as a possible observation arc.

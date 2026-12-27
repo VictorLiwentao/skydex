@@ -1,11 +1,11 @@
 ---
 parent: pantheon-plus-repeat-variance
 id: unite-external-weights
-title: Unite retains the full velocity covariance despite a 0.7 file scale
+title: Unite retains the full velocity covariance despite a scale setting of 0.7
 kind: follow-up
 author: Wentao Li (@VictorLiwentao)
 date: '2026-12-24'
-summary: Across 423,344 pairs the Unite matrix retains the full external velocity term. Two SNANA versions ignore the file scale in controlled tests. Earlier releases agree with the full term, leaving the correct physical normalization open.
+summary: Across 423,344 pairs of supernova measurements the recovered covariance multiplier is 1.00, compared with 0.49 expected from the setting. Two SNANA versions ignore it in controlled tests. Earlier processing may already include the intended weighting.
 evidence:
 - label: Recovered multiplier
   value: 1.000000 across three partitions. The SNANA documentation predicts 0.49 for a scale of 0.7.
@@ -100,3 +100,7 @@ A separate identifier problem affects SN 2005df. The reader drops the survey suf
 The velocity scale explains little of the repeat discrepancy in fully correlated fits to 2,884 unanchored distances. DES-Dovekie and Pantheon+ agree closely with the full input and share observations, so applying 0.49 again could double-count the weighting. The decisive check is to regenerate the three files from unweighted velocity models and compare the production configuration with the archived one.
 
 Wentao Li (@VictorLiwentao), with AI assistance from GPT-6.3 Astra (OpenAI).
+
+## Corrections
+
+2026-12-26 — Distinguished the input scale from the expected and measured covariance multipliers.

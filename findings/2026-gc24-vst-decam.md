@@ -1,7 +1,7 @@
 ---
 id: 2026-gc24-vst-decam
-name: 2026 GC24
-short_description: Old images may trace this distant object seven years before its discovery
+name: A possible 7.28-year observation arc for trans-Neptunian object 2026 GC24
+short_description: Seven earlier DECam positions fit the Rubin data. VST images show faint light along the predicted path.
 claim: Seven candidate DECam precoveries of 2026 GC24 give a 7.28-year arc with Rubin. At fixed predictions in independent VST ATLAS images, none of 2,390 usable shifted tracks matched the six-night mean response.
 claim_type: precovery
 kind: trans-Neptunian object
@@ -140,3 +140,7 @@ Counting only the weaker of two raw exposures per g or r night gave a mean of 1.
 ## Discussion
 
 The second fit predicts all seven DECam positions within 0.370″, though the centroid searches started near the first orbit and some profiles are unusually broad or narrow. The controls overlap, the raw pairs share photons with the stacks, and the initial DECam search barely beat its best displaced search, so these ranks cannot establish a global false-match probability. A separate reduction with detector masks and deeper images on another early night would test the candidate before extending the arc further.
+
+## Corrections
+
+2026-12-26 — Distinguished the proposed DECam positions from the separate VST test for light along the path.
