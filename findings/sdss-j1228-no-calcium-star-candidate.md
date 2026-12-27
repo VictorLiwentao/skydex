@@ -1,9 +1,9 @@
 ---
 id: sdss-j1228-no-calcium-star-candidate
 name: SDSS J1228+0002
-batch_count: 25
+batch_count: 22
 short_description: "A star with no visible calcium in two surveys: a candidate for one of the least enriched stars known"
-claim: "SDSS J122804.74+000227.8 (Gaia DR3 3696751920163492352, G = 16.6) shows no calcium K line in public Sloan DR20 and LAMOST DR12 spectra, although a star of its colour should show a strong one: [Ca/H] < -4.0 (95%) and < -3.7 (3 sigma) from both together. A carbon-hydrogen band is seen in each spectrum, with [C/H] about -1.8 +/- 0.3. It is the weakest calcium line for its colour among 19,407 Sloan and 1,844 LAMOST stars, below the published SDSS J1029+1729. If calcium is enhanced as in most old stars, iron is below about 1/12,000 of the Sun (3 sigma). Candidate: iron itself needs a sharper spectrum. 24 weaker candidates are listed with it."
+claim: "SDSS J122804.74+000227.8 (Gaia DR3 3696751920163492352, G = 16.6) shows no calcium K line in public Sloan DR20 and LAMOST DR12 spectra, although a star of its colour should show a strong one: [Ca/H] < -4.0 (95%) and < -3.7 (3 sigma) from both together. A carbon-hydrogen band is seen in each spectrum, with [C/H] about -1.8 +/- 0.3. It is the weakest calcium line for its colour among 19,407 Sloan and 1,844 LAMOST stars, below the published SDSS J1029+1729. If calcium is enhanced as in most old stars, iron is below about 1/12,000 of the Sun (3 sigma). Candidate: iron itself needs a sharper spectrum. 21 weaker candidates are listed with it."
 claim_type: new candidate
 kind: ultra-metal-poor-star
 uat:
@@ -84,7 +84,7 @@ known_check:
   - arXiv and web searches by name, position and Gaia number
   - ESO, Keck and Gemini archives by position (no spectra of J1228+0002)
   - All Skydex entries
-  result: "No publication found for J1228+0002. Its Pristine calcium photometry sits at the lower end of that scale (-4.0 as a dwarf, -3.3 as a giant), in line with our result. SIMBAD was offline and several VizieR lists did not answer, so the check is not complete. Of the 33 stars in our table, 6 have published high-resolution results or an entry here, 2 were listed from the same kind of LAMOST spectrum, and the other 24 were checked only against the lists above."
+  result: "No publication found for J1228+0002. Its Pristine calcium photometry sits at the lower end of that scale (-4.0 as a dwarf, -3.3 as a giant), in line with our result. SIMBAD was offline and several VizieR lists did not answer, so the check is not complete. Of the other 32 stars in our table, 8 have published results or an entry here, 2 were listed from the same kind of LAMOST spectrum, 1 (DESI J0229+0220) is a candidate on our DESI J1502+3505 page, and 21 were checked only against the lists above."
 reported_to: not yet
 ---
 
@@ -116,8 +116,12 @@ Only about thirty stars are published with less than about 1/30,000 of the Sun's
 - **Iron.** The spectra are too coarse to see iron directly; the iron lines alone only say [Fe/H] < -2.5 (3 sigma). With [Ca/Fe] = +0.4, usual for old stars, the calcium limit means [Fe/H] < -4.1 (3 sigma) or < -4.5 (95%).
 - **The star.** Gaia's parallax and colour fit a star of about 5,900 K that has begun to swell into a giant, some 20,000 light years away. Its orbit carries it about 160,000 light years or more from the centre of the Milky Way, so it belongs to the outer halo. It does not vary.
 
-The table `candidates.csv` lists 24 further stars with weak calcium. The brightest is Gaia DR3 1021482246786153344 (G = 13.8, [Ca/H] about -3.7), easy to observe with a large telescope.
+The table `candidates.csv` lists 21 further stars with weak calcium. The brightest is Gaia DR3 1021482246786153344 (G = 13.8, [Ca/H] about -3.7), easy to observe with a large telescope.
 
 ## Discussion
 
 This is a candidate, not a measured record. The LAMOST spectrum has a 1.8 sigma hint of calcium, Sloan has only one 15-minute exposure, and all numbers use one-dimensional models in equilibrium, which are least certain for carbon. A white dwarf, a hot star behind dust, a wrong star in the fibre and a flaw at the line were each tested and do not fit; a pulsating star is disfavoured because Gaia sees no variation. An hour or two with a high-resolution spectrograph on an 8-metre telescope would show calcium and iron, or their absence, directly.
+
+## Corrections
+
+- 2026-12-27: Three stars in `candidates.csv` were wrongly listed as new. SDSS J1034+0701 and 2MASS J11134777+5038548 were already published, and DESI J0229+0220 is on our DESI J1502+3505 page. The table had 24 new candidates; it now has 21.
