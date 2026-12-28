@@ -25,3 +25,7 @@ if __name__=='__main__':
     df=pd.DataFrame([row for n in ['train','hold','primer'] for row in test(n)])
     print(df.round(3).to_string(index=False))
     pd.testing.assert_frame_equal(df,pd.read_csv('summary.csv'),atol=3.e-5,rtol=2.e-4,check_dtype=False)
+
+if __name__=='__main__':
+    from otherfields import run
+    run()

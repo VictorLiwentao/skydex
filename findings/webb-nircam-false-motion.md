@@ -1,8 +1,8 @@
 ---
 id: webb-nircam-false-motion
 name: A detector change can mimic motion beside bright stars in Webb images
-short_description: A small spot appears to jump when Webb switches NIRCam detectors. The direction follows the detector in two programs.
-claim: A 0.30″ shift between NIRCam B4 and B2 predicts both signs of the residual near 13 of 13 bright test stars in MINERVA and 16 of 16 stars with paired PRIMER images. The programs share stars.
+short_description: A spot near bright stars appears to move when Webb changes detectors. Its position depends on where the star lands.
+claim: A fixed 0.30″ shift between NIRCam B4 and B2 describes bright stars in UDS but fails in COSMOS. A position-dependent rule predicted both residual signs for 10 of 10 usable stars in separate COSMOS exposures, compared with 3 of 10 for the fixed rule.
 claim_type: instrumental effect
 kind: NIRCam image artifact
 uat:
@@ -19,16 +19,16 @@ discovered_date: '2026-12-28'
 viewer: figure
 identifiers: []
 summary_rows:
-- label: Apparent displacement
+- label: Apparent shift in UDS
   value: 9.57 pixels, about 0.30″
 - label: MINERVA test stars
   value: 13 of 13 bright stars, 24 of 31 overall
 - label: PRIMER repeat observations
   value: 16 of 16, including 7 with B2 first
-- label: Control orientations
-  value: 337 correlated rotations per star
+- label: Additional COSMOS test
+  value: 3/10 fixed, 10/10 position-dependent
 credit:
-  observed_by: NASA, ESA and CSA JWST NIRCam. MINERVA GO 7814 (PI Adam Muzzin) and PRIMER GO 1837 (PI James S. Dunlop).
+  observed_by: NASA, ESA and CSA JWST NIRCam. MINERVA GO 7814 (PI Adam Muzzin) and PRIMER GO 1837 (PI James S. Dunlop). Two JADES GO 1180 images entered the coverage check.
   measured_by: Wentao Li and collaborators using public calibrated MAST images.
   found_by: Wentao Li, Samir Mohammad and Mithil Salunkhe, with AI assistance from GPT-6.3 Astra (OpenAI).
 data:
@@ -53,24 +53,30 @@ images:
   figure_caption: A different star observed by two Webb programs. The colored images show B4 minus B2. Circles mark the predicted excess and deficit. The graph compares the fixed predictions at zero degrees with rotated pairs.
 reproduce:
   command: python3 -B findings/code/webb-nircam-false-motion/replay.py
-  data_inputs: Signed detector responses at 360 orientations, stellar selections and MAST exposure receipts. The README gives the reconstruction from 73 public calibrated exposures.
+  data_inputs: Signed detector responses at 360 orientations, stellar selections and MAST exposure receipts. The README gives the reconstruction from 73 UDS and 44 additional public exposures.
   files:
   - path: findings/code/webb-nircam-false-motion/README.md
     label: Methods, limitations, sources and reconstruction instructions
   - path: findings/code/webb-nircam-false-motion/checkghost.py
     label: Filter the star cutouts and rotate the two offsets
+  - path: findings/code/webb-nircam-false-motion/diagnostic.py
+    label: Alternative offset using the star position on each chip
   - path: findings/code/webb-nircam-false-motion/download.py
     label: Retrieve calibrated MAST data and verify SCI byte ranges
   - path: findings/code/webb-nircam-false-motion/ghost.py
     label: Stellar selection and image registration
   - path: findings/code/webb-nircam-false-motion/hold-responses.csv
     label: Both detector contrasts at all 360 angles for the test stars
+  - path: findings/code/webb-nircam-false-motion/otherfields.py
+    label: Independent COSMOS tests and optional MAST image replay
   - path: findings/code/webb-nircam-false-motion/primer-responses.csv
     label: PRIMER contrasts at all 360 angles
   - path: findings/code/webb-nircam-false-motion/replay.py
     label: Offline numerical checks
   - path: findings/code/webb-nircam-false-motion/replicate.py
     label: Apply the fixed test to the independent program
+  - path: findings/code/webb-nircam-false-motion/replication.txt
+    label: Recorded selection and adjusted rule before the new image test
   - path: findings/code/webb-nircam-false-motion/summary.csv
     label: Sample sizes, signs and rotated controls
   - path: findings/code/webb-nircam-false-motion/acquisition.py
@@ -79,6 +85,8 @@ reproduce:
     label: comparison-receipts.jsonl
   - path: findings/code/webb-nircam-false-motion/comparison.csv
     label: comparison.csv
+  - path: findings/code/webb-nircam-false-motion/cosmos-receipts.jsonl
+    label: cosmos-receipts.jsonl
   - path: findings/code/webb-nircam-false-motion/design.txt
     label: design.txt
   - path: findings/code/webb-nircam-false-motion/examples.jsonl
@@ -97,16 +105,36 @@ reproduce:
     label: ordered.csv
   - path: findings/code/webb-nircam-false-motion/paired-b.csv
     label: paired-b.csv
+  - path: findings/code/webb-nircam-false-motion/pilot-adjusted.csv
+    label: pilot-adjusted.csv
+  - path: findings/code/webb-nircam-false-motion/pilot-fixed.csv
+    label: pilot-fixed.csv
+  - path: findings/code/webb-nircam-false-motion/pilot-objects.csv
+    label: pilot-objects.csv
+  - path: findings/code/webb-nircam-false-motion/plan.txt
+    label: plan.txt
   - path: findings/code/webb-nircam-false-motion/primer-checks.csv
     label: primer-checks.csv
   - path: findings/code/webb-nircam-false-motion/primer.txt
     label: primer.txt
   - path: findings/code/webb-nircam-false-motion/primerfetch.py
     label: primerfetch.py
+  - path: findings/code/webb-nircam-false-motion/sample.csv
+    label: sample.csv
+  - path: findings/code/webb-nircam-false-motion/screened.csv
+    label: screened.csv
   - path: findings/code/webb-nircam-false-motion/seal.txt
     label: seal.txt
   - path: findings/code/webb-nircam-false-motion/search-summary.csv
     label: search-summary.csv
+  - path: findings/code/webb-nircam-false-motion/targets.csv
+    label: targets.csv
+  - path: findings/code/webb-nircam-false-motion/test-adjusted.csv
+    label: test-adjusted.csv
+  - path: findings/code/webb-nircam-false-motion/test-fixed.csv
+    label: test-fixed.csv
+  - path: findings/code/webb-nircam-false-motion/test-objects.csv
+    label: test-objects.csv
   - path: findings/code/webb-nircam-false-motion/train-checks.csv
     label: train-checks.csv
   - path: findings/code/webb-nircam-false-motion/train-responses.csv
@@ -117,11 +145,13 @@ reproduce:
     label: trial-jw07814001001-b4-jw07814001002-b2.csv
   - path: findings/code/webb-nircam-false-motion/trial-jw07814001025-b4-jw07814001026-b2.csv
     label: trial-jw07814001025-b4-jw07814001026-b2.csv
+  - path: findings/code/webb-nircam-false-motion/visitlist.csv
+    label: visitlist.csv
 ---
 
 ## Plain-language summary
 
-A small spot near a bright star appeared to move by almost ten pixels between two Webb visits. When Webb used the detectors in reverse order in other observations, the apparent motion reversed too.
+A small spot near a bright star appeared to move by almost ten pixels between two Webb visits. The direction followed the detector, and the distance depended on where the star landed on each chip.
 
 ## Introduction
 
@@ -133,7 +163,7 @@ We used two pairs of MINERVA fields to predict where the feature would appear re
 
 ## Results
 
-The two predicted locations are 9.57 pixels apart. The brighter subset required peaks on both detectors above 5,000 times the robust image scatter. The median of the weaker signed contrast exceeded every rotated median in both programs.
+In the UDS field the two predicted locations are 9.57 pixels apart. The brighter subset required peaks on both detectors above 5,000 times the robust image scatter. The median of the weaker signed contrast exceeded every rotated median in both programs.
 
 | Test sample | Both signs correct | Median contrast | Largest rotated median |
 | --- | --- | --- | --- |
@@ -144,6 +174,8 @@ The two predicted locations are 9.57 pixels apart. The brighter subset required 
 
 PRIMER observed the same stars at other dates, with B2 first in seven pairs. The programs share targets and the rotated controls are correlated. The values measure filtered image contrast and have no direct conversion to statistical significance.
 
+The fixed rule failed in a different field, COSMOS, where only 3 of 5 usable stars showed both signs. After that test we adjusted the second offset using the star’s position on B2 and recorded the revised rule before retrieving images of 16 other targets. Ten passed the selection, all in COSMOS. The revised rule predicted both signs for **10 of 10**, compared with **3 of 10** for the fixed shift. The revised median contrast was 2.18, above all 337 rotations (maximum 0.15).
+
 ## Discussion
 
-Before accepting a two-visit moving object near a bright star, check motion within each visit and compare positions relative to the star on each detector. [Scattered light](https://jwst-docs.stsci.edu/known-issues/nircam-known-issues/nircam-scattered-light-artifacts) or changes in the [point spread function](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-point-spread-functions) could contribute. Testing new stars at other spacecraft orientations would help distinguish those possibilities. We claim no Solar System discovery or first identification of the optical cause.
+Before accepting a two-visit moving object near a bright star, check motion within each visit and compare positions relative to the star on each detector. [Scattered light](https://jwst-docs.stsci.edu/known-issues/nircam-known-issues/nircam-scattered-light-artifacts) or changes in the [point spread function](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-point-spread-functions) could contribute. Other roll angles and detectors would further test the model. We claim no Solar System discovery or first identification of the optical cause.

@@ -60,3 +60,28 @@ python replay.py --pixels
 The download script checks the SHA-256 digest of the first 17,280,000 bytes of each public calibrated file. This range contains the SCI plane. It does not cover the complete data-quality arrays. Reprocessing can change the bytes. The discovery-stage summaries, bright-screen flags, time series for two examples, original freeze notes and the observation manifest are provided for context. The reproducible claim is the subsequent detector test. A complete rerun of the initial blind search is outside this package. The image pair in the diagnostic plot is the same star in both programs. Red indicates excess on B4, blue on B2.
 
 The released responses use the full precision of the reconstructed cutouts. A separate check using float32 cutouts changed neither sign at any tested position. MINERVA is GO 7814 (PI Adam Muzzin) and PRIMER is GO 1837 (PI James S. Dunlop). The animations are display products. Use the tabulated tests and the detector selection code for measurements.
+
+## Where the simple rule fails
+
+The fixed displacement was calibrated in the UDS field, where the star position on B2 was typically about 175 pixels farther right and 203 pixels higher than on B4. Our original comparison of two programs therefore also tested similar detector geometry. This matters in COSMOS. We looked for Gaia DR3 stars in publicly released B4 and B2 images with the same filters using ESA JWST ObsCore footprints. At each star we required exactly one paired detection within 2 arcseconds. Stars in the new images were selected independently of the earlier UDS stars.
+
+The first seven targets had G below 20, and the midpoint-to-star separation plus half the separation of the detector centers was under 30 arcseconds. We used the closest eligible pair. Five stars had unambiguous detections, one had none and one had two. The fixed rule got both signs right at three of five, and the median contrast (0.021) fell below the largest rotation (0.316). B2 positions were about 850 to 1,050 pixels lower than B4 in the retained pairs. After seeing this failure we let the second offset depend on the star position measured on B2. In the same convention as above,
+
+```
+q_adjusted = q + 0.005 * (x2 - x - 175, y2 - y - 203)
+```
+
+We retained the original B4 prediction, both numerical slopes and the rotation control. The modified rule recovered all five pilot stars. This is an exploratory fit. The pivot values represent typical UDS geometry.
+
+We recorded the modified test before retrieving 30 additional frames for 16 different targets with G below 20.5. Candidate selection required both footprint polygons to contain the source. We chose the closest detector center per chip within each program and then the pair with the smaller maximum separation. We excluded any pair sharing a pilot exposure. Of 15 COSMOS targets and one GOODS-South target, ten passed the unchanged selection, all in COSMOS. The six without a unique match include the GOODS-South target. No result is claimed for that field. The detectors and observing programs remain shared. JADES GO 1180 supplied the two GOODS-South frames via MAST.
+
+| Additional COSMOS stars | Both signs | Median | Largest control |
+| --- | --- | --- | --- |
+| Fixed, all | 3/10 | −0.159 | 0.042 |
+| Adjusted, all | 10/10 | 2.178 | 0.152 |
+| Fixed, bright | 2/9 | −0.295 | 0.012 |
+| Adjusted, bright | 9/9 | 2.258 | 0.165 |
+
+The fixed 0.30″ spacing only describes a particular pointing geometry. The two detector offsets have separate position dependence. The sample remains small and the adjusted prescription is empirical.
+
+Run `python otherfields.py` for the offline checks or `python otherfields.py --pixels` to retrieve and verify all 44 additional MAST SCI ranges and rerun the image selection. The original 73 UDS exposures and their replay commands appear above. The two plans are dated working notes. The target lists and corresponding image manifests define the input to this test. Coordinates are Gaia DR3 catalog positions from VizieR I/355. The two signed response rows per star in the fixed and adjusted CSVs use angles 0–359 degrees in the order of the objects file. Pilot measurements are in the five-star file. Test measurements are in the ten-star file.

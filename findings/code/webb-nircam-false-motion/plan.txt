@@ -1,0 +1,2 @@
+Using identical detector offsets, detector-centered grid, star selection and 337 common rotations, evaluate every new COSMOS pair with a G <20 Gaia DR3 source within 30 arcsec of both centers by the sufficient midpoint distance cut, one nearest pair per source. Choose fields solely from geometry, catalog and release metadata. Report the seven targets, any failures, the original 5000-peak subset, all successful matches, and the rotation comparison. No COSMOS image has entered the original detector test. No tuning after seeing the points.
+Mon Dec 28 07:25:48 UTC 2026
