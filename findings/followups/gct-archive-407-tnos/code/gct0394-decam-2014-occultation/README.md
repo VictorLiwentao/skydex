@@ -19,7 +19,7 @@ On **14 June 2027 near 10:21 UTC**, GCT0394 could pass in front of **Gaia DR3 40
 
 The **nominal centerline moves by about 700 km** near the center of the event and crosses the South Pacific. Formal orbit errors alone are several times the plausible body diameter. A favorable star and Earth intersection do not establish visibility at a particular observatory. Obtain fresh astrometry and a professional occultation prediction before deploying. Absolute timing and local path precision are limited by the fit, star multiplicity, future Earth orientation, photometric centers, neglected differential light deflection and shared calibration errors. The dashed lines below displace the nominal path by one formal cross-track standard deviation. They do not bound a shadow.
 
-![Conditional shadow center comparison](june.png)
+![Conditional shadow center comparison](../../assets/gct0394-decam-2014-occultation/test.webp)
 
 In 23 fits omitting one night at a time the nominal center still intersects Earth, with closest-approach times shifting from −41 to +30 seconds relative to the augmented solution. An independent numerical integration of the same fitted state with SciPy DOP853 reproduced the nominal timing within 0.01 second. This is a numerical consistency check. It does not measure the observational error. Both the original fit and the longer fit predict an Earth intersection.
 
