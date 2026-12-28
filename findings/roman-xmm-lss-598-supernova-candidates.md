@@ -42,6 +42,9 @@ summary_rows:
   - label: per deg², F087 < 25
     value: "57 ± 3 ± 5"
     dim: "forecast 54, range 44 to 66"
+  - label: changed within four days
+    value: "20 rising, 18 fading"
+    dim: "of 432 measured again on 27 December"
   - label: absent in Hubble or Webb images
     value: "21 of 22"
     dim: "with a clear answer"
@@ -61,7 +64,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/roman-xmm-lss-598-supernova-candidates/candidates.csv
-      label: "All 598 candidates and 76 doubtful ones: positions, magnitudes, colours, 19-hour changes, hosts, names"
+      label: "All 598 candidates and 76 doubtful ones: positions, magnitudes, colours, 19-hour changes, change by 27 December, hosts, names"
     - path: findings/code/roman-xmm-lss-598-supernova-candidates/counts.csv
       label: "Number per square degree against the forecast"
   repo: null
@@ -106,5 +109,9 @@ We subtracted Subaru i and z images, matched to the same sharpness, from Roman F
 
 About half lie within one galaxy radius, against 2 to 4% for shifted positions. Of 76 objects in this field whose Rubin light curves look like supernovae, the search found 59 (78%). Of 22 candidates with a clear answer from older Hubble or Webb images, 21 were absent and the other one was removed; 10 more were probably absent or undecided. The next Roman pass (F129, 24 and 25 December) already covers 116 main candidates bright enough to show there, and 115 are seen again. Seven brighter than magnitude 24.5 rose by more than 7% in both filters within 19 hours, where measurement errors would give 0.4. The 43 likely host galaxies with a secure measured redshift reach 1.45.
 
+**Update, 28 December: third visit.** Roman photographed most of the field again in F146 on 27 December, and 432 of the 598 have a good new measurement. Compared with 23 and 24 December, 20 are clearly rising and 18 clearly fading (by more than 10% and 4 sigma). None of 752 ordinary stars changed that much, and none of the candidates did between the first two visits. The largest rise is a factor of 1.9; the fastest fade is J021759.24-050749.94, down 33%. The table lists the change for each source.
+
 ## Discussion
+The third visit shows fewer changes than our forecast: 38 against about 78, or 67 against about 119 at the 3-sigma level. The shortfall is largest for sources fainter than 24.8 within 0.8 arcsec of a galaxy's centre, where 7 of 123 changed at 3 sigma against 28 expected; farther out or with no galaxy it is 48 of 250 against 70. Nine of those faint inner sources have usable older Hubble or Webb images; six were clearly absent and three probably, so most should be new. But galaxy light under them may hide changes, the forecast may hold too many young supernovae, and some may not be supernovae. A steady source is therefore neither confirmed nor ruled out.
+
 These are candidates: only 18 have a spectrum on record. The forecast was fixed beforehand, but two patches with a faulty Subaru image and the red and variable sources were taken out after a first count came out 1.7 times too high, so the agreement is not a blind test. Without the 1.6-fold correction to the published rate of core-collapse supernovae, the forecast below magnitude 25 would be 46. The cuts lose real ones too, among them the known superluminous supernova SN 2026amnh, and supernovae close to bright galaxy centres are underrepresented; some of the 14 at a galaxy's exact centre may be black holes. Magnitudes are tied to Dark Energy Survey stars, 0.15 mag brighter in F087 than the Roman pipeline's scale. Roman has already begun another pass over the field in a third filter; later passes will show which sources have changed, and spectra of the brightest would settle them.

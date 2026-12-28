@@ -55,7 +55,7 @@ viewer_data:
       - label: "Roman F129"
         points: [[46.5, 1653], [49.8, 1735], [49.9, 1661], [68.0, 2325], [68.5, 2545]]
       - label: "Roman F146"
-        points: [[14.2, 106], [14.6, 100], [29.8, 552], [29.8, 553], [29.9, 536]]
+        points: [[14.2, 106], [14.6, 100], [29.8, 552], [29.8, 553], [29.9, 536], [115.4, 2845], [115.8, 2947], [115.9, 2931]]
       - label: "Rubin i (public alert)"
         points: [[49.6, 3727]]
 reproduce:
@@ -106,10 +106,15 @@ We compared the F146 images of Roman's wide-area survey from 23 and 24 December 
 | 25 Dec 06:50 | Roman F106 | 2,796 ± 59 | 22.78 |
 | 25 Dec 19:59 to 20:34 | Roman F129 | 2,354 ± 50 | 22.97 |
 | 25 Dec 21:55 to 22:06 | Roman F106 | 3,179 ± 53 | 22.64 |
+| 27 Dec 19:23 to 19:57 | Roman F146 | 2,905 ± 23 | 22.74 |
 
 It stays at the same place in all six exposures of 24 December, spread over 97 minutes, and Rubin's position a day later agrees within 0.15 arcsec, so it is not a Solar System object. At redshift 0.17 the absolute magnitude is about −15.2 on 24 December and −16.9 on 25 December. Its colours on 25 December are blue, matching a surface near 20,000 K (16,000 to 30,000 K), and over the next 19 hours it kept rising but more slowly, by about a quarter in F106. Hot, blue early light like this is common when a massive star collapses.
 
+On 27 December it was 5.3 times brighter in F146 than on 24 December, so it is not a brief flash.
+
 ## Discussion
+Update, 28 December: three F146 exposures of 27 December were added.
+
 Update, 26 December: ten newer Roman exposures were added. The first version listed Roman fluxes on the pipeline's own scale, 10 to 15% too low; the magnitudes were right and have not changed.
 
 The type is still unknown, and no spectrum exists that we know of. The temperature compares two telescopes and ignores dust, and the F106 and F129 flux scales are interpolated from our F087 and F146 calibration, good to about 5%. The galaxy's redshift is an estimate from its colours; a compact neighbour 2.4 arcsec away has a measured but not fully secure redshift of 0.178. The faint F146 signal on 23 December may be the first light of the explosion or a clump in the galaxy. A spectrum in the next few days would settle the type and distance.
