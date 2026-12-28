@@ -1,0 +1,62 @@
+# A detector change can mimic a distant moving object in Webb images
+
+**Instrumental study, 28 December 2026.**
+
+A point-like feature near bright stars appears at different offsets on the B4 and B2 short-wave detectors of JWST’s NIRCam. Switching detectors can make it look as if an object has crossed the field. The sign of the change follows the detector even when the visit order reverses.
+
+
+
+## What was measured
+
+A blind search of six paired fields (144 public JWST exposures from GO 7814) tested 21,023 motion hypotheses per direction in a nominal search from 80 to 900 au. The broader screen returned seven forward and five reverse flags. These are overlapping fits, not distinct objects. Three forward tracks passed the stricter cuts, with one in reverse. The forward flags cluster at three locations near bright stars in two detector pairs. The strongest broader signal changed by nearly ten pixels between visits 9.15 hours apart. Its fitted within-visit horizontal slopes were +0.015 and −0.075 pixel/hour. A uniform track would require around +1.1 pixel/hour. Similar apparent shifts occurred in a second field just 1.95 hours apart. This prompted an instrumental test. The blink shows a real discovery-field example from GO 7814 visits 001 and 002, averaging 12 registered exposures per visit. Bars indicate the two residual peaks. The frames include the bright star. The filtered statistic below uses just one dither per detector.
+
+We used the middle dither in F162M (F150W2 + F162M) and compared star-centered 77 × 77 pixel cutouts. From the original examples we estimated an empirical offset on B4 from each bright star in its local pixel axes. In zero-based pixels, with x and y the stellar position on B4, we used
+
+```
+p = (8.15 + 0.005 (x - 1000), -21.45 + 0.005 (y - 650))
+q = p + (9.55, 0.65)
+```
+
+The predicted displacement of 9.57 pixels corresponds to about 0.30 arcsec. We put both images on a common grid oriented like B4. Each exposure is divided by its robust field noise estimate. We subtract the B2 cutout from B4, then subtract Gaussian smooths with widths of 1.35 and 3.6 pixels to suppress diffuse structure. We want an excess on B4 at p and an excess on B2 at q. A success means **both signs** are correct at fixed positions. The aggregate test uses the median of the weaker of the two responses. This is a contrast statistic, not a Gaussian significance. For comparison we rotate the predicted pair by a common angle from 12° through 348°, in one-degree steps. Rotations are correlated, as are the stellar images around each point spread function.
+
+| Sample | Stars with both signs | Median weaker response | Largest rotated median |
+|---|---:|---:|---:|
+| GO 7814, two training pairs, bright | 4/4 | 1.74 | 0.25 |
+| GO 7814, other pairs, all selected stars | 24/31 | 0.26 | −0.02 |
+| GO 7814, other pairs, bright | 13/13 | 4.08 | 0.09 |
+| PRIMER GO 1837 F150W, all paired bright stars | 16/16 | 3.61 | 0.05 |
+| PRIMER, excluding stars in the training pairs | 12/12 | 3.90 | 0.17 |
+
+The GO 7814 check screened 22 other B4/B2 overlaps, including 16 with at least one selected star. The 13 bright stars occupy nine pairs. Five have B2 first. Visit spacings span 1.77–50.41 hours. We selected stellar peaks above 500 times a robust image scatter estimate on both chips, then reported a bright subset above 5,000 on both. Additional morphology and edge cuts are in `ghost.py`. These ratios are selection thresholds in calibrated pixel values. Saturation, diffraction spikes, detector systematics and spatially varying structure can all affect them. The sample is enriched in bright sources.
+
+PRIMER reobserved the same area with another program, filter and dates. Of 17 bright stars from both GO 7814 samples, 16 had paired coverage. For each star and detector we selected the exposure closest to the detector center, recovering 29 unique F150W frames. The valid pairs include seven taken in reverse order. One pair is separated by 375 days. The programs share stars and instrument. The same stars must not be counted twice as independent discoveries. The GO 7814 comparisons are held out from the offset fit, although some overlapping visits were used for the original blind screen. The independent program offers the stronger check.
+
+## Practical implication
+
+Before interpreting a two-visit motion fit next to a bright source, check each visit separately and compare star-relative positions on the actual detectors. This empirical rule is a diagnostic for comparable B4/B2 geometry. It should not be used to veto every position in these regions without a source-specific check. A static sky combined with detector-dependent point spread functions or an optical ghost could produce the pattern. The physical mechanism has not been isolated. No new Solar System body is claimed. A separate single-visit search did not yield a verified distant object.
+
+STScI documents [NIRCam scattered light](https://jwst-docs.stsci.edu/known-issues/nircam-known-issues/nircam-scattered-light-artifacts) and [field dependence of NIRCam point spread functions](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-performance/nircam-point-spread-functions). We checked both references and queried Crossref. OpenAlex was rate-limited. We have not established priority for this particular offset model. Source images are public STScI MAST NIRCam calibrated products, GO 7814 and PRIMER GO 1837, NASA/ESA/CSA.
+
+## Reproduction
+
+Use Python 3.12 with NumPy, pandas, SciPy, Astropy, requests, matplotlib and Pillow. Run from this folder. The released response tables give both signed contrasts at every rotation for each star. These reproduce the aggregate results without a network connection.
+
+```sh
+python replay.py
+```
+
+For the slower source-level check, retrieve about 1.26 GB of FITS prefixes and rerun the matched-star test. The cached astrometry and image selection tables contain all 44 GO 7814 and 29 PRIMER observation IDs. Use a fresh copy to avoid overwriting results.
+
+```sh
+python download.py
+python ghost.py train
+python ghost.py hold
+python checkghost.py train
+python checkghost.py hold
+python replicate.py
+python replay.py --pixels
+```
+
+The download script checks the SHA-256 digest of the first 17,280,000 bytes of each public calibrated file. This range contains the SCI plane. It does not cover the complete data-quality arrays. Reprocessing can change the bytes. The discovery-stage summaries, bright-screen flags, time series for two examples, original freeze notes and the observation manifest are provided for context. The reproducible claim is the subsequent detector test. A complete rerun of the initial blind search is outside this package. The image pair in the diagnostic plot is the same star in both programs. Red indicates excess on B4, blue on B2.
+
+The released responses use the full precision of the reconstructed cutouts. A separate check using float32 cutouts changed neither sign at any tested position. MINERVA is GO 7814 (PI Adam Muzzin) and PRIMER is GO 1837 (PI James S. Dunlop). The animations are display products. Use the tabulated tests and the detector selection code for measurements.

@@ -1,0 +1,5 @@
+Mon Dec 28 02:16:43 UTC 2026
+5b18a94649b9a64fa1284a9db69624093f5fc4a8857ff94201be5f66785a9fe1  ghost.py
+42116cb296562fc6cfdf12312c14f67283dd6a2a21b0a6493b81957f3fe90fed  checkghost.py
+ea4096d3aefb8a400441c3f229cc46bf3b9c3549ba56f4b33ff4d8a0c8087c82  paired-b.csv
+Set geometry learned from fields 001/002 and 025/026. Use median of weaker of two signed responses across all remaining matched bright sources on middle F162M dither in B4 and B2 visits with >25% nominal overlap, compare against shared rotations from 12 to 348 degrees. Report peaks >500 and >5000 field rms on both detectors, counts, signs and dependency if star repeats. Exclude original two discovery pairs.

@@ -1,0 +1,2 @@
+Fresh blind tracking search on public GO 7814 pointings. Prioritize high overlap and useful time separations. Use unchanged paircampaign.py, projected parallax + physically allowed velocity grid at 80 to 900 au, opposite motion control, require independent same-position detector tests against static residuals and off-date confusion. Each pair also processed as an independent single-visit detection screen for faster motion. Do not interpret threshold crossings as significant before additional testing.
+Mon Dec 28 01:55:14 UTC 2026
