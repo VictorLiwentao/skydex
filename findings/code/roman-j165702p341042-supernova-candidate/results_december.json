@@ -1,0 +1,94 @@
+{
+ "f087": {
+  "2026-10-15": {
+   "exposures": 7,
+   "flux_njy": 355,
+   "error": 136,
+   "ratio_to_29_october": 0.39,
+   "comparison_sources": 37,
+   "comparison_median_ratio": 1.01,
+   "comparison_scatter": 0.032,
+   "comparison_smallest": 0.84,
+   "comparison_largest": 1.41
+  },
+  "2026-10-29": {
+   "exposures": 8,
+   "flux_njy": 918,
+   "error": 118,
+   "ratio_to_29_october": 1.0,
+   "comparison_sources": 42,
+   "comparison_median_ratio": 1.0,
+   "comparison_scatter": 0.0,
+   "comparison_smallest": 1.0,
+   "comparison_largest": 1.0
+  },
+  "2026-10-31": {
+   "exposures": 8,
+   "flux_njy": 917,
+   "error": 102,
+   "ratio_to_29_october": 1.0,
+   "comparison_sources": 37,
+   "comparison_median_ratio": 1.009,
+   "comparison_scatter": 0.053,
+   "comparison_smallest": -0.33,
+   "comparison_largest": 1.25
+  },
+  "2026-12-14": {
+   "exposures": 4,
+   "flux_njy": 290,
+   "error": 157,
+   "ratio_to_29_october": 0.32,
+   "comparison_sources": 21,
+   "comparison_median_ratio": 0.934,
+   "comparison_scatter": 0.041,
+   "comparison_smallest": 0.78,
+   "comparison_largest": 1.67
+  }
+ },
+ "f146": {
+  "2026-10-15": {
+   "exposures": 6,
+   "flux_njy": 150,
+   "error": 72,
+   "ratio_to_29_october": 0.26,
+   "comparison_sources": 79,
+   "comparison_median_ratio": 0.973,
+   "comparison_scatter": 0.048,
+   "comparison_smallest": 0.84,
+   "comparison_largest": 1.27
+  },
+  "2026-10-29": {
+   "exposures": 8,
+   "flux_njy": 587,
+   "error": 59,
+   "ratio_to_29_october": 1.0,
+   "comparison_sources": 88,
+   "comparison_median_ratio": 1.0,
+   "comparison_scatter": 0.0,
+   "comparison_smallest": 1.0,
+   "comparison_largest": 1.0
+  },
+  "2026-10-31": {
+   "exposures": 8,
+   "flux_njy": 680,
+   "error": 60,
+   "ratio_to_29_october": 1.16,
+   "comparison_sources": 78,
+   "comparison_median_ratio": 0.995,
+   "comparison_scatter": 0.032,
+   "comparison_smallest": 0.72,
+   "comparison_largest": 1.21
+  },
+  "2026-12-14": {
+   "exposures": 4,
+   "flux_njy": 304,
+   "error": 78,
+   "ratio_to_29_october": 0.52,
+   "comparison_sources": 44,
+   "comparison_median_ratio": 0.938,
+   "comparison_scatter": 0.029,
+   "comparison_smallest": 0.6,
+   "comparison_largest": 1.1
+  }
+ }
+}
