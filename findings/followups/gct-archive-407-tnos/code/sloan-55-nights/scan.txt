@@ -1,0 +1,40 @@
+candidate records category_catalogue
+itf             364
+other_search    125
+unmatched       398
+dtype: int64
+built orbits (887, 4510, 3)
+built tree
+block 0 50000 7
+block 30 1550000 542
+block 60 3050000 5953
+block 90 4550000 6440
+block 120 6050000 6842
+block 150 7550000 7281
+total, excluded, malformed, evaluated 8928544 56144 93364 8779036
+class1
+itf             342
+other_search     42
+unmatched        21
+Name: name, dtype: int64
+   line   label site       mjd      ra     dec    name  initial  elapsed       class1    H level     fmg   ok   sep   east  north
+8273224 S030929  W84 56601.045  16.333  -0.504 HSC0030    0.097  704.365 other_search 8.22    L2 FMG1282 True 0.010 -0.001  0.010
+2731470 H425494  T09 57482.419 184.888   0.334 HSC0770    0.124    1.978    unmatched 8.35   NaN     NaN True 0.039  0.039  0.001
+8093512 q983618  T09 58012.520  57.564  -4.368 NSC0528    1.821   55.704 other_search 7.08   NaN     NaN True 0.046 -0.027  0.038
+1851559  D29949  W84 56540.069 331.374   0.897 NSC0575    0.364    6.145 other_search 6.87   NaN     NaN True 0.053  0.045 -0.027
+2873444 H476092  T09 57544.326 185.243   1.028 HSC0591    1.467    1.048 other_search 8.04   NaN     NaN True 0.056  0.032  0.046
+2573715 H365334  T09 58544.444 175.682   4.101 HSC0617    0.340    1.905    unmatched 6.92   NaN     NaN True 0.063  0.045  0.045
+1973688 g0567c4  W84 57835.230 174.365   1.836 HSC0788    0.243  378.664    unmatched 7.50    L1 FMG1148 True 0.076  0.076  0.006
+8272157 S021461  W84 56420.247 218.832 -21.655 NSC0670    0.310  355.963 other_search 7.27   NaN     NaN True 0.080 -0.037 -0.071
+8610935  W01802  O18 60258.782  44.083  20.211 NSC0170    0.038 1823.576 other_search 5.96    L2 FMG1003 True 0.081  0.071  0.040
+2351267 H291801  T09 57844.490 202.274  -1.125 NSC0466    0.348    2.201 other_search 7.29   NaN     NaN True 0.110 -0.085  0.069
+2255760 H260163  T09 58494.663 161.555   0.136 HSC0202    0.841    3.015 other_search 7.46    L2 FMG1316 True 0.111 -0.097  0.054
+2054963 H001349  568 57048.307 128.552  16.888 NSC0251    0.074  353.923 other_search 7.08   NaN     NaN True 0.112 -0.083  0.075
+2747784 H431374  T09 57103.403 139.947   1.890 HSC0398    1.227  326.938 other_search 7.30   NaN     NaN True 0.120 -0.081 -0.089
+3724248  LA2749  G37 58107.212  35.222  15.378 NSC0140    0.461   55.962 other_search 7.59   NaN     NaN True 0.123  0.123 -0.012
+2962376 H504513  T09 57581.494 345.723  -0.111 HSC1278    0.858    2.970    unmatched 7.36    L1 FMG1231 True 0.125  0.021  0.123
+8273310 S031798  W84 56601.248  35.273   4.159 NSC0193    0.119  329.055 other_search 7.15   NaN     NaN True 0.129  0.095  0.087
+2469830 H330593  T09 57482.396 185.831   0.777 HSC0753    0.150    1.951 other_search 8.25   NaN     NaN True 0.135  0.090  0.100
+2962336 H504502  T09 57745.469 150.757   3.618 HSC0320    1.938   10.074    unmatched 8.51    L1 FMG1075 True 0.135  0.124  0.054
+2967358 h522621  W84 58250.014 178.700   2.886 HSC0716    1.219   54.444    unmatched 7.70    L1 FMG1133 True 0.141 -0.140  0.023
+2367778 H297450  T09 58553.646 202.765   0.972 HSC0260    0.402   18.891 other_search 8.05   NaN     NaN True 0.153 -0.027 -0.150

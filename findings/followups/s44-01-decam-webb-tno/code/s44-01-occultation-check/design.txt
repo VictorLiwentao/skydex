@@ -1,0 +1,2 @@
+2027-28 S44-01 Earth intersections. Screen G<15.5 Gaia DR3 stars with parallax, proper motion and RUWE<1.4, elongation >45, nominal shadow on Earth. Compare the ground-only fit with the fit including Webb, vary weights, leave-one-night-out, and include star uncertainties before trusting a site.
+Mon Dec 28 13:25:57 UTC 2026
