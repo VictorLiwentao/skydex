@@ -1,0 +1,5 @@
+name,url,date,bytes,rows,sha256
+field11,https://gea.esac.esa.int/tap-server/tap/async,2026-12-29 13:38:38,25306507,65552,1fab8f887789885ef2655a22f84648743a9e854bfe480e6073acae2def0d2382
+chandrarefs,https://gea.esac.esa.int/tap-server/tap/async,2026-12-29 14:00:04,156181,431,edd339a59d2973b8a083edf5c7dcb22bdd5c895671abfd0b19c7fd12523b9164
+jdr3,https://gea.esac.esa.int/tap-server/tap/async,2026-12-29 14:21:05,1375,9,7555f898b7fc6be3b97e5d0c18faa0cf4bf602815cb23a06b25722c0375e4275
+g292thin,https://gea.esac.esa.int/tap-server/tap/async,2026-12-29 14:21:14,3291847,9042,6f29fe2f941b5cd90ea013cfb640b2c24b2c34a9a92b2e73f9f1efb01be01647
