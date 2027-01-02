@@ -13,7 +13,7 @@ uat:
 - Stellar rotation
 moving: false
 hunt: atypical-chemical-abundances
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: '2026-12-29'
 viewer: figure
 images:
@@ -80,8 +80,8 @@ reproduce:
   data_inputs: "Gaia DR4 averaged fine spectra (RVS), 250,022,156 stars; TESS full pictures every 200 seconds, sectors 56 to 105, and 2-minute light curves, public at MAST"
 credit:
   observed_by: "ESA/Gaia/DPAC (spectra); NASA/MIT TESS (brightness)"
-  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic). Searching Gaia DR4 for the pattern of Przybylski's Star, and looking for a fast beat in such stars with TESS, were done first by Owen Colegrove (@emrgnt-cmplxty); @SinatrasC published nine such spectra the same day. Misha Sychoff (@misha-sychoff) found 9 of these pulsating stars independently and reported them first"
+  measured_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic). Searching Gaia DR4 for the pattern of Przybylski's Star, and looking for a fast beat in such stars with TESS, were done first by Owen Colegrove (@emrgnt-cmplxty); @SinatrasC published nine such spectra the same day. Misha Sychoff (@misha-sychoff) found 9 of these pulsating stars independently and reported them first"
 data:
   survey: Gaia, TESS
   release: "Gaia DR4 (December 2026); TESS sectors 56 to 105"

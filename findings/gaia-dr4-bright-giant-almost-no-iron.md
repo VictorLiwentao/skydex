@@ -13,7 +13,7 @@ uat:
 - Red giant stars
 moving: false
 hunt: atypical-chemical-abundances
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: '2026-12-29'
 viewer: figure
 images:
@@ -65,8 +65,8 @@ reproduce:
   data_inputs: "Gaia DR4 averaged fine spectra (RVS), 250,022,156 stars, and Gaia DR4 low-resolution spectra; ESO Science Archive, UVES spectra"
 credit:
   observed_by: "ESA/Gaia/DPAC; ESO VLT/UVES (comparison stars; programmes 109.237M, 112.25XW, 113.26N7 and 114.27D3)"
-  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
+  measured_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
 data:
   survey: Gaia
   release: "Gaia DR4 (December 2026)"

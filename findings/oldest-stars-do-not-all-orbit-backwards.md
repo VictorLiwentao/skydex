@@ -13,7 +13,7 @@ uat:
 - Chemical abundances
 moving: false
 hunt: atypical-chemical-abundances
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: '2026-12-29'
 viewer: figure
 images:
@@ -64,8 +64,8 @@ reproduce:
   data_inputs: "Gaia DR4 (DR3 for 16 faint stars), public; ESO Science Archive, UVES spectra of programmes 109.237M, 113.26N7 and 114.27D3, public"
 credit:
   observed_by: "ESA/Gaia/DPAC (positions, motions, velocities); ESO VLT/UVES, programmes 109.237M (PI Da Costa), 113.26N7 and 114.27D3 (PI Nordlander) (spectra)"
-  measured_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic). The list of 63 stars is from Andales and others 2024 and the papers they cite; eight more are from Hughes and others 2026. The six new stars were first picked out and observed by the teams of the ESO programmes above"
+  measured_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with Claude Opus 5.6 (Anthropic). The list of 63 stars is from Andales and others 2024 and the papers they cite; eight more are from Hughes and others 2026. The six new stars were first picked out and observed by the teams of the ESO programmes above"
 data:
   survey: Gaia, ESO
   release: "Gaia DR4 (December 2026); ESO Science Archive"
