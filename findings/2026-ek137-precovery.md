@@ -1,8 +1,8 @@
 ---
 id: 2026-ek137-precovery
 name: Archival images may trace the trans-Neptunian object 2026 EK137 back to 2010
-short_description: Seven earlier positions could extend the 37-day observation arc to 11 years. Fainter images reach back further.
-claim: Seven candidate DECam precoveries extend the 36.71-day Rubin observation arc of 2026 EK137 to 11.00 years if accepted. Pan-STARRS1 images on 19 nights show light along the predicted path back to February 2010, giving a possible 16.17 years of imaging coverage.
+short_description: Five DECam positions beyond Cerati’s pair support an 11-year arc. Fainter Pan-STARRS1 images reach back to 2010.
+claim: Seven candidate DECam precoveries, including two previously reported by Cerati, extend the 36.71-day Rubin observation arc of 2026 EK137 to 11.00 years if accepted. Pan-STARRS1 images on 19 nights show light along the predicted path back to February 2010, giving a possible 16.17 years of imaging coverage.
 claim_type: precovery
 kind: trans-neptunian-object
 uat:
@@ -49,7 +49,7 @@ data:
   release: MPC OBS80 and MPCORB, JPL SBDB and DE440s, NOIRLab archive, PS1 DR2 warps, Legacy DR10, public IRSA PTF and ZTF images.
   usage_rules: Public archive products. The files contain measurements, identifiers, analysis code and processed figures. Archive links and checksums are in the README and tables.
 known_check:
-  date: '2026-12-26'
+  date: '2026-12-29'
   sources:
   - MPC observations
   - MPCORB
@@ -62,7 +62,8 @@ known_check:
   - arXiv
   - OpenAlex
   - Zenodo
-  result: 2026 EK137 is a designated Rubin discovery. MPC and JPL list ten observations. We found no previous Skydex entry for this designation. The nearest other nominal orbit in the distant-object screen was 33.46 arcseconds from a DECam position. The Skydex proximity flag concerns a variable star 102.73 arcminutes away. At the displayed epoch the nearest geocentric SkyBoT hit is 2005 SP201 at 54.6 arcseconds. The nearest NED match is a star 14.3 arcseconds away. None follows this track. SIMBAD, some Gaia services and several SkyBoT queries failed. Priority for the archival identifications remains open.
+  - Cerati 2611.38833 and published exposure list
+  result: 2026 EK137 is a designated Rubin discovery. MPC and JPL list ten observations. Cerati reported the two February 2018 positions as probable precoveries. Both appear in our seven DECam measurements. The nearest other nominal orbit in the distant-object screen was 33.46 arcseconds from a DECam position. The Skydex proximity flag concerns a variable star 102.73 arcminutes away. At the displayed epoch the nearest geocentric SkyBoT hit is 2005 SP201 at 54.6 arcseconds. The nearest NED match is a star 14.3 arcseconds away. None follows this track. SIMBAD, some Gaia services and several SkyBoT queries failed. Priority for the archival identifications remains open.
 reported_to: not yet
 reproduce:
   command: python3 -B findings/code/2026-ek137-precovery/replay.py
@@ -272,6 +273,8 @@ Rubin Observatory recorded 2026 EK137, a small body beyond Neptune, for just 37 
 
 The [Minor Planet Center](https://minorplanetcenter.net/) lists ten Rubin positions from March and April 2026. Over such a short arc, several orbits can explain the motion. Earlier positions could tell us whether EK137 makes three trips around the Sun in roughly the time Neptune makes eight.
 
+Gioele Cerati’s [preprint](https://arxiv.org/abs/2611.38833) and [Skydex catalog](https://skydex.org/rubin-discoveries-decam-precoveries) list two probable DECam positions for EK137 on 18 and 19 February 2018. We measured those same images. Five other DECam positions, including the one in April 2015, and the Pan-STARRS1 tests are additional evidence. Only the DECam and Rubin positions enter the orbit fit.
+
 ## Methods
 
 We used three exploratory DECam detections from December 2018 and December 2023 together with Rubin to predict positions in other exposures. We measured all 23 DECam images against Gaia and repeated the search along 432 displaced paths. We then predicted the earlier Pan-STARRS1 images using only observations from 2018 onward. We measured the light at each prediction and at nearby offsets, weighting nights equally.
@@ -287,3 +290,7 @@ After masking persistent sources, all 19 Pan-STARRS1 nights showed positive sign
 The joint fit places the barycentric semimajor axis at 57.79 au and perihelion at 41.52 au. In 43 simulations the angle testing Neptune’s 8:3 resonance stayed bounded over a million years. This suggests a resonance if the positions hold up.
 
 Pan-STARRS1 supplied no positions to that fit. A stricter mask removes both early February images, and nearby comparisons share noise. The Palomar Transient Factory test failed our criteria for a 2009 extension. The [catalog orbit](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20EK137) remains unchanged. These measurements leave the object’s size uncertain.
+
+## Corrections
+
+**29 December 2026.** Credited Gioele Cerati’s earlier February 2018 pair. The seven DECam positions include five other exposures. The photometric tests and orbit fit are unchanged.
