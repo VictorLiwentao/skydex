@@ -1,0 +1,45 @@
+# Archive acknowledgments
+
+## Digitized Sky Survey
+
+[MAST mission credits](https://archive.stsci.edu/publishing/mission-acknowledgements) and [DSS usage terms](https://archive.stsci.edu/dss/copyright.html). The POSS-I material is credited to AURA, © 1984–2004, and the POSS-II scans to Caltech, © 1993–2003. The archive licenses the images under CC BY-NC-SA 4.0. This report shares measured displacements and retrieval code. The public display cutouts are from ZTF only.
+
+The Digitized Sky Survey was produced at the Space Telescope Science Institute under U.S. Government grant NAG W–2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions.
+
+The National Geographic Society – Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society.
+
+The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, NASA, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory.
+
+## Zwicky Transient Facility
+
+[IRSA ZTF documentation](https://irsa.ipac.caltech.edu/Missions/ztf.html). The 2018 images use ZTF-I observations. The 2026 images use ZTF-III public survey time. Under the [ZTF-III release policy](https://www.ztf.caltech.edu/ztf-public-releases.html) images become available on a 60-day rolling window. The requested images have PROGRMID 1 and were available via anonymous IBE downloads. The display uses reprojected, stretched and color-mapped ZTF data.
+
+ZTF-I, from the ZTF Explanatory Supplement §1.1
+
+Based on observations obtained with the Samuel Oschin 48-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grant No. AST-1440341 and a collaboration including Caltech, IPAC, the Weizmann Institute for Science, the Oskar Klein Center at Stockholm University, the University of Maryland, the University of Washington, Deutsches Elektronen-Synchrotron and Humboldt University, Los Alamos National Laboratories, the TANGO Consortium of Taiwan, the University of Wisconsin at Milwaukee, and Lawrence Berkeley National Laboratories. Operations are conducted by COO, IPAC, and UW.
+
+Current IRSA mission acknowledgment
+
+Supported by the National Science Foundation and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, the University of California at Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.
+
+This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology.
+
+References include [Bellm et al. 2019](https://doi.org/10.1088/1538-3873/aaecbe) and [Masci et al. 2019](https://doi.org/10.1088/1538-3873/aae8ac).
+
+## Gaia
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. See [Gaia Collaboration et al. (2016), The Gaia mission](https://doi.org/10.1051/0004-6361/201629272), [Gaia Collaboration et al. (2026), Gaia Data Release 4, content and properties](https://gea.esac.esa.int/archive/documentation/GDR4/bib.html#bib14), and [Fabricius (2026), Gaia DR4 catalogue validation](https://gea.esac.esa.int/archive/documentation/GDR4/bib.html#bib18a).
+
+## Filter curves
+
+This research has made use of the SVO Filter Profile Service "Carlos Rodrigo", funded by MCIN/AEI/10.13039/501100011033/ through grant PID2023-146210NB-I00.
+
+The Palomar/POSS.Red and Palomar/ZTF.r profiles come from the [SVO Filter Profile Service](https://svo2.cab.inta-csic.es/theory/fps/). See [Rodrigo et al. 2024, A&A 689 A93](https://ui.adsabs.harvard.edu/abs/2024A%26A...689A..93R/abstract).
+
+See also [Rodrigo, Solano & Bayo 2012](https://ui.adsabs.harvard.edu/abs/2012ivoa.rept.1015R/abstract) and [Rodrigo & Solano 2020](https://ui.adsabs.harvard.edu/abs/2020sea..confE.182R/abstract).
+
+## Pan-STARRS1 and CDS
+
+The g and r comparison uses CDS/P/PanSTARRS/DR1 HiPS maps created by T. Boch at CDS, CNRS/Université de Strasbourg. The cutouts were generated by the [CDS HiPS2FITS service](https://alasky.cds.unistra.fr/hips-image-services/hips2fits). Only the measurements and retrieval links are included. See [Chambers et al. 2016](https://arxiv.org/abs/1612.05560) and [Flewelling et al. 2016](https://arxiv.org/abs/1612.05243).
+
+The Pan-STARRS1 Surveys (PS1) and the PS1 public science archive have been made possible through contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project Office, the Max-Planck Society and its participating institutes, the Max Planck Institute for Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The Johns Hopkins University, Durham University, the University of Edinburgh, the Queen's University Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global Telescope Network Incorporated, the National Central University of Taiwan, the Space Telescope Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G issued through the Planetary Science Division of the NASA Science Mission Directorate, the National Science Foundation Grant No. AST–1238877, the University of Maryland, Eotvos Lorand University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore Foundation.
