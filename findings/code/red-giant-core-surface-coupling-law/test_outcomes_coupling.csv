@@ -1,0 +1,6 @@
+test,sample,rule fixed in advance,result,outcome
+T1,"515 stars with odd catalogue number, Li et al. 2024","|median| < 1%, scatter < 4.2%, below every rival without period spacing and metal together","median -0.05%, scatter 3.51%; best such rival 3.72% (4 constants), gain not significant; published line refitted 8.52%",pass
+T2,"199 stars measured by Kuszlewicz et al. 2023, none used in the search","|median| < 5%, scatter below the line in period spacing, free fit within 0.05 of the metal slope and 0.3 of the power","median +3.38%, scatter 9.29% against 13.46%; metal slope -0.125 +- 0.011, power 1.31 +- 0.23",pass
+T3,"6 stars with [M/H] below -1.2, Kuszlewicz et al. 2023","median size of error < 10%","7.9%; the two poorest in metal miss by +19% and -19%; not blind for these two",pass
+T4,"229 larger giants, Mosser et al. 2017","|median| < 7%, metal slope negative at 3 sigma","median -1.95%, slope -0.205 +- 0.059",pass
+T5,"law with a mass term, T1 stars","|mass exponent| < 0.2","-0.140 +- 0.015: small but clearly not zero",pass

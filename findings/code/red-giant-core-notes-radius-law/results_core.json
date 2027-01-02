@@ -1,0 +1,568 @@
+{
+ "constants": {
+  "a + b/R": {
+   "refit": [
+    49.0682,
+    162.3558
+   ],
+   "frozen": [
+    49.0682,
+    162.3558
+   ],
+   "error": [
+    0.2541,
+    1.3195
+   ]
+  },
+  "a + b/R + c z": {
+   "refit": [
+    49.0216,
+    163.4755,
+    1.7681
+   ],
+   "frozen": [
+    49.0216,
+    163.4755,
+    1.7681
+   ],
+   "error": [
+    0.2175,
+    1.1719,
+    0.1491
+   ]
+  },
+  "A R^b": {
+   "refit": [
+    76.2262,
+    -0.3804
+   ],
+   "frozen": [
+    76.2262,
+    -0.3804
+   ]
+  },
+  "A Dnu^b": {
+   "refit": [
+    76.7039,
+    0.2659
+   ],
+   "frozen": [
+    76.7039,
+    0.2659
+   ]
+  },
+  "cubic in Dnu": {
+   "refit": [
+    80.2739,
+    1.6985,
+    -0.0273,
+    0.0096
+   ],
+   "frozen": [
+    80.2739,
+    1.6985,
+    -0.0273,
+    0.0096
+   ]
+  },
+  "A Dnu^b M^c": {
+   "refit": [
+    77.8104,
+    0.2543,
+    -0.099
+   ],
+   "frozen": [
+    77.8104,
+    0.2543,
+    -0.099
+   ]
+  },
+  "A Dnu^b M^c exp(d z)": {
+   "refit": [
+    78.2188,
+    0.2538,
+    -0.1207,
+    0.0197
+   ],
+   "frozen": [
+    78.2188,
+    0.2538,
+    -0.1207,
+    0.0197
+   ]
+  },
+  "A g^b": {
+   "refit": [
+    74.2942,
+    0.2034
+   ],
+   "frozen": [
+    74.2942,
+    0.2034
+   ]
+  },
+  "A L^b": {
+   "refit": [
+    73.8574,
+    -0.1912
+   ],
+   "frozen": [
+    73.8574,
+    -0.1912
+   ]
+  },
+  "A R^b M^c": {
+   "refit": [
+    75.8185,
+    -0.3859,
+    0.0313
+   ],
+   "frozen": [
+    75.8185,
+    -0.3859,
+    0.0313
+   ],
+   "error": [
+    0.0881,
+    0.0036,
+    0.0066
+   ]
+  }
+ },
+ "search half": {
+  "a + b/R": {
+   "n": 495,
+   "outliers": 15,
+   "median": -0.0,
+   "scatter": 0.85,
+   "rms": 1.09
+  },
+  "a + b/R + c z": {
+   "n": 495,
+   "outliers": 13,
+   "median": 0.04,
+   "scatter": 0.75,
+   "rms": 0.97
+  },
+  "A R^b": {
+   "n": 495,
+   "outliers": 15,
+   "median": -0.0,
+   "scatter": 0.89,
+   "rms": 1.13
+  },
+  "A Dnu^b": {
+   "n": 495,
+   "outliers": 12,
+   "median": -0.08,
+   "scatter": 1.45,
+   "rms": 1.49
+  },
+  "cubic in Dnu": {
+   "n": 495,
+   "outliers": 12,
+   "median": -0.01,
+   "scatter": 1.4,
+   "rms": 1.44
+  },
+  "A Dnu^b M^c": {
+   "n": 495,
+   "outliers": 14,
+   "median": -0.02,
+   "scatter": 0.94,
+   "rms": 1.06
+  },
+  "A Dnu^b M^c exp(d z)": {
+   "n": 495,
+   "outliers": 13,
+   "median": 0.05,
+   "scatter": 0.76,
+   "rms": 1.0
+  },
+  "A g^b": {
+   "n": 495,
+   "outliers": 24,
+   "median": -0.58,
+   "scatter": 2.19,
+   "rms": 2.01
+  },
+  "A L^b": {
+   "n": 495,
+   "outliers": 28,
+   "median": 0.3,
+   "scatter": 1.66,
+   "rms": 1.74
+  },
+  "A R^b M^c": {
+   "n": 495,
+   "outliers": 14,
+   "median": -0.01,
+   "scatter": 0.95,
+   "rms": 1.07
+  }
+ },
+ "T1 other half": {
+  "a + b/R": {
+   "n": 515,
+   "outliers": 15,
+   "median": -0.03,
+   "scatter": 0.96,
+   "rms": 1.11
+  },
+  "a + b/R + c z": {
+   "n": 515,
+   "outliers": 15,
+   "median": 0.01,
+   "scatter": 0.76,
+   "rms": 0.94
+  },
+  "A R^b": {
+   "n": 515,
+   "outliers": 16,
+   "median": -0.02,
+   "scatter": 0.97,
+   "rms": 1.08
+  },
+  "A Dnu^b": {
+   "n": 515,
+   "outliers": 11,
+   "median": -0.14,
+   "scatter": 1.45,
+   "rms": 1.56
+  },
+  "cubic in Dnu": {
+   "n": 515,
+   "outliers": 11,
+   "median": -0.07,
+   "scatter": 1.49,
+   "rms": 1.53
+  },
+  "A Dnu^b M^c": {
+   "n": 515,
+   "outliers": 14,
+   "median": -0.04,
+   "scatter": 0.92,
+   "rms": 1.06
+  },
+  "A Dnu^b M^c exp(d z)": {
+   "n": 515,
+   "outliers": 15,
+   "median": -0.0,
+   "scatter": 0.74,
+   "rms": 0.93
+  },
+  "A g^b": {
+   "n": 515,
+   "outliers": 28,
+   "median": -0.77,
+   "scatter": 2.28,
+   "rms": 2.03
+  },
+  "A L^b": {
+   "n": 515,
+   "outliers": 24,
+   "median": 0.43,
+   "scatter": 1.86,
+   "rms": 1.71
+  },
+  "A R^b M^c": {
+   "n": 515,
+   "outliers": 15,
+   "median": -0.04,
+   "scatter": 0.92,
+   "rms": 1.03
+  }
+ },
+ "T2 other half, Gaia radii": {
+  "a + b/R": {
+   "n": 428,
+   "outliers": 14,
+   "median": 0.06,
+   "scatter": 1.25,
+   "rms": 1.36
+  },
+  "a + b/R + c z": {
+   "n": 428,
+   "outliers": 12,
+   "median": 0.08,
+   "scatter": 1.07,
+   "rms": 1.28
+  },
+  "A R^b": {
+   "n": 428,
+   "outliers": 15,
+   "median": 0.07,
+   "scatter": 1.25,
+   "rms": 1.36
+  },
+  "A Dnu^b": {
+   "n": 428,
+   "outliers": 9,
+   "median": -0.13,
+   "scatter": 1.44,
+   "rms": 1.57
+  },
+  "cubic in Dnu": {
+   "n": 428,
+   "outliers": 9,
+   "median": -0.06,
+   "scatter": 1.44,
+   "rms": 1.53
+  },
+  "A Dnu^b M^c": {
+   "n": 428,
+   "outliers": 12,
+   "median": -0.09,
+   "scatter": 0.88,
+   "rms": 1.01
+  },
+  "A Dnu^b M^c exp(d z)": {
+   "n": 428,
+   "outliers": 12,
+   "median": -0.05,
+   "scatter": 0.75,
+   "rms": 0.88
+  },
+  "A g^b": {
+   "n": 428,
+   "outliers": 28,
+   "median": -0.67,
+   "scatter": 2.55,
+   "rms": 2.22
+  },
+  "A L^b": {
+   "n": 428,
+   "outliers": 22,
+   "median": 0.58,
+   "scatter": 1.92,
+   "rms": 1.8
+  },
+  "A R^b M^c": {
+   "n": 428,
+   "outliers": 12,
+   "median": 0.1,
+   "scatter": 1.27,
+   "rms": 1.42
+  }
+ },
+ "T3 larger giants": {
+  "a + b/R": {
+   "n": 149,
+   "outliers": 34,
+   "median": -1.23,
+   "scatter": 2.15,
+   "rms": 1.79
+  },
+  "a + b/R + c z": {
+   "n": 149,
+   "outliers": 36,
+   "median": -0.88,
+   "scatter": 1.74,
+   "rms": 1.6
+  },
+  "A R^b": {
+   "n": 149,
+   "outliers": 30,
+   "median": 0.25,
+   "scatter": 1.91,
+   "rms": 1.89
+  },
+  "A Dnu^b": {
+   "n": 149,
+   "outliers": 21,
+   "median": 0.37,
+   "scatter": 2.44,
+   "rms": 2.1
+  },
+  "cubic in Dnu": {
+   "n": 149,
+   "outliers": 22,
+   "median": 0.17,
+   "scatter": 2.61,
+   "rms": 2.06
+  },
+  "A Dnu^b M^c": {
+   "n": 149,
+   "outliers": 26,
+   "median": 0.43,
+   "scatter": 1.63,
+   "rms": 1.97
+  },
+  "A Dnu^b M^c exp(d z)": {
+   "n": 149,
+   "outliers": 26,
+   "median": 0.54,
+   "scatter": 1.69,
+   "rms": 1.98
+  },
+  "A g^b": {
+   "n": 149,
+   "outliers": 24,
+   "median": -0.9,
+   "scatter": 3.17,
+   "rms": 2.31
+  },
+  "A L^b": {
+   "n": 149,
+   "outliers": 34,
+   "median": -0.94,
+   "scatter": 3.02,
+   "rms": 2.09
+  },
+  "A R^b M^c": {
+   "n": 149,
+   "outliers": 26,
+   "median": 0.37,
+   "scatter": 1.61,
+   "rms": 1.97
+  }
+ },
+ "T1 scatter of cubic minus law": {
+  "mean": 0.52,
+  "low": 0.32,
+  "high": 0.7
+ },
+ "T2 scatter of cubic minus law": {
+  "mean": 0.22,
+  "low": -0.02,
+  "high": 0.45
+ },
+ "T4 mass exponent": [
+  0.0245,
+  0.005
+ ],
+ "refit on the other half": [
+  49.17,
+  161.68
+ ],
+ "refit on the other half, Gaia radii": [
+  49.44,
+  160.55
+ ],
+ "radii shuffled among neighbours in Dnu": 2.14,
+ "scatter for (M^a R)^b": {
+  "-1": 4.1,
+  "-0.5": 2.29,
+  "-0.33": 1.48,
+  "-0.2": 1.12,
+  "-0.1": 0.88,
+  "0": 0.96,
+  "0.1": 0.95,
+  "0.2": 1.1,
+  "0.33": 1.45,
+  "0.5": 1.98
+ },
+ "extra stars, Gaia luminosity radii": {
+  "n": 435,
+  "outliers": 9,
+  "median": 0.46,
+  "scatter": 1.63,
+  "rms": 1.66
+ },
+ "extra stars, uncorrected seismic radii": {
+  "n": 435,
+  "outliers": 11,
+  "median": 1.98,
+  "scatter": 1.55,
+  "rms": 2.36
+ },
+ "models 4 to 8 Suns, law not refitted": {
+  "n": 288,
+  "outliers": 10,
+  "median": 0.5,
+  "scatter": 1.86,
+  "rms": 1.76
+ },
+ "models, with iron term": {
+  "n": 288,
+  "outliers": 11,
+  "median": 0.45,
+  "scatter": 1.37,
+  "rms": 1.52
+ },
+ "models refitted": [
+  46.62,
+  180.34,
+  2.51
+ ],
+ "larger giants by radius / bump radius in models": {
+  "(0.0, 0.6]": {
+   "n": 3,
+   "median": -0.89,
+   "below_5": 0,
+   "above_5": 0
+  },
+  "(0.6, 0.7]": {
+   "n": 53,
+   "median": -0.88,
+   "below_5": 4,
+   "above_5": 3
+  },
+  "(0.7, 0.8]": {
+   "n": 55,
+   "median": -0.58,
+   "below_5": 8,
+   "above_5": 1
+  },
+  "(0.8, 0.9]": {
+   "n": 35,
+   "median": -3.3,
+   "below_5": 16,
+   "above_5": 0
+  },
+  "(0.9, 2.0]": {
+   "n": 3,
+   "median": -6.6,
+   "below_5": 2,
+   "above_5": 0
+  }
+ },
+ "other half by radius / bump radius in models": {
+  "(0.0, 0.6]": {
+   "n": 389,
+   "median": -0.08,
+   "below_5": 2,
+   "above_5": 12
+  },
+  "(0.6, 0.7]": {
+   "n": 110,
+   "median": 0.26,
+   "below_5": 1,
+   "above_5": 0
+  },
+  "(0.7, 0.8]": {
+   "n": 15,
+   "median": 0.07,
+   "below_5": 0,
+   "above_5": 0
+  },
+  "(0.9, 2.0]": {
+   "n": 1,
+   "median": -2.5,
+   "below_5": 0,
+   "above_5": 0
+  }
+ },
+ "larger giants, all": {
+  "below_5": 30,
+  "above_5": 4,
+  "median_of_low": -7.89
+ },
+ "eclipsing pairs, measured and law": {
+  "KIC 8129189": [
+   4.296,
+   85.0,
+   86.9
+  ],
+  "KIC 9970396": [
+   8.0,
+   68.98,
+   69.4
+  ],
+  "KIC 8430105": [
+   7.475,
+   111.7,
+   70.8
+  ]
+ }
+}

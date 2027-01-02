@@ -1,0 +1,7 @@
+test,sample,rule fixed in advance,result,outcome
+T1,"515 stars with odd catalogue number, radii from APOKASC-3","|median| < 0.3%, scatter < 1.0%, below both formulas in Dnu","median -0.03%, scatter 0.96%; cubic in Dnu 1.49%, power of Dnu 1.45%",pass
+T2,"428 of them with Gaia radii (error below 3%)","|median| < 0.5%, scatter < 1.4%, below the cubic in Dnu","median +0.06%, scatter 1.25%; cubic 1.44%, but the 95% range of the gain runs from -0.02 to 0.45",pass
+T3,"149 larger giants, 6.6 to 10 Suns, Vrard et al. 2016","|median| < 1%, scatter < 2.0%, below the cubic in Dnu","median -1.23%, scatter 2.15%, 34 stars off by more than 5%; cubic 2.61%",fail
+T4,"mass exponent at fixed radius, T1 stars","|c| < 0.06","0.0245 +- 0.005",pass
+T5,"iron term, T1 stars","lowers the scatter","0.96% to 0.76%",pass
+T6,"red giants in eclipsing pairs with a period spacing in the two catalogues","|median| < 2%","no such star is in the catalogues",could not be run
