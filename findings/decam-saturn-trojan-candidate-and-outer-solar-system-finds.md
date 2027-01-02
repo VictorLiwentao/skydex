@@ -2,7 +2,7 @@
 id: decam-saturn-trojan-candidate-and-outer-solar-system-finds
 name: "Saturn Trojan candidate OS01"
 batch_count: 340
-short_description: "340 unreported Solar System candidates, led by one that seems to share Saturn's orbit"
+short_description: "340 uncatalogued Solar System candidates, led by one that seems to share Saturn's orbit"
 claim: "OS01, found in the public OrbitSift-D25 catalogue of Dark Energy Camera detections, is a candidate Trojan of Saturn on the trailing (L5) side: 25 detections on 14 nights over 74 days give a = 9.525 ± 0.001 au, and 61 of 61 orbits drawn from the fit stay behind Saturn for 5,700 years in both directions. The same search gave 14 more objects beyond about 5 au and 325 Jupiter Trojan candidates that we could not match to a known or reported object."
 claim_type: candidate
 kind: Saturn Trojan
