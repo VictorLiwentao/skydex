@@ -1,8 +1,8 @@
 ---
 id: decam-ds78-retrograde
-name: A possible 2018 precovery of 2026 DS78, a retrograde trans-Neptunian object
-short_description: Eighteen proposed DECam positions could extend the observation arc from 84 days to 7.92 years.
-claim: We propose 18 DECam positions for 2026 DS78 over 7.92 years. Fitting only those positions predicts the 742 published Rubin measurements to 0.224″ radial RMS. Just one position in each of 2018, 2019 and 2020 passes the cuts.
+name: Testing the 2018 precovery of retrograde trans-Neptunian object 2026 DS78
+short_description: Eleven additional DECam images, including one each in 2019 and 2020, support Cerati’s proposed 7.92-year arc.
+claim: Seven of our 18 DECam positions for 2026 DS78 remeasure exposures in Cerati’s catalog. Eleven come from other exposures. Fitting our 18 positions predicts 742 published Rubin measurements to 0.224″ radial RMS. Only one exposure supports the 2018 endpoint.
 claim_type: precovery
 kind: trans-neptunian-precovery
 uat: [Trans-Neptunian objects, Orbit determination, Astrometry]
@@ -14,7 +14,7 @@ viewer: solar-orbit
 coords: {ra_deg: 156.343528, dec_deg: -9.852315, epoch_mjd: 58244.092227}
 identifiers: [2026 DS78, K26D78S]
 summary_rows:
-- label: Proposed record
+- label: Proposed observation arc
   value: 84 days to 7.92 years
   dim: From 6 May 2018 to 8 April 2026
 - label: Backward orbit
@@ -40,9 +40,9 @@ data:
   release: Public NOIRLab InstCal, MPCORB and OBS80, JPL DE440s, PS1 stacks and Legacy DR10
   usage_rules: Public research products with attribution to the original observations, programs and archives. See README.md.
 known_check:
-  date: '2026-12-26'
-  sources: [MPC OBS80, MPCORB, JPL SBDB, Skydex, GitHub, arXiv, OpenAlex, Zenodo]
-  result: This is a known object. JPL orbit E2026-VW3 and the MPC records cover 15 December 2025 through 9 March 2026. Designation searches revealed no earlier recovery of this object. Other aliases and unpublished measurements may exist.
+  date: '2026-12-29'
+  sources: [MPC OBS80, MPCORB, JPL SBDB, Skydex, GitHub, arXiv, OpenAlex, Zenodo, Cerati 2611.38833 and published exposure list]
+  result: This is a known object. JPL orbit E2026-VW3 and the MPC records cover 15 December 2025 through 9 March 2026. Gioele Cerati previously reported the same 2018–2026 arc for 2026 DS78 (GCP0013, formerly GCT0173). His catalog lists 36 positions sent to the MPC on 10 December 2026 under 0000COZq. Seven of our 18 images appear in his list. We make no claim of priority.
 reported_to: not yet
 reproduce:
   command: python3 -B findings/code/decam-ds78-retrograde/check.py
@@ -122,11 +122,13 @@ reproduce:
 
 ## Plain-language summary
 
-Most objects beyond Neptune go around the Sun in the same direction as Earth. The small body 2026 DS78 goes the other way, and faint points in images taken years before its discovery may show where it was.
+Most objects beyond Neptune go around the Sun in the same direction as Earth. The small body 2026 DS78 goes the other way. Gioele Cerati traced it back to a 2018 image. We found two more possible sightings in the next two years that help test this long link.
 
 ## Introduction
 
 All 742 Rubin positions in the [Minor Planet Center](https://data.minorplanetcenter.net/api/get-obs) record span just 84 days. Measuring even a few positions years apart could tell us much more about the shape of this unusual orbit.
+
+Gioele Cerati’s [preprint](https://arxiv.org/abs/2611.38833) and [Skydex catalog](https://skydex.org/rubin-discoveries-decam-precoveries) already give the same start and end dates. We matched DECam exposure identifiers against his 36 positions for GCP0013. Seven exposures coincide, including the only image from 2018. Our other eleven measurements include images from 27 January 2019 and 22 January 2020. The independent reductions of the 2018 image share the same photons and count as one observation.
 
 ## Methods
 
@@ -151,3 +153,5 @@ The Rubin measurements guided our search. The shifted paths share pixels and the
 **26 December 2026.** The animation now compares one 2018 field with the earlier reference. The second panel shows all three early years and one later exposure. The measurements and conclusions are unchanged.
 
 **26 December 2026.** Named the object and its retrograde motion and specified the proposed observation arc.
+
+**29 December 2026.** Credited Gioele Cerati’s earlier 2018–2026 arc and MPC submission, corrected the priority statement and distinguished the seven common images from the eleven additional ones. All fitted positions are unchanged.
