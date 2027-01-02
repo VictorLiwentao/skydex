@@ -12,7 +12,7 @@ uat:
   - Scaling relations
 moving: false
 hunt: symbolic-regression-laws
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-29"
 viewer: figure
 equation:
@@ -84,8 +84,8 @@ reproduce:
   data_inputs: "Li et al. (2024), mixed-mode parameters of Kepler red giants (zenodo.org/records/13207485, CC BY 4.0); APOKASC-3, masses, iron and alpha elements (VizieR J/ApJS/276/69); Kuszlewicz et al. (2023, VizieR J/ApJ/954/152 and their Table 2); Mosser et al. (2017, VizieR J/A+A/600/A1)"
 credit:
   observed_by: "NASA Kepler; SDSS APOGEE"
-  measured_by: "Coupling factors and period spacings: Li et al. (2024), Kuszlewicz et al. (2023), Mosser et al. (2017). Masses and metal content: Pinsonneault et al. (2025, APOKASC-3). Fits and tests: Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
+  measured_by: "Coupling factors and period spacings: Li et al. (2024), Kuszlewicz et al. (2023), Mosser et al. (2017). Masses and metal content: Pinsonneault et al. (2025, APOKASC-3). Fits and tests: Wentao Li, Samir Mohammad, Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad, Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
 data:
   survey: "Kepler, SDSS APOGEE"
   release: "Kepler; SDSS DR17"

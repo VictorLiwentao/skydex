@@ -12,7 +12,7 @@ uat:
   - Scaling relations
 moving: false
 hunt: symbolic-regression-laws
-discoverer: "Wentao Li (@VictorLiwentao)"
+discoverer: "Wentao Li (@VictorLiwentao), Samir Mohammad (@eidolon3), Mithil Salunkhe (@mithils3)"
 discovered_date: "2026-12-29"
 viewer: figure
 equation:
@@ -82,8 +82,8 @@ reproduce:
   data_inputs: "Li et al. (2024), period spacings of 2,495 Kepler red giants (zenodo.org/records/13207485, CC BY 4.0); APOKASC-3, radii, masses, iron and Gaia radii (VizieR J/ApJS/276/69); Vrard et al. (2016), period spacings of larger giants (VizieR J/A+A/588/A87); MIST v1.2 stellar models"
 credit:
   observed_by: "NASA Kepler; ESA Gaia; SDSS APOGEE"
-  measured_by: "Period spacings: Li et al. (2024), Vrard et al. (2016). Radii, masses and iron: Pinsonneault et al. (2025, APOKASC-3). Models: Choi et al. (2016), Dotter (2016). Fits and tests: Wentao Li, with Claude Opus 5.6 (Anthropic)"
-  found_by: "Wentao Li, with Claude Opus 5.6 (Anthropic)"
+  measured_by: "Period spacings: Li et al. (2024), Vrard et al. (2016). Radii, masses and iron: Pinsonneault et al. (2025, APOKASC-3). Models: Choi et al. (2016), Dotter (2016). Fits and tests: Wentao Li, Samir Mohammad, Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
+  found_by: "Wentao Li, Samir Mohammad, Mithil Salunkhe, with Claude Opus 5.6 (Anthropic)"
 data:
   survey: "Kepler, Gaia, SDSS APOGEE"
   release: "Kepler; Gaia DR3 as used in APOKASC-3; SDSS DR17"
