@@ -1,0 +1,15 @@
+source,image,mid_time_utc,ra_deg,dec_deg,band,mag,note
+CFHT MegaCam,2236823p,2017-12-25T10:12:31Z,124.082594,40.240972,r,23.4,
+CFHT MegaCam,2365698p,2019-01-05T11:28:03Z,139.096873,38.738836,r,23.8,
+CFHT MegaCam,2365704p,2019-01-05T11:45:22Z,139.095939,38.739378,r,23.9,
+CFHT MegaCam,2365707p,2019-01-05T11:55:40Z,139.095428,38.739680,r,24.1,
+CFHT MegaCam,2365708p,2019-01-05T11:58:39Z,139.095306,38.739753,r,23.9,
+CFHT MegaCam,2366517p,2019-01-08T14:26:24Z,138.862338,38.865816,r,23.0,blended with a neighbour
+CFHT MegaCam,2367861p,2019-01-13T10:27:46Z,138.474726,39.054716,r,23.4,
+DECam stack position,1215050,2023-06-17T00:08:54Z,185.76820,15.02201,g,,seen only in the sum of the seven images
+DECam stack position,1215062,2023-06-17T00:26:14Z,185.76831,15.02145,r,,seen only in the sum of the seven images
+DECam stack position,1216224,2023-06-19T23:33:00Z,185.80873,14.88013,g,,seen only in the sum of the seven images
+DECam stack position,1217885,2023-07-02T00:17:49Z,186.12259,14.25439,r,,seen only in the sum of the seven images
+DECam stack position,1217897,2023-07-02T00:35:08Z,186.12301,14.25373,i,,seen only in the sum of the seven images
+DECam stack position,1218771,2023-07-03T23:16:55Z,186.19575,14.14556,g,,seen only in the sum of the seven images
+DECam stack position,1218783,2023-07-03T23:34:08Z,186.19619,14.14489,i,,seen only in the sum of the seven images

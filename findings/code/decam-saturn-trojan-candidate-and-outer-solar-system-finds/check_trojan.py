@@ -6,7 +6,7 @@ import numpy as np
 import rebound
 
 state = json.loads((pathlib.Path(__file__).parent / "saturn_trojan_state.json").read_text())
-years = 5700
+years = 11000
 step = 25
 massless = "--massless" in sys.argv
 
@@ -21,7 +21,7 @@ def run(sign):
         sim.add(x=b["x"][0], y=b["x"][1], z=b["x"][2], vx=b["v"][0], vy=b["v"][1], vz=b["v"][2])
     sim.move_to_com()
     sim.integrator = "whfast"
-    sim.dt = sign * 150.0
+    sim.dt = sign * 100.0
     out = []
     for i in range(1, years // step + 1):
         sim.integrate(sign * i * step * 365.25, exact_finish_time=0)

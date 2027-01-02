@@ -1,10 +1,10 @@
 ---
 id: decam-saturn-trojan-candidate-and-outer-solar-system-finds
-name: "Saturn Trojan candidate OS01"
+name: "Saturn Trojan OS01"
 batch_count: 340
-short_description: "340 uncatalogued Solar System candidates, led by one that seems to share Saturn's orbit"
-claim: "OS01, found in the public OrbitSift-D25 catalogue of Dark Energy Camera detections, is a candidate Trojan of Saturn on the trailing (L5) side: 25 detections on 14 nights over 74 days give a = 9.525 ± 0.001 au, and 61 of 61 orbits drawn from the fit stay behind Saturn for 5,700 years in both directions. The same search gave 325 Jupiter Trojan candidates, 9 objects between Jupiter and Neptune and 5 beyond Neptune, none of them in the Minor Planet Center's orbit catalogue."
-claim_type: candidate
+short_description: "A Trojan of Saturn trailing the planet, and 339 more uncatalogued Solar System candidates"
+claim: "OS01, found in the public OrbitSift-D25 catalogue of Dark Energy Camera detections and then in Canada-France-Hawaii Telescope images from 2017 and 2019, is a Trojan of Saturn on the trailing (L5) side: 7.5 years of positions give a = 9.52302 ± 0.00007 au, and 61 of 61 orbits drawn from the fit stay behind Saturn for 11,000 years in both directions. The same search gave 325 Jupiter Trojan candidates, 9 objects between Jupiter and Neptune and 5 beyond Neptune, none of them in the Minor Planet Center's orbit catalogue."
+claim_type: new discovery
 kind: Saturn Trojan
 uat:
   - Trojan asteroids
@@ -37,7 +37,7 @@ coords:
   epoch_mjd: 60799.18249
 identifiers: ["OS01"]
 summary_rows:
-  - label: Saturn Trojan candidate
+  - label: Saturn Trojan
     value: "1"
     dim: "OS01, 8.7 au from the Sun, magnitude about 22.9"
   - label: Jupiter Trojan candidates
@@ -50,14 +50,14 @@ summary_rows:
     value: "5"
     dim: "31 to 37 au from the Sun when seen"
   - label: OS01 observed
-    value: "14 nights, 25 detections"
-    dim: "2025-04-17 to 2025-06-30"
+    value: "18 nights, 32 detections"
+    dim: "2017-12-25 to 2025-06-30"
   - label: OS01 orbit
-    value: "a = 9.525 ± 0.001 au"
+    value: "a = 9.52302 ± 0.00007 au"
     dim: "e = 0.101, i = 20.7°"
   - label: OS01 stays behind Saturn
     value: "61 of 61 test orbits"
-    dim: "5,700 years back and ahead; 0 of 61 with Saturn's pull removed"
+    dim: "11,000 years back and ahead; 0 of 61 with Saturn's pull removed"
 reproduce:
   command: "python3 findings/code/decam-saturn-trojan-candidate-and-outer-solar-system-finds/check_trojan.py"
   files:
@@ -69,18 +69,20 @@ reproduce:
       label: "Orbits of the 15 distant objects"
     - path: findings/code/decam-saturn-trojan-candidate-and-outer-solar-system-finds/detections.csv
       label: "Their detections"
+    - path: findings/code/decam-saturn-trojan-candidate-and-outer-solar-system-finds/os01_older_sightings.csv
+      label: "OS01 in 2017, 2019 and 2023"
     - path: findings/code/decam-saturn-trojan-candidate-and-outer-solar-system-finds/jupiter_trojans.csv
       label: "Orbits of the 325 Jupiter Trojan candidates"
     - path: findings/code/decam-saturn-trojan-candidate-and-outer-solar-system-finds/jupiter_trojan_detections.csv
       label: "Their detections"
   repo: null
-  data_inputs: "OrbitSift-D25, https://doi.org/10.5281/zenodo.25800843"
+  data_inputs: "OrbitSift-D25, https://doi.org/10.5281/zenodo.25800843; CFHT MegaCam images 2236823, 2365698, 2365704, 2365707, 2365708, 2366517 and 2367861 from the Canadian Astronomy Data Centre"
 credit:
-  observed_by: "The Dark Energy Camera on the Blanco telescope at CTIO (NSF NOIRLab) and the many teams whose public exposures are used"
+  observed_by: "The Dark Energy Camera on the Blanco telescope at CTIO (NSF NOIRLab) and MegaCam on the Canada-France-Hawaii Telescope, and the many teams whose public exposures are used"
   measured_by: "Gioele Cerati (OrbitSift-D25 catalogue). Orbits by Wentao Li, with AI assistance from Claude Opus 5.6 (Anthropic)"
   found_by: "Wentao Li, Samir Mohammad and Mithil Salunkhe, with AI assistance from Claude Opus 5.6 (Anthropic)"
 data:
-  survey: "DECam public archive"
+  survey: "DECam and CFHT MegaCam public archives"
   release: "OrbitSift-D25 (Zenodo 10.5281/zenodo.25800843)"
   usage_rules: "CC BY 4.0. Its Gaia-based column, which is CC BY-NC, was not used."
 known_check:
@@ -95,7 +97,7 @@ reported_to: "not yet"
 
 ## Plain-language summary
 
-We found 340 uncatalogued small bodies in public images, and one of them seems to travel on Saturn's own orbit, trailing behind the planet. Jupiter has thousands of such companions, called Trojans, but the only confirmed one of Saturn that we know of is [2019 UO14](https://arxiv.org/abs/2409.19725), which is on the other side, ahead of the planet.
+We found 340 uncatalogued small bodies in public images, and one of them travels on Saturn's own orbit, trailing behind the planet. Jupiter has thousands of such companions, called Trojans, but the only other one of Saturn that we know of is [2019 UO14](https://arxiv.org/abs/2409.19725), which is on the other side, ahead of the planet.
 
 ## Introduction
 
@@ -105,11 +107,17 @@ Jupiter's pull clears most objects out of Saturn's Trojan zones, so each one tha
 
 We linked detections across nights, fitted an orbit under the pull of the Sun and planets, and kept objects that the orbit then recovered in further exposures. The same search on a scrambled sky, which holds no real objects, gave no link with an evidence score above 22.1, while each of the 15 distant objects scores at least 26.9. We also looked at the camera images for those 15, and each object is visible and moves. We did not inspect images of the Jupiter Trojan candidates.
 
+To test OS01 in other years, we first added together seven Dark Energy Camera images from June and July 2023 along the paths its orbit allowed. A faint signal of 5.3 sigma appeared on one of them, and searches along empty paths gave one as strong less than 1% of the time. The orbit refitted with it pointed to seven Canada-France-Hawaii Telescope images from December 2017 and January 2019.
+
 ## Results
 
-**Saturn Trojan candidate.** OS01 has the same average distance from the Sun as Saturn. In all 61 orbits we tested it stays between about 27° and 173° behind the planet for 5,700 years back and ahead, and one full swing takes about 1,200 years. None of the 61 stays there when Saturn's pull is removed.
+**Saturn Trojan.** OS01 is in all seven Canada-France-Hawaii images, within 2 arcseconds of the prediction, and it moves between the four frames of 5 January 2019. As a blind test we fitted the orbit without the 2017 image: OS01 was 0.2 arcseconds from the place that fit gave.
 
-![Map of the Solar System seen from above, showing the Saturn Trojan candidate, two groups of Jupiter Trojan candidates, and 14 more distant objects.](findings/assets/decam-saturn-trojan-candidate-and-outer-solar-system-finds/map.webp)
+![Six images from the Canada-France-Hawaii Telescope, each with the faint object circled, from 25 December 2017 to 13 January 2019.](findings/assets/decam-saturn-trojan-candidate-and-outer-solar-system-finds/older.webp)
+
+In all 61 orbits we tested, OS01 stays between about 11° and 161° behind Saturn for 11,000 years back and ahead, and one full swing takes about 1,000 years. None of the 61 stays there when Saturn's pull is removed. It is a temporary companion: all 61 orbits arrive on this side between about 11,000 and 14,000 years ago, and 11 of the 61 have left by 20,000 years from now.
+
+![Map of the Solar System seen from above, showing the Saturn Trojan, two groups of Jupiter Trojan candidates, and 14 more distant objects.](findings/assets/decam-saturn-trojan-candidate-and-outer-solar-system-finds/map.webp)
 
 **Jupiter Trojan candidates.** Of the 325, 300 are ahead of Jupiter and 25 behind. That imbalance and the clumps on the map probably reflect where and when the camera was pointed.
 
@@ -139,4 +147,4 @@ We linked detections across nights, fitted an orbit under the pull of the Sun an
 
 ## Discussion
 
-OS01 was followed for only 74 days, all in one season, so we call it a candidate. Recovering it in another year would settle whether it is a Trojan. OS12 is the weakest of the 15 distant objects, with eight detections, and may not survive follow-up. OS15 and about 60 of the Jupiter Trojan candidates may match older sightings that were never identified. Many Jupiter Trojan orbits here are too loose to compare with other years, so some of those bodies could have been seen before.
+OS01 is now followed over 7.5 years, so its place on Saturn's orbit no longer depends on a short arc. The 2023 signal is too faint to see in any single image, but the orbit does not need it: a fit without it gives the same place to 0.2 arcseconds. In the image of 8 January 2019 OS01 blends with a neighbour, and its position there is 0.6 arcseconds off. The other 339 objects remain candidates. OS12 is the weakest of the 15 distant objects, with eight detections, and may not survive follow-up. OS15 and about 60 of the Jupiter Trojan candidates may match older sightings that were never identified. Many Jupiter Trojan orbits here are too loose to compare with other years, so some of those bodies could have been seen before.
